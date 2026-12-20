@@ -1139,6 +1139,122 @@
     line-height:1.9; color:#c8ddcd; text-align:center}
   .free-meter b{color:#f2dc9e}
   .free-meter .dots{direction:ltr; unicode-bidi:isolate; letter-spacing:3px; color:#e6c87a}
+  /* Rao, 20 Dec 2026: the moment someone logs in, their own name
+     stands at the top and their detail stays under it for as long as
+     the login lasts, email, the time they logged in, a clock that
+     keeps counting how long they have been in, and how many shajras
+     they have made, one, two or three. It replaces the free meter
+     line rather than sitting beside it, so the header says one thing
+     about the account, and it is the same strip the server will show,
+     fed there by the real record instead of this tab. */
+  .user-strip{max-width:1460px; margin:0 auto; padding:2px 24px 12px}
+  .user-strip[hidden]{display:none}
+  .user-card{
+    border:1px solid rgba(230,200,122,.55); border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.04));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.16), 0 8px 20px rgba(0,0,0,.22);
+    padding:6px 18px 10px;
+  }
+  .user-top{display:flex; flex-wrap:wrap; align-items:center; gap:2px 14px}
+  .user-avatar{
+    flex:none; width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+    background:radial-gradient(circle at 35% 30%,#f7e9c2,#d8ae5a 58%,#9a701d);
+    border:1.5px solid #ecd28d; color:#3a2a05; font-size:19px; line-height:1.6;
+    box-shadow:0 4px 12px rgba(0,0,0,.35);
+  }
+  .user-name{font-size:23px; line-height:1.9; color:#f7e9c2; min-width:0}
+  .user-in{
+    display:inline-flex; align-items:center; gap:7px; padding:0 13px; border-radius:999px;
+    border:1px solid rgba(120,220,170,.6); background:rgba(15,114,80,.45);
+    color:#b9ecd2; font-size:13.5px; line-height:1.95; white-space:nowrap;
+  }
+  .user-in i{width:9px; height:9px; border-radius:50%; background:#4ade80; flex:none;
+    box-shadow:0 0 8px rgba(74,222,128,.9)}
+  .user-clock{margin-inline-start:auto; text-align:center; line-height:1.5}
+  .user-clock .t{
+    display:block; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:24px; font-weight:700; letter-spacing:.06em; color:#f2dc9e;
+    direction:ltr; unicode-bidi:isolate; line-height:1.35; font-variant-numeric:tabular-nums;
+  }
+  .user-clock .k{display:block; font-size:12.5px; color:#bcd6c6; line-height:1.8}
+  .user-facts{display:flex; flex-wrap:wrap; gap:6px 10px; margin-top:4px}
+  .user-fact{
+    border:1px solid rgba(255,255,255,.18); background:rgba(0,0,0,.18);
+    border-radius:999px; padding:0 15px; font-size:14.5px; line-height:2; color:#c8ddcd;
+  }
+  .user-fact b{color:#f2dc9e}
+  .user-fact .dots{direction:ltr; unicode-bidi:isolate; letter-spacing:3px; color:#e6c87a}
+  .user-fact .ltr{direction:ltr; unicode-bidi:isolate; font-family:system-ui,sans-serif;
+    font-size:13.5px; font-weight:600; color:#eaf2e4}
+  .user-fact.done{border-color:rgba(240,138,130,.65); color:#ffd9d4}
+  .user-fact.done b{color:#ffb4ab}
+  .user-fact.warn{border-color:rgba(230,200,122,.8); background:rgba(168,123,36,.28); color:#f7e9c2}
+  .tbtn-login{max-width:230px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  /* Three free shajras made means the software closes, at Rao's word
+     on 20 Dec 2026, and it closes properly rather than only refusing
+     the PDF button. The print sheet and the tree come off the screen
+     behind a lock panel, so a screenshot gets nothing either, every
+     download, the copy button and the browser's own print go through
+     the same gate, and changing the email in this tab opens nothing,
+     because the count belongs to the device, not to the address.
+     The Tutorial example and the law references stay open, and the
+     typed case stays where it is. A reload still starts this demo
+     again, which is exactly the part only the server can hold. */
+  .lock-panel{display:none; text-align:center; border:1.5px solid var(--gold);
+    border-radius:18px; background:var(--gold-soft); padding:20px 24px 24px; margin:14px 0}
+  .lock-panel .lock-badge{width:66px; height:66px; margin:2px auto 4px; display:grid; place-items:center;
+    border-radius:50%; color:#d9b45b; background:linear-gradient(160deg,#0d4a30,#07301f);
+    border:2px solid #c9a227; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 4px 12px rgba(7,48,31,.35)}
+  .lock-panel .lock-badge svg{width:36px; height:36px}
+  .lock-panel h3{color:var(--green); font-size:20px}
+  .lock-panel p{max-width:620px; margin:2px auto 10px; color:var(--muted); line-height:2.05}
+  @media screen{
+    body.limit-locked #fullStage, body.limit-locked #treeBox,
+    body.limit-locked .legend{display:none !important}
+    body.limit-locked .lock-panel{display:block}
+    body.limit-locked #btnDownloadSheet, body.limit-locked #btnCopySummary,
+    body.limit-locked #btnTreeSvg, body.limit-locked #btnCsv,
+    body.limit-locked #btnSave{opacity:.45}
+  }
+  .notice-count{font-size:17px; line-height:2.05}
+  .notice-count b{color:var(--green)}
+  .notice-dots{direction:ltr; unicode-bidi:isolate; letter-spacing:6px;
+    color:var(--gold); font-size:22px; line-height:1.4; text-align:center; margin:4px 0}
+  @media (max-width:640px){
+    .user-strip{padding:2px 10px 10px}
+    .user-card{padding:5px 13px 9px; border-radius:14px}
+    .user-avatar{width:40px; height:40px; font-size:17px}
+    .user-name{font-size:20px}
+    .user-clock .t{font-size:20px}
+    .user-fact{font-size:13.5px; padding:0 12px}
+  }
+  /* the same detail in full on the account screen, with every shajra
+     this login has made named and timed under it */
+  .acc-details{border:1.5px solid var(--line); border-radius:16px; background:var(--panel2);
+    padding:8px 18px 12px; margin-top:12px}
+  .acc-details .row{display:flex; flex-wrap:wrap; gap:2px 12px; align-items:baseline;
+    padding:3px 0; border-bottom:1px solid var(--line); line-height:2}
+  .acc-details .row:last-child{border-bottom:0}
+  .acc-details .k{color:var(--muted); font-size:14px; min-width:128px}
+  .acc-details .v{font-weight:700; color:var(--green)}
+  .acc-details .ltr,.slot-card .ltr{direction:ltr; unicode-bidi:isolate; font-family:system-ui,sans-serif;
+    font-size:13.5px; font-weight:700; letter-spacing:.03em}
+  .acc-details .v .ltr{direction:ltr; unicode-bidi:isolate; font-family:system-ui,sans-serif;
+    font-size:14px; font-weight:600; color:var(--ink)}
+  .acc-details .clock{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:20px; letter-spacing:.06em; direction:ltr; unicode-bidi:isolate;
+    font-variant-numeric:tabular-nums}
+  .acc-shajras{list-style:none; margin:6px 0 0; padding:0; display:grid; gap:6px}
+  .acc-shajras li{display:flex; flex-wrap:wrap; gap:2px 12px; align-items:center;
+    border:1px solid var(--line); border-radius:11px; background:var(--panel);
+    padding:2px 13px 5px; line-height:2}
+  .acc-shajras .n{width:26px; height:26px; border-radius:50%; flex:none;
+    display:inline-flex; align-items:center; justify-content:center;
+    background:var(--green-soft); color:var(--green);
+    font-family:system-ui,sans-serif; font-size:13px; font-weight:700; line-height:1}
+  .acc-shajras .when{margin-inline-start:auto; color:var(--muted); font-size:13px}
+  .acc-shajras .when .ltr{direction:ltr; unicode-bidi:isolate;
+    font-family:system-ui,sans-serif; font-size:12.5px; font-weight:600}
   .account-panel{max-width:760px; margin:18px auto}
   .otp-box{font-family:ui-monospace,Menlo,Consolas,monospace !important; font-size:30px !important;
     letter-spacing:.55em; text-align:center; padding-inline-start:.55em !important}
@@ -3154,6 +3270,7 @@
     </div>
   </div>
   <div class="free-meter" id="freeMeter" role="status"></div>
+  <div class="user-strip" id="userStrip" hidden></div>
 </header>
 
 <div class="wrap">
@@ -3495,6 +3612,13 @@
     <div class="panel">
       <h2>شجرہ نسب</h2>
       <p class="hint">مرحوم کے خانے میں صرف ان کا اپنا نام آتا ہے، ولدیت ساتھ نہیں لکھی جاتی، کیونکہ والد اوپر اپنے خانے میں مرحوم کے بالکل اوپر کھڑے ہوتے ہیں اور والدہ ان کے دائیں طرف، بالکل بیوہ کی طرح۔ والد یا والدہ وارثوں میں شامل ہوں تو ان کا حصہ اور حیثیت بھی اسی جگہ آ جاتے ہیں، اور شامل نہ بھی ہوں تو دونوں شجرے اور پی ڈی ایف میں نظر آتے ہیں۔ اس کے نیچے درمیان میں مرحوم اور نیچے اولاد، دائیں سے بائیں پہلے بیٹے، بڑا بیٹا سب سے پہلے، اور ان کے بعد بیٹیاں۔ ہر وارث کے خانے میں اس کا حصہ بھی لکھا ہے، جہاں بھی بیوی یا بیوہ اپنے خاوند کے ساتھ آئے، وہ اس کے ساتھ ہی رہتی ہے تاکہ جوڑا ایک نظر میں پہچانا جائے۔ پہلی بیوی مرحوم کی دائیں طرف آتی ہے، پہلے فوت شدہ بیٹے کی بیوہ بھی اپنے خاوند کی دائیں طرف ہی کھڑی ہوتی ہے اور اس کی اولاد ان کے نیچے، اور دوسری بیوی ہو تو وہ اسی طرح مرحوم کی بائیں طرف آتی ہے، تیسری اور چوتھی بیوی اسی بائیں طرف آگے بڑھتی جاتی ہیں۔ بیٹی اپنے نشان میں آتی ہے، اوپر چھوٹی ڈنڈی اور نیچے دو ڈھلوان لکیریں، اور اس کا نام اسی نشان کے اندر لکھا ہوتا ہے۔ بیٹے کا خانہ اور بیٹی کا نشان ایک ہی چوڑائی اور ایک ہی اونچائی کے ہیں، دونوں ایک ہی لائننگ میں کھڑے ہوتے ہیں، اوپر سے بھی اور نیچے سے بھی، اور نام بھی ایک ہی سیدھ میں آتے ہیں، کوئی بیٹی بیٹوں سے نیچے نہیں جاتی۔</p>
+      <div class="lock-panel no-print">
+        <div class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+        <h3>آپ کے 3 مفت شجرے پورے ہو گئے ہیں</h3>
+        <p>اس لیے پرنٹ شیٹ، پی ڈی ایف، شجرے کی تصویر، ایکسل فائل، کیس فائل اور خلاصہ، سب بند ہیں، اور شیٹ سکرین پر بھی نہیں کھلے گی۔ ای میل بدلنے سے بھی نئے مفت شجرے نہیں ملیں گے، گنتی اسی ڈیوائس پر ہے۔ آپ کا لکھا ہوا کیس ویسے ہی موجود ہے، قانون کے حوالے اور Tutorial بھی کھلے ہیں۔ 500 روپے فی مہینہ کی سبسکرپشن لے لیں، سرور والے نظام میں Redeem Code لگتے ہی سب کچھ پھر کھل جائے گا۔</p>
+      <p class="fine">صاف بات یہ ہے کہ یہ HTML ڈیمو ہے، اس لیے یہ تالا اسی ٹیب تک ہے اور Redeem Code یہاں قبول نہیں ہوتا۔ اصل تالا سرور پر لگے گا، جہاں گنتی ای میل، ڈیوائس اور انٹرنیٹ پتے سے رہے گی اور صفحہ دوبارہ کھولنے سے بھی نہیں کھلے گا۔</p>
+        <button class="btn" type="button" data-open-subscription>سبسکرپشن دیکھیں</button>
+      </div>
       <div class="tree-box" id="treeBox"></div>
       <div class="legend">
         <span><i style="background:#0b4f36"></i>مرحوم</span>
@@ -3580,6 +3704,13 @@
         <button class="btn" id="btnDownloadSheet" type="button">پرنٹ فائل ڈاؤن لوڈ کریں</button>
         <button class="btn ghost" id="btnCopySummary" type="button">خلاصہ کاپی کریں</button>
       </div>
+    </div>
+    <div class="lock-panel no-print">
+      <div class="lock-badge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor" stroke="none"/></svg></div>
+      <h3>آپ کے 3 مفت شجرے پورے ہو گئے ہیں</h3>
+      <p>اس لیے پرنٹ شیٹ، پی ڈی ایف، شجرے کی تصویر، ایکسل فائل، کیس فائل اور خلاصہ، سب بند ہیں، اور شیٹ سکرین پر بھی نہیں کھلے گی۔ ای میل بدلنے سے بھی نئے مفت شجرے نہیں ملیں گے، گنتی اسی ڈیوائس پر ہے۔ آپ کا لکھا ہوا کیس ویسے ہی موجود ہے، قانون کے حوالے اور Tutorial بھی کھلے ہیں۔ 500 روپے فی مہینہ کی سبسکرپشن لے لیں، سرور والے نظام میں Redeem Code لگتے ہی سب کچھ پھر کھل جائے گا۔</p>
+      <p class="fine">صاف بات یہ ہے کہ یہ HTML ڈیمو ہے، اس لیے یہ تالا اسی ٹیب تک ہے اور Redeem Code یہاں قبول نہیں ہوتا۔ اصل تالا سرور پر لگے گا، جہاں گنتی ای میل، ڈیوائس اور انٹرنیٹ پتے سے رہے گی اور صفحہ دوبارہ کھولنے سے بھی نہیں کھلے گا۔</p>
+      <button class="btn" type="button" data-open-subscription>سبسکرپشن دیکھیں</button>
     </div>
     <div class="full-stage no-print" id="fullStage">
       <div class="full-scale" id="fullScale">
@@ -3759,8 +3890,11 @@
     <div class="panel account-panel" id="accountPanel">
       <h3>لاگ اِن</h3>
       <div id="loginStepEmail">
-        <p class="hint">اپنی ای میل لکھیں۔ پاس ورڈ کوئی نہیں ہے، چھ ہندسوں کے ایک وقتی کوڈ (OTP) سے لاگ اِن ہوگا، اور آپ کے 3 مفت شجرے اور بعد کی سبسکرپشن اسی ای میل سے جڑیں گے۔ <b>یہ ڈیمو سرور سے جڑا نہیں ہے، اس لیے کوڈ ابھی ای میل پر نہیں جاتا، آزمائش کا کوڈ اگلی سکرین پر لکھا آئے گا، اور گنتی بھی صرف اسی ٹیب میں رہے گی۔</b> اصل نظام میں سرور کوڈ صرف ای میل پر بھیجے گا اور ریکارڈ بھی اپنے پاس رکھے گا۔</p>
-        <label class="f"><span>ای میل</span><input type="email" id="loginEmail" dir="ltr" autocomplete="email" placeholder="name@example.com"></label>
+        <p class="hint">اپنا نام اور اپنی ای میل لکھیں۔ لاگ اِن ہوتے ہی آپ کا نام اوپر نظر آئے گا، اور اس کے نیچے آپ کی تفصیل، گزرا ہوا وقت اور بنائے ہوئے شجروں کی گنتی چلتی رہے گی۔ پاس ورڈ کوئی نہیں ہے، چھ ہندسوں کے ایک وقتی کوڈ (OTP) سے لاگ اِن ہوگا، اور آپ کے 3 مفت شجرے اور بعد کی سبسکرپشن اسی ای میل سے جڑیں گے۔ <b>پہلی ای میل ہی اس ڈیمو سے بندھ جائے گی، پھر کوئی دوسری ای میل نہیں چلے گی، اور اس ای میل کے لیے ایک کمپیوٹر اور ساتھ ایک موبائل ہوگا۔</b> <b>یہ ڈیمو سرور سے جڑا نہیں ہے، اس لیے کوڈ ابھی ای میل پر نہیں جاتا، آزمائش کا کوڈ اگلی سکرین پر لکھا آئے گا، اور گنتی بھی صرف اسی ٹیب میں رہے گی۔</b> اصل نظام میں سرور کوڈ صرف ای میل پر بھیجے گا اور ریکارڈ بھی اپنے پاس رکھے گا۔</p>
+        <div class="fields two">
+          <label class="f"><span>آپ کا نام</span><input type="text" id="loginName" autocomplete="name" maxlength="60" placeholder="مثلاً محمد علی"></label>
+          <label class="f"><span>ای میل</span><input type="email" id="loginEmail" dir="ltr" autocomplete="email" placeholder="name@example.com"></label>
+        </div>
         <div class="row-actions"><button class="btn" id="btnSendOtp" type="button">کوڈ حاصل کریں</button></div>
         <div id="loginMsg" role="status"></div>
       </div>
@@ -3778,13 +3912,14 @@
       </div>
       <div id="accountHome" hidden>
         <div class="ok-box" id="accountWho"></div>
+        <div id="accountDetails"></div>
         <div class="slot-grid">
           <div class="slot-card"><div class="sk">مفت شجرے</div><div class="sv" id="accFree"></div>
-            <div class="fine">پہلے 3 شجرے مفت ہیں۔ چوتھا شجرہ بناتے ہی سبسکرپشن مانگی جائے گی، 500 روپے فی مہینہ۔</div></div>
-          <div class="slot-card"><div class="sk">ڈیوائسیں</div><div class="sv">ایک کمپیوٹر · ایک موبائل</div>
-            <div class="fine">ایک سبسکرپشن ایک کمپیوٹر اور ایک موبائل پر چلتی ہے۔ دوسرا کمپیوٹر یا دوسرا موبائل اپنی ای میل سے بھی نہیں چلے گا، ڈیوائس بدلوانی ہو تو راؤ صاحب سے کہنا ہوگا۔</div></div>
+            <div class="fine">پہلے 3 شجرے مفت ہیں۔ ہر شجرے پر آپ کو آگاہ کیا جائے گا کہ کتنے باقی ہیں، اور تیسرا پورا ہوتے ہی پرنٹ شیٹ، پی ڈی ایف اور سارے ڈاؤن لوڈ بند ہو جائیں گے، آگے 500 روپے فی مہینہ۔</div></div>
+          <div class="slot-card"><div class="sk">ڈیوائسیں</div><div class="sv" id="accDevices">ایک کمپیوٹر · ایک موبائل</div>
+            <div class="fine" id="accDevicesFine">یہ ڈیمو ایک ہی ای میل پر چلتا ہے، اور اس ای میل کے لیے ایک کمپیوٹر اور ساتھ ایک موبائل، بس۔ اصل نظام میں دوسرا کمپیوٹر یا دوسرا موبائل اپنی ای میل سے بھی نہیں چلے گا، کیونکہ دونوں خانے سرور کے ریکارڈ میں ہوں گے، اور ڈیوائس بدلوانی ہو تو راؤ صاحب سے کہنا ہوگا۔</div></div>
         </div>
-        <p class="fine">یہ ڈیمو سرور سے جڑا نہیں ہے، اس لیے لاگ اِن اور مفت شجروں کی گنتی صرف اسی ٹیب میں رہتی ہے اور صفحہ دوبارہ کھولنے پر نئی شروع ہوتی ہے۔ اصل نظام میں یہ ریکارڈ سرور پر رہے گا، ای میل، ڈیوائس اور انٹرنیٹ پتے تینوں سے گنا جائے گا، اس لیے نئی ای میل بنا کر بار بار مفت شجرے نہیں ملیں گے۔</p>
+        <p class="fine">یہ ڈیمو سرور سے جڑا نہیں ہے، اس لیے لاگ اِن، اوپر چلتا ہوا وقت اور مفت شجروں کی گنتی صرف اسی ٹیب میں رہتی ہے اور صفحہ دوبارہ کھولنے پر نئی شروع ہوتی ہے۔ اصل نظام میں یہ ریکارڈ سرور پر رہے گا، ای میل، ڈیوائس اور انٹرنیٹ پتے تینوں سے گنا جائے گا، اس لیے نئی ای میل بنا کر یا صفحہ دوبارہ کھول کر بھی مفت شجرے نہیں ملیں گے۔ یہاں ڈیمو میں اتنا ضرور ہے کہ پہلی ای میل ہی اس ٹیب سے بندھ جاتی ہے اور دوسری ای میل چلتی ہی نہیں، یہ ڈیوائس کمپیوٹر یا موبائل والے خانے میں درج ہو جاتی ہے، اور تیسرے شجرے کے بعد تالا لاگ آؤٹ سے بھی نہیں کھلتا۔ البتہ دوسرے کمپیوٹر پر لنک کھولنے کا پتہ اس HTML کو نہیں چل سکتا، وہ پابندی سرور ہی لگائے گا۔</p>
         <div class="row-actions">
           <button class="btn" id="btnAccSubscription" type="button">سبسکرپشن دیکھیں</button>
           <button class="btn ghost" id="btnLogout" type="button">لاگ آؤٹ</button>
@@ -3801,7 +3936,7 @@
   </footer>
 </div>
 
-<div class="print-locked-note">یہ شجرہ آپ کے 3 مفت شجروں سے آگے کا ہے، اس لیے اس کی پرنٹ شیٹ سبسکرپشن کے بعد نکلے گی۔ 500 روپے فی مہینہ، راؤ عتیق احمد خان، 0300 6376316۔</div>
+<div class="print-locked-note">آپ کے 3 مفت شجرے پورے ہو چکے ہیں، اس لیے پرنٹ شیٹ اور پی ڈی ایف بند ہیں اور سبسکرپشن کے بعد ہی نکلیں گے۔ 500 روپے فی مہینہ، راؤ عتیق احمد خان، 0300 6376316۔</div>
 <div class="cal" id="deathCal" role="dialog" aria-label="تاریخِ وفات چنیں" hidden>
   <div class="cal-head">
     <button type="button" class="cal-nav" id="calPrev" aria-label="پچھلا مہینہ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -3821,6 +3956,17 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+<div class="modal-bg" id="noticeBg">
+  <div class="modal" role="dialog" aria-labelledby="noticeTitle">
+    <h3 id="noticeTitle"></h3>
+    <div class="notice-dots" id="noticeDots" aria-hidden="true"></div>
+    <p class="notice-count" id="noticeText"></p>
+    <div class="row-actions">
+      <button class="btn" id="noticeOk" type="button">ٹھیک ہے، سمجھ گیا</button>
+      <button class="btn ghost" id="noticeSub" type="button" hidden>سبسکرپشن دیکھیں</button>
+    </div>
+  </div>
+</div>
 <div class="modal-bg" id="modalBg">
   <div class="modal">
     <h3 id="modalTitle"></h3>
@@ -5404,6 +5550,7 @@ function renderAll(){
     dl.innerHTML=opts.map(function(o){ return '<option value="'+esc(o)+'"></option>' }).join("");
   }
   renderShares(c); renderSheet(c); scheduleSheetFit();
+  if(typeof applyLimitLock==="function") applyLimitLock();
 }
 
 function renderPeople(c){
@@ -6377,7 +6524,7 @@ function caseFilename(ext){
    ================================================================ */
 var APP_VERSION="1.0";
 var APP_UPDATED_DATE="20/12/2026";
-var APP_UPDATED_TIME="2:56 PM";
+var APP_UPDATED_TIME="5:03 PM";
 var UPDATE_LINK="";
 var VERSION_PATH=["1.0","2.0","3.0","4.0","4.1","4.5","4.9","5.0","5.1","5.5","5.9","6.0"];
 function nextVersion(){
@@ -6441,11 +6588,50 @@ function initUpdate(){
    device binding and the payment codes become real, and the admin
    panel is not in this file in any case, so nothing here can open it.
    ================================================================ */
-var account={email:null, otp:null, otpUntil:0, otpTries:0, otpSentAt:0, timer:null};
-var freeShajras={};            /* email -> {fingerprint:true}, this tab only */
+var account={email:null, name:null, loginAt:0, pending:null, pendingName:null,
+             otp:null, otpUntil:0, otpTries:0, otpSentAt:0, timer:null};
+/* Rao, 20 Dec 2026: the HTML stays a demo he can send as a link, and
+   whoever opens it works on their own computer. One email only, and
+   for that email one computer with one mobile beside it, then the
+   block after the third shajra. What this file can honestly hold is
+   the tab in front of it: the first email binds and no other address
+   gets a code, and this device takes its computer or mobile slot
+   with a code of its own. A second computer opening the same link
+   is invisible to a static page, so that refusal belongs to the
+   server, and the screens say so rather than pretending. */
+var boundEmail=null;
+var deviceSlots={computer:null, mobile:null};
+function deviceKind(){
+  return /Android|iPhone|iPad|iPod|Mobi|Tablet/i.test(navigator.userAgent||"") ? "mobile" : "computer";
+}
+function deviceWord(kind){ return kind==="mobile" ? "موبائل" : "کمپیوٹر" }
+function thisDeviceCode(){
+  var kind=deviceKind();
+  if(!deviceSlots[kind]){
+    var buf=new Uint32Array(1);
+    if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
+    else buf[0]=Math.floor(Math.random()*4294967296);
+    deviceSlots[kind]=(kind==="mobile"?"MB-":"PC-")
+      +("0000"+(buf[0]%65536).toString(16).toUpperCase()).slice(-4);
+  }
+  return deviceSlots[kind];
+}
+function slotText(kind){
+  return deviceSlots[kind]
+    ? (kind===deviceKind() ? "یہی "+deviceWord(kind) : deviceWord(kind)+" درج ہے")
+      +' <span class="ltr">'+deviceSlots[kind]+"</span>"
+    : deviceWord(kind)+" کا خانہ خالی ہے";
+}
+var accountNames={};           /* email -> the name that person gave, this tab */
+var tabShajras={};             /* fingerprint -> {name, at, email}, this tab only */
 var FREE_LIMIT=3;
-function freeSet(){ return account.email ? (freeShajras[account.email]=freeShajras[account.email]||{}) : {} }
-function freeUsed(){ return Object.keys(freeSet()).length }
+/* The count belongs to this device and this tab, never to the email
+   address, so logging out and coming back with a fresh address earns
+   nobody another three. On the server the same rule is held by the
+   email, the device and the internet address together. */
+function freeSet(){ return tabShajras }
+function freeUsed(){ return Math.min(Object.keys(tabShajras).length, FREE_LIMIT) }
+function limitReached(){ return freeUsed()>=FREE_LIMIT }
 function caseFingerprint(){
   return [field("name"),field("father"),field("death")].join("|").replace(/\s+/g," ").trim().toLowerCase();
 }
@@ -6455,45 +6641,177 @@ function caseComplete(){
 function isTutorialCase(){
   return !!(state.tutorial && field("name")==="ظہیر احمد خاں");
 }
+/* ---------- who is logged in, for how long, and how much is left ----------
+   Rao, 20 Dec 2026: as soon as the login goes through, the person's
+   name stands at the top and their detail stays under it, the email,
+   the time they came in, a clock counting how long they have been in,
+   and the shajras they have made. The warning is part of that strip
+   and it never goes away, one made and two left, two made and one
+   left, and a notice the person has to dismiss says the same thing
+   at the moment each shajra is counted, because a toast that the
+   download message overwrote a split second later warned nobody. */
+function clockText(ts){
+  var d=new Date(ts), h=d.getHours(), m=("0"+d.getMinutes()).slice(-2);
+  return (h%12||12)+":"+m+" "+(h<12?"AM":"PM");
+}
+function dateText(ts){
+  var d=new Date(ts);
+  return ("0"+d.getDate()).slice(-2)+"/"+("0"+(d.getMonth()+1)).slice(-2)+"/"+d.getFullYear();
+}
+function elapsedText(){
+  var sec=Math.max(0,Math.floor((Date.now()-account.loginAt)/1000));
+  function two(n){ return ("0"+n).slice(-2) }
+  return two(Math.floor(sec/3600))+":"+two(Math.floor(sec/60)%60)+":"+two(sec%60);
+}
+function elapsedWords(){
+  var min=Math.floor((Date.now()-account.loginAt)/60000);
+  if(min<1) return "ابھی ابھی لاگ اِن ہوئے ہیں";
+  if(min<60) return "لاگ اِن کو "+min+" منٹ ہو گئے ہیں";
+  var h=Math.floor(min/60), m=min%60;
+  return "لاگ اِن کو "+(h===1?"1 گھنٹہ":h+" گھنٹے")+(m?" "+m+" منٹ":"")+" ہو گئے ہیں";
+}
+function madeText(u){
+  if(!u) return "ابھی کوئی شجرہ نہیں بنایا";
+  if(u===1) return "آپ نے 1 شجرہ بنا لیا ہے";
+  return "آپ نے "+u+" شجرے بنا لیے ہیں";
+}
+function leftText(u){
+  var left=FREE_LIMIT-u;
+  if(left<=0) return "مفت حد پوری ہو گئی، PDF اور ڈاؤن لوڈ بند ہیں";
+  if(left===1) return "صرف 1 مفت شجرہ باقی ہے";
+  return left+" مفت شجرے باقی ہیں";
+}
+function shajraDots(u){
+  var d=""; for(var i=0;i<FREE_LIMIT;i++) d+= i<u ? "●" : "○"; return d;
+}
+function tickSessionClock(){
+  if(!account.email || !account.loginAt) return;
+  document.querySelectorAll(".js-session-clock").forEach(function(el){
+    el.textContent=elapsedText();
+  });
+  document.querySelectorAll(".js-session-words").forEach(function(el){
+    el.textContent=elapsedWords();
+  });
+}
+function applyLimitLock(){
+  if(typeof tabShajras==="undefined" || !tabShajras) return;
+  document.body.classList.toggle("limit-locked", limitReached() && !isTutorialCase());
+}
 function renderFreeMeter(){
-  var el=document.getElementById("freeMeter"); if(!el) return;
+  var el=document.getElementById("freeMeter"), strip=document.getElementById("userStrip");
+  if(!el || !strip) return;
+  var u=freeUsed();
   if(!account.email){
-    el.innerHTML="پہلے <b>3 شجرے مفت</b> ہیں، اس کے بعد <b>500 روپے فی مہینہ</b>۔ شجرہ نکالنے سے پہلے اوپر <b>لاگ اِن</b> سے کوڈ والا لاگ اِن کر لیں۔";
+    strip.hidden=true; strip.innerHTML=""; el.hidden=false;
+    el.innerHTML = limitReached()
+      ? "<b>3 مفت شجرے پورے ہو چکے ہیں۔</b> پرنٹ شیٹ، پی ڈی ایف اور ڈاؤن لوڈ بند ہیں، ای میل بدلنے سے بھی نئے مفت شجرے نہیں ملیں گے۔ آگے کا کام <b>500 روپے فی مہینہ</b> کی سبسکرپشن سے چلے گا۔"
+      : "پہلے <b>3 شجرے مفت</b> ہیں، اس کے بعد <b>500 روپے فی مہینہ</b>۔ شجرہ نکالنے سے پہلے اوپر <b>لاگ اِن</b> سے کوڈ والا لاگ اِن کر لیں، آپ کا نام، وقت اور شجروں کی گنتی یہیں اوپر نظر آتی رہے گی۔";
   } else {
-    var u=Math.min(freeUsed(),FREE_LIMIT), dots="";
-    for(var i=0;i<FREE_LIMIT;i++) dots+= i<u ? "●" : "○";
-    el.innerHTML='<span dir="ltr">'+esc(account.email)+'</span> · مفت شجرے <b>'+u+" / "+FREE_LIMIT+'</b> '
-      +'<span class="dots">'+dots+"</span>"
-      +(u>=FREE_LIMIT ? " · مفت شجرے پورے ہو گئے، اگلا شجرہ سبسکرپشن سے نکلے گا" : " · "+(FREE_LIMIT-u)+" مفت شجرے باقی");
+    el.hidden=true; strip.hidden=false;
+    var name=account.name||account.email;
+    strip.innerHTML='<div class="user-card">'
+      +'<div class="user-top">'
+      +'<span class="user-avatar" aria-hidden="true">'+esc(name.trim().charAt(0))+"</span>"
+      +'<span class="user-name">'+esc(name)+"</span>"
+      +'<span class="user-in"><i></i>لاگ اِن ہیں</span>'
+      +'<span class="user-clock"><span class="t js-session-clock">'+elapsedText()+"</span>"
+      +'<span class="k js-session-words">'+elapsedWords()+"</span></span></div>"
+      +'<div class="user-facts">'
+      +'<span class="user-fact">ای میل <span class="ltr">'+esc(account.email)+"</span></span>"
+      +'<span class="user-fact">لاگ اِن کا وقت <span class="ltr">'+clockText(account.loginAt)+"</span></span>"
+      +'<span class="user-fact">شجرے <b>'+u+" / "+FREE_LIMIT+'</b> <span class="dots">'+shajraDots(u)+"</span> "+madeText(u)+"</span>"
+      +'<span class="user-fact '+(u>=FREE_LIMIT?"done":u?"warn":"")+'"><b>'+leftText(u)+"</b></span>"
+      +'<span class="user-fact">ڈیوائس <b>یہی '+deviceWord(deviceKind())+'</b> <span class="ltr">'+thisDeviceCode()+"</span> · ایک کمپیوٹر، ایک موبائل</span>"
+      +'<span class="user-fact">پیکیج <b>'+(u>=FREE_LIMIT?"مفت آزمائش ختم":"مفت آزمائش")+"</b></span>"
+      +"</div></div>";
   }
   var acc=document.getElementById("accFree");
-  if(acc) acc.textContent=Math.min(freeUsed(),FREE_LIMIT)+" / "+FREE_LIMIT+" استعمال ہو گئے";
+  if(acc) acc.textContent=u+" / "+FREE_LIMIT+" استعمال ہو گئے";
+  renderAccountDetails();
+  applyLimitLock();
+}
+/* the full detail on the account screen, every shajra named and timed */
+function renderAccountDetails(){
+  var box=document.getElementById("accountDetails"); if(!box) return;
+  if(!account.email){ box.innerHTML=""; return; }
+  var u=freeUsed();
+  var made=Object.keys(tabShajras).map(function(k){ return tabShajras[k] })
+    .sort(function(a,b){ return a.at-b.at });
+  var list = made.length
+    ? '<ol class="acc-shajras">'+made.map(function(x,i){
+        return '<li><span class="n">'+(i+1)+"</span><span>"+esc(x.name||"بے نام کیس")+"</span>"
+          +'<span class="when">بنایا <span class="ltr">'+clockText(x.at)+"</span>، "
+          +'<span class="ltr">'+dateText(x.at)+"</span></span></li>";
+      }).join("")+"</ol>"
+    : '<p class="fine" style="margin:6px 0 0">ابھی کوئی شجرہ نہیں نکالا۔ جیسے ہی پہلا شجرہ نکلے گا، اس کا نام اور وقت یہیں لکھا جائے گا۔</p>';
+  box.innerHTML='<div class="acc-details">'
+    +'<div class="row"><span class="k">نام</span><span class="v">'+esc(account.name||"")+"</span></div>"
+    +'<div class="row"><span class="k">ای میل</span><span class="v"><span class="ltr">'+esc(account.email)+"</span></span></div>"
+    +'<div class="row"><span class="k">لاگ اِن کا وقت</span><span class="v"><span class="ltr">'
+    +clockText(account.loginAt)+" · "+dateText(account.loginAt)+"</span></span></div>"
+    +'<div class="row"><span class="k">اب تک کا وقت</span><span class="v clock js-session-clock">'
+    +elapsedText()+'</span><span class="js-session-words">'+elapsedWords()+"</span></div>"
+    +'<div class="row"><span class="k">بنائے ہوئے شجرے</span><span class="v">'+u+" / "+FREE_LIMIT
+    +"</span><span>"+madeText(u)+"، "+leftText(u)+"</span></div>"
+    +'<div class="row"><span class="k">پیکیج</span><span class="v">'
+    +(u>=FREE_LIMIT?"مفت آزمائش ختم، سبسکرپشن چاہیے":"مفت آزمائش، پہلے 3 شجرے")+"</span></div>"
+    +'<div class="row"><span class="k">ڈیوائسیں</span><span>'+slotText("computer")+" · "+slotText("mobile")+"</span></div>"
+    +list+"</div>";
+  var dv=document.getElementById("accDevices");
+  if(dv) dv.innerHTML=slotText("computer")+" · "+slotText("mobile");
+}
+/* The warning itself, shown the moment a shajra is counted and left
+   on screen until the person dismisses it. It waits a beat first so
+   the download or the print window it belongs to gets going. */
+function warnShajraCounted(){
+  var u=freeUsed(), left=FREE_LIMIT-u;
+  setTimeout(function(){
+    document.getElementById("noticeTitle").textContent =
+      left<=0 ? "آپ کے 3 مفت شجرے پورے ہو گئے" : madeText(u);
+    document.getElementById("noticeDots").textContent=shajraDots(u);
+    document.getElementById("noticeText").innerHTML = left>0
+      ? "<b>"+madeText(u)+"، "+leftText(u)+"۔</b> "
+        +(left===1
+          ? "اگلا شجرہ آپ کا آخری مفت شجرہ ہوگا، اس کے بعد پرنٹ شیٹ، پی ڈی ایف اور سارے ڈاؤن لوڈ بند ہو جائیں گے اور آگے کا کام سبسکرپشن سے چلے گا۔"
+          : "3 شجرے پورے ہوتے ہی پرنٹ شیٹ، پی ڈی ایف اور سارے ڈاؤن لوڈ بند ہو جائیں گے، اس لیے گنتی اوپر آپ کے نام کے نیچے ہر وقت لکھی رہے گی۔")
+      : "<b>یہ آپ کا تیسرا اور آخری مفت شجرہ تھا، اور یہ نکل گیا ہے۔</b> "
+        +"اب سافٹ ویئر بلاک ہے: پرنٹ شیٹ اور شجرہ سکرین پر بھی نہیں کھلیں گے، پی ڈی ایف، تصویر، ایکسل فائل، کیس فائل اور خلاصہ سب بند ہیں، اور ای میل بدلنے سے بھی نئے مفت شجرے نہیں ملیں گے۔ "
+        +"آپ کا لکھا ہوا کیس ویسے ہی موجود ہے۔ 500 روپے فی مہینہ کی سبسکرپشن لے لیں، Redeem Code لگتے ہی سب کچھ پھر کھل جائے گا۔";
+    document.getElementById("noticeSub").hidden = left>0;
+    document.getElementById("noticeBg").classList.add("show");
+    applyLimitLock();
+  },650);
 }
 function demandSubscription(){
   document.getElementById("subDemand").innerHTML=
-    '<div class="deny-box"><b>آپ کے 3 مفت شجرے پورے ہو گئے ہیں۔</b> '
-    +"یہ چوتھا شجرہ ہے، اس لیے اس کی پرنٹ شیٹ، کیس فائل اور تصویر سبسکرپشن کے بعد نکلیں گی۔ "
+    '<div class="deny-box"><b>آپ کے 3 مفت شجرے پورے ہو گئے ہیں، اس لیے یہ بند ہے۔</b> '
+    +"پرنٹ شیٹ، پی ڈی ایف، شجرے کی تصویر، ایکسل فائل، کیس فائل اور خلاصہ، کچھ بھی نہیں نکلے گا، شیٹ سکرین پر بھی نہیں کھلے گی، اور ای میل بدلنے سے بھی نئے مفت شجرے نہیں ملیں گے، کیونکہ گنتی اسی ڈیوائس پر ہے۔ "
     +"آپ کا کام کہیں نہیں گیا، کیس اسی طرح سکرین پر ہے اور حوالہ جات اور Tutorial بھی کھلے ہیں۔ "
     +"500 روپے بھیج کر ثبوت واٹس ایپ پر بھیج دیں، آپ کا Redeem Code آ جائے گا اور پورا مہینہ کھل جائے گا۔</div>";
   openSubscription(true);
 }
-/* the one gate every output goes through */
+/* the one gate every output goes through: print, print file and PDF,
+   case file, Excel file, tree picture, copied summary */
 function shajraAccess(){
   if(isTutorialCase()) return true;
+  /* three made closes everything, the counted cases included, and it
+     stays closed whoever logs in next in this tab */
+  if(limitReached()){ demandSubscription(); return false; }
   if(!caseComplete()) return true;      /* an empty sheet is not a shajra */
   if(!account.email){
     openAccount();
     document.getElementById("loginMsg").innerHTML=
-      '<div class="note-box"><b>پہلے لاگ اِن کر لیں۔</b> شجرہ آپ کی ای میل پر گنا جاتا ہے، اسی لیے نکالنے سے پہلے کوڈ والا لاگ اِن کرنا ہوتا ہے۔ آپ کا کیس ویسے ہی سکرین پر ہے۔</div>';
+      '<div class="note-box"><b>پہلے لاگ اِن کر لیں۔</b> شجرہ آپ کے نام پر گنا جاتا ہے، اسی لیے نکالنے سے پہلے کوڈ والا لاگ اِن کرنا ہوتا ہے۔ آپ کا کیس ویسے ہی سکرین پر ہے۔</div>';
     return false;
   }
   var fp=caseFingerprint(), set=freeSet();
-  if(set[fp]) return true;
-  if(freeUsed()>=FREE_LIMIT){ demandSubscription(); return false; }
-  set[fp]=true; renderFreeMeter();
-  var left=FREE_LIMIT-freeUsed();
-  toast(left>0 ? "مفت شجرہ نمبر "+freeUsed()+" گن لیا گیا، "+left+" مفت شجرے باقی ہیں"
-               : "یہ آپ کا تیسرا مفت شجرہ تھا، اگلا شجرہ سبسکرپشن سے نکلے گا");
+  if(set[fp]) return true;               /* the same shajra again, not a new one */
+  set[fp]={name:(state.gender==="female"?"مرحومہ ":"مرحوم ")+(field("name")||""),
+           at:Date.now(), email:account.email};
+  /* the third shajra still has to come out, so the lock waits until
+     the download or the print window has taken the sheet */
+  if(limitReached()) setTimeout(renderFreeMeter,450); else renderFreeMeter();
+  warnShajraCounted();
   return true;
 }
 function openAccount(){
@@ -6501,9 +6819,21 @@ function openAccount(){
   document.getElementById("accountPanel").scrollIntoView({block:"start"});
 }
 function initAccount(){
-  var emailBox=document.getElementById("loginEmail"), codeBox=document.getElementById("otpCode");
+  var emailBox=document.getElementById("loginEmail"), codeBox=document.getElementById("otpCode"),
+      nameBox=document.getElementById("loginName");
   document.getElementById("btnLogin").addEventListener("click",openAccount);
   document.getElementById("btnAccSubscription").addEventListener("click",openSubscription);
+  document.querySelectorAll("[data-open-subscription]").forEach(function(b){
+    b.addEventListener("click",function(){ openSubscription(true) });
+  });
+  document.getElementById("noticeOk").addEventListener("click",function(){
+    document.getElementById("noticeBg").classList.remove("show");
+  });
+  document.getElementById("noticeSub").addEventListener("click",function(){
+    document.getElementById("noticeBg").classList.remove("show"); openSubscription(true);
+  });
+  /* one clock for the strip at the top and the account screen alike */
+  setInterval(tickSessionClock,1000);
   function show(step){
     ["loginStepEmail","loginStepOtp","accountHome"].forEach(function(id){
       document.getElementById(id).hidden = id!==step;
@@ -6522,6 +6852,19 @@ function initAccount(){
   }
   function sendOtp(){
     var email=emailBox.value.trim().toLowerCase();
+    var name=nameBox.value.replace(/\s+/g," ").trim() || accountNames[email] || "";
+    if(name.length<2){
+      document.getElementById("loginMsg").innerHTML='<div class="note-box"><b>پہلے اپنا نام لکھیں۔</b> لاگ اِن ہوتے ہی یہی نام اوپر نظر آئے گا اور آپ کے شجرے اسی نام پر گنے جائیں گے۔</div>';
+      nameBox.focus(); return;
+    }
+    if(boundEmail && email!==boundEmail){
+      document.getElementById("loginMsg").innerHTML=
+        '<div class="deny-box"><b>یہ ڈیمو ایک ہی ای میل پر چلتا ہے، اور وہ ای میل بندھ چکی ہے:</b> '
+        +'<span dir="ltr"><b>'+esc(boundEmail)+'</b></span>۔ '
+        +"دوسری ای میل کے لیے کوڈ نہیں بنے گا، چاہے نام کوئی بھی ہو، اور شجروں کی گنتی یا تیسرے کے بعد والا تالا بھی اس سے نہیں بدلے گا۔ "
+        +"اسی ای میل سے لاگ اِن کریں، آپ کے لیے ایک کمپیوٹر اور ساتھ ایک موبائل ہے۔ ای میل یا ڈیوائس بدلوانی ہو تو راؤ عتیق احمد خان سے واٹس ایپ پر کہنا ہوگا۔</div>";
+      emailBox.value=boundEmail; emailBox.focus(); emailBox.select(); return;
+    }
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
       document.getElementById("loginMsg").innerHTML='<div class="note-box">پوری ای میل لکھیں، جیسے <span dir="ltr">name@example.com</span>۔</div>';
       emailBox.focus(); return;
@@ -6529,12 +6872,12 @@ function initAccount(){
     var buf=new Uint32Array(1);
     if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
     else buf[0]=Math.floor(Math.random()*4294967296);
-    account.pending=email;
+    account.pending=email; account.pendingName=name; nameBox.value=name;
     account.otp=String(100000+buf[0]%900000);
     account.otpUntil=Date.now()+5*60*1000; account.otpSentAt=Date.now(); account.otpTries=0;
     show("loginStepOtp");
     document.getElementById("otpSentTo").innerHTML=
-      'کوڈ <span dir="ltr"><b>'+esc(email)+'</b></span> کے لیے بن گیا ہے۔ اصل نظام میں یہ کوڈ صرف اسی ای میل پر جائے گا اور سکرین پر کبھی نظر نہیں آئے گا۔';
+      esc(name)+'، کوڈ <span dir="ltr"><b>'+esc(email)+'</b></span> کے لیے بن گیا ہے۔ اصل نظام میں یہ کوڈ صرف اسی ای میل پر جائے گا اور سکرین پر کبھی نظر نہیں آئے گا۔';
     document.getElementById("otpDemoBox").innerHTML=
       '<div class="note-box">ڈیمو سرور سے جڑا نہیں ہے اور ای میل بھیج نہیں سکتا، اس لیے آزمائش کا کوڈ یہیں لکھا ہے: '
       +'<b dir="ltr" style="font-family:ui-monospace,monospace;font-size:22px;letter-spacing:.3em">'+account.otp+"</b></div>";
@@ -6545,6 +6888,12 @@ function initAccount(){
   document.getElementById("btnSendOtp").addEventListener("click",sendOtp);
   document.getElementById("btnResendOtp").addEventListener("click",sendOtp);
   emailBox.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); sendOtp() } });
+  nameBox.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); emailBox.focus() } });
+  /* a person who has been in before in this tab gets their own name back */
+  emailBox.addEventListener("change",function(){
+    var known=accountNames[emailBox.value.trim().toLowerCase()];
+    if(known && !nameBox.value.trim()) nameBox.value=known;
+  });
   document.getElementById("btnOtpBack").addEventListener("click",function(){
     account.otp=null; clearInterval(account.timer); show("loginStepEmail");
   });
@@ -6559,18 +6908,24 @@ function initAccount(){
       else fail("<b>کوڈ درست نہیں ہے۔</b> "+(3-account.otpTries)+" کوشش باقی ہے۔");
       codeBox.select(); return;
     }
-    account.email=account.pending; account.otp=null; clearInterval(account.timer);
-    document.getElementById("btnLogin").textContent="میرا اکاؤنٹ";
+    account.email=account.pending; account.name=account.pendingName;
+    account.loginAt=Date.now(); accountNames[account.email]=account.name;
+    boundEmail=account.email; thisDeviceCode();
+    account.otp=null; clearInterval(account.timer);
+    var loginBtn=document.getElementById("btnLogin");
+    loginBtn.textContent=account.name; loginBtn.title=account.name+" · میرا اکاؤنٹ";
     document.getElementById("accountWho").innerHTML=
-      '<b>لاگ اِن ہو گیا ہے۔</b> <span dir="ltr">'+esc(account.email)+"</span>";
+      "<b>"+esc(account.name)+"، لاگ اِن ہو گیا ہے۔</b> آپ کا نام اوپر آ گیا ہے اور اس کے نیچے آپ کی تفصیل، چلتا ہوا وقت اور شجروں کی گنتی ہر وقت نظر آتی رہے گی۔";
     show("accountHome"); renderFreeMeter();
-    toast("لاگ اِن ہو گیا ہے");
+    var u=freeUsed();
+    toast(u ? account.name+"، "+madeText(u)+"، "+leftText(u)
+            : "خوش آمدید "+account.name+"، آپ کے 3 مفت شجرے شروع ہو گئے ہیں");
   }
   document.getElementById("btnVerifyOtp").addEventListener("click",verify);
   codeBox.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); verify() } });
   document.getElementById("btnLogout").addEventListener("click",function(){
-    account.email=null; account.otp=null;
-    document.getElementById("btnLogin").textContent="لاگ اِن";
+    account.email=null; account.name=null; account.loginAt=0; account.otp=null;
+    var b=document.getElementById("btnLogin"); b.textContent="لاگ اِن"; b.title="";
     show("loginStepEmail"); renderFreeMeter(); toast("لاگ آؤٹ ہو گیا ہے");
   });
   renderFreeMeter();
@@ -6885,6 +7240,7 @@ document.addEventListener("DOMContentLoaded",function(){
       quick.counts[k]=Math.max(0,Math.min(max,(quick.counts[k]||0)+delta));
       renderQuick();
     } else if(t.id==="btnCsv"){
+      if(!shajraAccess()) return;
       var c=window._calc;
       var rows=[["نام","رشتہ","حیثیت","شناختی کارڈ","خاوند / والد","خاوند / والد کا شناختی کارڈ","حصہ","سہام","کل سہام","فیصد","رقبہ (K · M · SQ FT)","کل مربع فٹ","مرلے کا معیار","وجہ"]];
       c.display.filter(function(d){return d.kind!=="branchChild"}).forEach(function(d){
