@@ -4,6 +4,13 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
+<!-- Nothing this page does needs the network beyond its own fonts, so
+     the policy says so outright: no outside script, no connection
+     home, no form posting case data anywhere, no plugin or worker.
+     Case data typed here stays in this tab unless the person saves
+     the case file themselves. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; worker-src 'none'" />
+<meta name="referrer" content="no-referrer" />
 <link rel="icon" href="assets/font1.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/AmiriQuran.woff2" as="font" type="font/woff2" crossorigin>
 <style id="app-style">
@@ -405,7 +412,7 @@
     .maker .plaque-tip{width:22px; height:22px}
     .maker-main{grid-template-columns:88px minmax(0,1fr) 54px; gap:0 8px; margin-top:1px}
     .arch-portrait{width:88px; height:110px; padding:4px}
-    .arch-quran img{height:58px}
+    .arch-quran img{height:50px}
     .maker-kicker{font-size:9.5px; line-height:1.55}
     .maker-name{font-size:18px; line-height:1.55}
     .maker-en{font-size:8.5px; line-height:1.3}
@@ -854,18 +861,33 @@
   .sheet .tree-box{background:#fff; border-color:#b9c4b9; padding:8px 6px}
   .sheet .tree-box svg{margin:0 auto; max-width:100%}
   .sheet .foot{margin-top:11px; border-top:1px solid #ccc; padding-top:5px; color:#666; font-size:12.5px; line-height:1.95}
+  /* Rao, 20 Dec 2026: at the foot of the paper, who was present
+     when this shajra was made and when it was made, and nothing
+     more of Rao himself than one small line. His photograph has
+     left the print sheet altogether, and تیار کردہ · ڈیزائن و
+     ایڈیٹر راؤ عتیق احمد خان stands small on a single line at the
+     very bottom, with the numbers, because the page belongs to the
+     family on it. The حاضر وارث line is the attendance: the heir
+     who came in person and had the shajra made, named as present,
+     beside the date and the time the sheet was created. */
+  .sheet .doc-present{
+    display:flex; flex-wrap:wrap; gap:2px 22px; align-items:baseline;
+    margin-top:9px; border-top:1px solid #b9c4b9; padding-top:5px;
+    font-size:13.5px; line-height:1.95; color:#24382e;
+  }
+  .sheet .doc-present b{color:#0b4f36}
+  .sheet .doc-present .dp-name{font-size:15px; font-weight:700; color:#0b4f36}
+  .sheet .doc-present .dp-when{margin-inline-start:auto; color:#444}
+  .sheet .made-when{font-weight:700; color:#0b4f36; unicode-bidi:isolate; white-space:nowrap}
+  .sheet .doc-present .en-date,.sheet .doc-maker .ph{
+    font-family:system-ui,sans-serif; font-weight:700;
+    direction:ltr; unicode-bidi:embed; color:#0b4f36}
   .sheet .doc-maker{
-    display:flex; align-items:center; gap:14px; margin-top:9px;
-    border-top:3px double #0b4f36; padding-top:7px;
+    margin-top:5px; border-top:3px double #0b4f36; padding-top:4px;
+    font-size:11.5px; line-height:1.9; color:#555; text-align:center;
   }
-  .sheet .doc-maker img{
-    width:52px; height:72px; flex:none; object-fit:cover; object-position:50% 12%;
-    border-radius:8px; border:1.5px solid #a87b24; background:#fff;
-  }
-  .sheet .doc-maker .dm-role{font-size:12px; line-height:1.9; color:#a87b24; font-weight:700}
-  .sheet .doc-maker .dm-name{font-size:17px; line-height:1.85; font-weight:700; color:#0b4f36}
-  .sheet .doc-maker .dm-line{font-size:13px; line-height:1.9; color:#444}
-  .sheet .doc-maker .ph{font-family:system-ui,sans-serif; font-size:12.5px; font-weight:700; direction:ltr; unicode-bidi:embed; color:#0b4f36}
+  .sheet .doc-maker b{color:#0b4f36}
+  .sheet .doc-maker .ph{font-size:11px}
 
 
   /* ---------- Muhammadan Law references ---------- */
@@ -1109,11 +1131,30 @@
   .terms b{color:var(--ink)}
   .terms .en-head{font-family:system-ui,sans-serif; font-size:13px; font-weight:700;
     letter-spacing:.05em; color:var(--muted)}
-  /* Rao: the admin sees every detail, the customer sees only the
-     Redeem Code box. Everything marked admin-only stays hidden until
-     the admin login in tab 7 adds .admin-on to the body. */
-  body:not(.admin-on) .admin-only{display:none !important}
-  body:not(.admin-on) .redeem-panel{max-width:540px; margin:26px auto}
+  /* No admin material ships in this file at all, so there is no
+     hidden class to switch off; a visitor gets the code box alone. */
+  .lbl-short{display:none}
+
+  .free-meter{max-width:1460px; margin:0 auto; padding:0 24px 8px; font-size:14.5px;
+    line-height:1.9; color:#c8ddcd; text-align:center}
+  .free-meter b{color:#f2dc9e}
+  .free-meter .dots{direction:ltr; unicode-bidi:isolate; letter-spacing:3px; color:#e6c87a}
+  .account-panel{max-width:760px; margin:18px auto}
+  .otp-box{font-family:ui-monospace,Menlo,Consolas,monospace !important; font-size:30px !important;
+    letter-spacing:.55em; text-align:center; padding-inline-start:.55em !important}
+  .print-locked-note{display:none}
+  @media print{
+    body.print-locked .wrap, body.print-locked header{display:none !important}
+    body.print-locked .print-locked-note{display:block; font-size:20px; line-height:2.1;
+      text-align:center; padding:40mm 18mm}
+  }
+  .redeem-panel{max-width:760px; margin:26px auto}
+  .admin-locked{text-align:center; max-width:680px; margin:18px auto}
+  .admin-locked .lock-badge{width:66px; height:66px; margin:2px auto 4px; display:grid; place-items:center;
+    border-radius:50%; color:#d9b45b; background:linear-gradient(160deg,#0d4a30,#07301f);
+    border:2px solid #c9a227; box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 4px 12px rgba(7,48,31,.35)}
+  .admin-locked .lock-badge svg{width:36px; height:36px}
+  .admin-locked h3{color:var(--green)}
   .redeem-panel{border:1.5px solid var(--gold); background:var(--gold-soft); scroll-margin-top:84px}
   .price-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:12px}
   .price-card{border:1.5px solid var(--line); border-radius:16px; background:var(--panel2); padding:10px 18px 14px}
@@ -1291,11 +1332,9 @@
   .sheet[data-paper="a4"] .sig .line{height:20px}
   .sheet[data-paper="a4"] .officers{gap:3px 22px; margin-top:7px}
   .sheet[data-paper="a4"] .foot{font-size:11.5px; line-height:1.8; margin-top:7px; padding-top:3px}
-  .sheet[data-paper="a4"] .doc-maker{margin-top:6px; padding-top:5px; gap:11px}
-  .sheet[data-paper="a4"] .doc-maker img{width:44px; height:60px}
-  .sheet[data-paper="a4"] .doc-maker .dm-role{font-size:11px; line-height:1.75}
-  .sheet[data-paper="a4"] .doc-maker .dm-name{font-size:15px; line-height:1.75}
-  .sheet[data-paper="a4"] .doc-maker .dm-line{font-size:12px; line-height:1.75}
+  .sheet[data-paper="a4"] .doc-present{margin-top:6px; padding-top:3px; font-size:12px; line-height:1.85}
+  .sheet[data-paper="a4"] .doc-present .dp-name{font-size:13px}
+  .sheet[data-paper="a4"] .doc-maker{margin-top:4px; padding-top:3px; font-size:10.5px; line-height:1.85}
 
   /* ---------- crisp premium type, Rao 20 Dec 2026 ----------
      The lettering looked hazy for three plain reasons, and none of them
@@ -1558,7 +1597,7 @@
   .update-facts .stat .v{font-size:28px; line-height:1.8}
   .version-path .vp{font-size:20px}
   .update-link-row input[type="url"]{min-height:70px; font-size:20px}
-  body:not(.admin-on) .redeem-panel{max-width:840px}
+  .redeem-panel{max-width:840px}
   /* tables on screen: double type, cards until the screen is wide */
   table{font-size:27px}
   th{font-size:24px; line-height:1.75; padding:8px 12px; white-space:normal;
@@ -2611,7 +2650,8 @@
   }
   @media (max-width:640px){
     .toolbar-actions{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%}
-    .tbtn-tutorial{grid-column:span 2}
+    .price-grid{grid-template-columns:minmax(0,1fr)}
+    .free-meter{padding:0 10px 7px; font-size:13px}
     .tbtn{font-size:16.5px; padding:2px 8px; white-space:nowrap; min-height:54px}
     .tbtn-icon{gap:5px; padding-inline-start:8px}
     .tbtn-icon svg{width:21px; height:21px}
@@ -2678,19 +2718,74 @@
   .toolbar-actions{gap:9px}
   .tbtn{font-size:17.5px; min-height:48px; padding:2px 18px}
   .tbtn-icon svg{width:26px; height:26px}
-  .maker{padding:10px 22px 14px}
-  .maker .bismillah-plaque{min-height:74px}
-  .maker-main{grid-template-columns:156px minmax(0,1fr) 124px}
-  .arch-portrait{width:156px; height:184px}
-  .arch-quran img{height:100px}
-  .maker-phone{min-height:46px; padding:2px 18px}
-  .ayat{padding:14px 20px 16px}
+  /* Rao, 20 Dec 2026, in three breaths: the information banner at
+     the front first a little lower, then half its height, and with
+     every line still clean and plain to read at that height. A trim
+     could never do that, so the banner is laid out again at the
+     smaller measure rather than shrunk: a low Basmala plaque, the
+     portrait and the Qur'an at the height of the words beside them
+     instead of towering over them, the verse in a wider panel so
+     it takes fewer lines, and the empty green gone from every edge.
+     Nothing leaves — his name in both scripts, the service, the
+     place, both numbers and the whole verse are all here — and the
+     writing keeps a reading size with its stroke and its bright
+     colour, because what gave way was room, not letters. The
+     print sheet's own heading is untouched. */
+  .maker{padding:4px 18px 6px; row-gap:3px; column-gap:18px; margin-top:16px;
+    border-radius:18px; grid-template-columns:minmax(0,1.32fr) minmax(330px,1fr)}
+  .maker .bismillah-row{gap:12px; margin:0 4px}
+  .maker .bismillah-plaque{min-height:31px; padding:0 46px}
+  .maker .bismillah{font-size:16.5px; line-height:1.85}
+  .maker .plaque-tip{width:20px; height:20px}
+  .maker .rule-star{width:20px; height:20px}
+  .maker-main{grid-template-columns:96px minmax(0,1fr) 80px; gap:2px 16px; margin-top:0}
+  .arch-portrait{width:96px; height:126px; padding:4px}
+  .arch-quran{padding:4px}
+  .arch-quran img{height:66px}
+  .arch .medal{width:20px; height:20px; bottom:-7px}
+  /* Nastaleeq needs its rise and fall, so the room for it comes
+     from a row rather than from the letters: ڈیزائن و ایڈیٹر and
+     RAO ATEEQ AHMAD KHAN share one line under his name, and what
+     that frees goes back into the size and the line height of
+     every Urdu line, at the same half height */
+  .maker-text{display:grid; justify-content:center; align-items:baseline;
+    column-gap:16px; grid-template-columns:auto auto;
+    grid-template-areas:"name name" "kicker en" "service service"
+      "place place" "contacts contacts"}
+  .maker-kicker{grid-area:kicker; font-size:13px; line-height:1.75; margin:0;
+    color:#e2cf96; text-align:center}
+  .maker-kicker .en{font-size:10.5px}
+  .maker-name{grid-area:name; font-size:26px; line-height:1.72; padding:0 4px;
+    text-align:center}
+  .maker-en{grid-area:en; font-size:11px; margin:0; line-height:1.35;
+    letter-spacing:.16em; text-align:center}
+  .maker-service{grid-area:service; font-size:15.5px; line-height:1.78;
+    color:#f0f6e8; text-align:center; -webkit-text-stroke:.32px currentColor}
+  .maker-place{grid-area:place; font-size:13.5px; line-height:1.78; margin:0;
+    color:#cfe0d2; text-align:center}
+  .maker-contacts{grid-area:contacts; gap:8px; margin-top:4px; flex-wrap:nowrap;
+    justify-content:center}
+  .maker-phone{min-height:32px; padding:1px 14px; font-size:14px; gap:6px;
+    white-space:nowrap}
+  .maker-phone .wa-icon{width:19px; height:19px}
+  .ayat{padding:5px 16px 7px}
+  .ayat-label{font-size:12.5px; line-height:1.7; margin:0}
+  .ayat-ar{font-size:18px; line-height:1.85}
+  .ayat-ur{font-size:14px; line-height:1.85; margin-top:2px; color:#3d2f0d}
+  @media (max-width:1180px){ .ayat{margin-top:8px} }
 
-  /* the seven stages, one line, one tray */
-  .tabs{padding:16px 0 14px}
-  .tabs-in{display:grid; gap:5px; padding:8px; border-radius:24px;
+  /* the seven stages, one line, one tray. Rao asked once more, 20 Dec
+     2026, for a little less room between the tabs so more of them
+     stand in sight together: the tray's gap and its own padding, and
+     each tab's side padding, come down another step. All seven
+     already share the one line, so what the room buys is width for
+     each full name, which is what stops a name wrapping or crowding
+     on a narrower screen. The writing, the heights and the pressed
+     green face are untouched, so nothing got harder to read or tap. */
+  .tabs{padding:14px 0 12px}
+  .tabs-in{display:grid; gap:2px; padding:5px; border-radius:22px;
     grid-template-columns:1.16fr .94fr 1.12fr 1.04fr .92fr 1.24fr .76fr}
-  .tab{flex:none; min-width:0; min-height:60px; padding:3px 8px 6px; gap:8px;
+  .tab{flex:none; min-width:0; min-height:60px; padding:3px 4px 6px; gap:5px;
     border-radius:16px; font-size:17.5px; line-height:1.65; white-space:nowrap;
     justify-content:center}
   .tab:last-child{grid-column:auto}
@@ -2713,17 +2808,159 @@
   .fields.area-fields input[type="number"],.fields.area-fields select{min-height:52px}
   .btn{font-size:19px; min-height:54px; padding:2px 28px}
   .btn.small{font-size:17.5px; min-height:47px; padding:0 22px}
-  .seg button{font-size:18.5px; min-height:48px; padding:2px 20px}
-  .seg,.cnic-tabs,.ref-tabs,.witness-role-options{padding:6px; gap:5px}
+  .seg button{font-size:18.5px; min-height:48px; padding:2px 13px}
+  /* the small choice trays inside the forms tighten with the main
+     tabs, so عام شناختی کارڈ / اوورسیز پاکستانی, خاوند / والد and
+     the witness roles also sit closer and more of a row is in sight */
+  .seg,.cnic-tabs,.ref-tabs,.witness-role-options{padding:4px; gap:3px}
   .cnic-tabs button{min-height:42px}
+  /* Rao, 20 Dec 2026: the one box that does not stand blank is the
+     identity card. Its dashes have to show — _____-_______-_ , five
+     digits, a dash, seven, a dash, one — so it is plain where the
+     number goes. The marks are a layer over the box rather than
+     anything in it, in the same monospace face and spacing as the
+     digits, so each mark sits exactly under the digit that will
+     replace it: the typed part turns to spaces and the dashes ahead
+     of the caret stay in sight until the number reaches them. The
+     dashes carry the green, the digit marks stay pale gold, and
+     nothing here can be saved, printed or mistaken for a number,
+     because the box itself still holds only what was typed. */
+  .cnic-box{position:relative}
+  .cnic-mask{
+    position:absolute; inset:0; z-index:2; display:flex; align-items:center;
+    padding:2px 16px; border:1.5px solid transparent; overflow:hidden;
+    direction:ltr; text-align:left; pointer-events:none;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:17.5px; font-weight:600; letter-spacing:.03em; line-height:1.7;
+    white-space:pre; color:#b3a174; -webkit-text-stroke:0;
+    transition:transform .12s ease;
+  }
+  .cnic-mask>span{white-space:pre}
+  .cnic-mask i{font-style:normal; color:#0b4f36}
+  .cnic-box:focus-within .cnic-mask{transform:translateY(-2px)}
+  /* Rao, 20 Dec 2026: clicking the date of death always opens a
+     calendar, a handsome one in the page's own dress, and the date
+     still reads DD/MM/YYYY. It is ours rather than the browser's,
+     for the same reason the box is: a native picker follows the
+     phone's locale and would hand 7 April back as 04/07/1997, and
+     it would arrive in grey system chrome beside the emerald and
+     gold. So the calendar wears the banner's deep green header
+     with its gold stars, an ivory body in a gold frame, and days
+     as the same raised pieces as every other choice on the page,
+     the chosen one taking the green face. The month and the year
+     are lists of their own, because a death in 1997 is a long way
+     to step back a month at a time. Typing still works exactly as
+     before; the calendar follows a date as it is typed. */
+  .date-box{position:relative; display:block}
+  .date-box input.date-input{padding-right:16px; padding-left:46px; cursor:pointer}
+  .date-icon{position:absolute; left:13px; top:50%; width:24px; height:24px;
+    transform:translateY(-50%); color:#0b4f36; pointer-events:none;
+    filter:drop-shadow(0 1px 0 rgba(255,255,255,.9))}
+  .cal{
+    position:fixed; z-index:80; width:336px; max-width:calc(100vw - 16px);
+    padding:9px; border-radius:21px; border:2px solid #c79c3e;
+    background:var(--stars-soft), var(--p-face); background-size:72px 72px,auto;
+    box-shadow:inset 0 2px 0 #ffffff, inset 0 0 0 5px rgba(168,123,36,.16),
+      0 6px 10px rgba(0,0,0,.35), 0 34px 64px -14px rgba(0,0,0,.75);
+    font-family:var(--urdu);
+  }
+  .cal[hidden]{display:none}
+  .cal-head{
+    display:flex; align-items:center; gap:8px; padding:7px 9px; border-radius:15px;
+    border:1.5px solid #e6c87a; color:#f2dc9e;
+    background:var(--stars), var(--g-deep); background-size:72px 72px,auto;
+    box-shadow:inset 0 2px 0 rgba(242,220,158,.55), inset 0 -4px 10px rgba(0,0,0,.45),
+      0 4px 0 #03180f, 0 12px 22px -8px rgba(4,38,26,.65);
+  }
+  .cal-title{flex:1; display:flex; gap:7px; min-width:0}
+  .cal-title select{
+    flex:1; min-width:0; width:auto; min-height:42px; padding:0 8px;
+    font-size:17px; line-height:1.7; border-radius:11px; text-align:center;
+    border:1.5px solid #d8ae5a; color:#0b4f36;
+    background:linear-gradient(180deg,#fffdf4,#f2e7c6);
+    box-shadow:inset 0 2px 0 #ffffff, 0 3px 0 #6e4f0d;
+    -webkit-text-stroke:.3px currentColor; cursor:pointer;
+  }
+  .cal-title select#calYear{flex:0 0 96px; font-family:system-ui,sans-serif;
+    font-size:16px; font-weight:700; letter-spacing:.04em; -webkit-text-stroke:0}
+  .cal-nav{
+    flex:none; width:40px; height:42px; display:grid; place-items:center;
+    border-radius:12px; border:1.5px solid #e6c87a; color:#f7e9c2; cursor:pointer;
+    background:linear-gradient(180deg,#17694a,#0b4630 55%,#06301f);
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.35), 0 4px 0 #03180f;
+    transition:transform .12s ease, filter .12s ease;
+  }
+  .cal-nav svg{width:18px; height:18px}
+  .cal-nav:hover{filter:brightness(1.15)}
+  .cal-nav:active{transform:translateY(3px)}
+  .cal-week{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px;
+    margin:9px 2px 3px; text-align:center}
+  .cal-week span{font-size:13px; line-height:1.8; color:#0b4f36; font-weight:700;
+    -webkit-text-stroke:.3px currentColor}
+  .cal-week span.cal-fri{color:#a87b24}
+  .cal-days{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px;
+    padding:5px; border-radius:15px; border:1.5px solid #cbbd94; background:var(--tray);
+    box-shadow:var(--tray-shadow)}
+  .cal-days button{
+    min-height:39px; padding:0; border-radius:10px; cursor:pointer;
+    border:1.5px solid #b3a174; background:var(--c-face); color:#24382e;
+    font-family:system-ui,sans-serif; font-size:15px; font-weight:600; line-height:1;
+    box-shadow:inset 0 2px 0 #ffffff, inset 0 -3px 7px rgba(124,90,20,.14),
+      0 3px 0 #a3905f;
+    transition:transform .1s ease, filter .1s ease;
+  }
+  .cal-days button:hover{filter:brightness(1.05); color:#0b4f36}
+  .cal-days button:active{transform:translateY(3px)}
+  .cal-days button.cal-out{opacity:.38; box-shadow:none}
+  .cal-days button.cal-today{border-color:#a87b24;
+    box-shadow:inset 0 0 0 2px rgba(230,200,122,.95), 0 3px 0 #a87b24}
+  .cal-days button[aria-pressed="true"]{
+    background:var(--stars), var(--g-face); background-size:72px 72px,auto;
+    border-color:#e6c87a; color:#f7e9c2; font-weight:800; opacity:1;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.45), inset 0 0 0 2px rgba(230,200,122,.4),
+      0 3px 0 #03180f, 0 8px 16px -5px rgba(4,38,26,.7);
+    text-shadow:0 1px 2px rgba(0,0,0,.6);
+  }
+  .cal-foot{display:flex; align-items:center; gap:8px; margin-top:9px}
+  .cal-act{
+    flex:none; min-height:40px; padding:0 16px; border-radius:12px; cursor:pointer;
+    font-family:var(--urdu); font-size:15.5px; line-height:1.7;
+    border:1.5px solid #c79c3e; color:#f7e9c2;
+    background:var(--stars), var(--g-face); background-size:72px 72px,auto;
+    box-shadow:inset 0 2px 0 rgba(255,255,255,.4), 0 4px 0 #03180f;
+    text-shadow:0 1px 2px rgba(0,0,0,.6); -webkit-text-stroke:.3px currentColor;
+  }
+  .cal-act.cal-clear{background:var(--c-face); color:#0b4f36; border-color:#b3a174;
+    text-shadow:none; box-shadow:inset 0 2px 0 #ffffff, 0 4px 0 #a3905f}
+  .cal-act:active{transform:translateY(3px)}
+  .cal-chosen{flex:1; text-align:center; font-family:system-ui,sans-serif;
+    font-size:15px; font-weight:700; letter-spacing:.05em; color:#0b4f36}
+  /* Rao, 20 Dec 2026: لیگل and اے فور in the print tab come down to
+     the size of the other small tabs. They were cards 400px wide
+     with a tall sheet drawn on each, for a choice between two
+     pieces of paper; the little sheet, the name and the size are
+     all still there, in a tile that leaves the page to the sheet
+     underneath it. The chosen one still takes the green face. */
+  .paper-picker{grid-template-columns:repeat(2,minmax(0,262px)); gap:6px; margin:8px 0 2px}
+  .paper-opt{flex-direction:row; align-items:center; text-align:right; gap:9px;
+    padding:5px 12px 7px 10px; border-radius:15px; min-height:56px}
+  .paper-opt .icon-legal{width:22px; height:36px}
+  .paper-opt .icon-a4{width:24px; height:33px}
+  .paper-opt .sheet-icon::before{top:5px; box-shadow:0 5px 0 #e3ece4,0 10px 0 #e3ece4}
+  .paper-opt .sheet-icon::after{bottom:5px}
+  .paper-opt .paper-name{font-size:16.5px; line-height:1.7}
+  .paper-opt .paper-name .en{font-size:13.5px}
+  .paper-opt .paper-dim{font-size:12.5px; line-height:1.75}
+  .paper-opt .paper-dim .en{font-size:11.5px}
+  .paper-opt .paper-check{width:17px; height:17px; top:6px; left:6px; font-size:11px}
   .ref-tabs button{min-height:48px}
   .witness-role-options button{min-height:50px; font-size:18.5px}
   /* Rao, 20 Dec 2026: پوتا، پوتی، نواسا، نواسی at the very size of the
      عام شناختی کارڈ tabs, no bigger. The four sit in one line at every
      width now, and the pressed one still takes the green face, which
      was already right and has not been touched. */
-  .branch-child-options{grid-template-columns:repeat(4,minmax(0,1fr)); padding:5px; gap:4px; border-radius:17px}
-  .branch-child-options button{min-height:42px; font-size:16px; padding:1px 6px 3px;
+  .branch-child-options{grid-template-columns:repeat(4,minmax(0,1fr)); padding:3px; gap:2px; border-radius:17px}
+  .branch-child-options button{min-height:42px; font-size:16px; padding:1px 3px 3px;
     line-height:1.7; border-radius:12px}
   .row-actions{margin-top:18px}
   .icon-btn,.person .icon-btn{width:42px; height:42px; min-height:42px}
@@ -2741,7 +2978,7 @@
     .sheet table.responsive tr.branch-kid-tr{margin-inline-start:0}
   }
   @media (max-width:1080px){
-    .tab{font-size:15.5px; min-height:58px; gap:6px; padding:3px 5px 6px; white-space:normal}
+    .tab{font-size:15.5px; min-height:58px; gap:4px; padding:3px 3px 6px; white-space:normal}
     .tab .n{width:26px; height:26px; font-size:14px}
   }
   @media (max-width:700px){
@@ -2750,21 +2987,54 @@
     .tbtn{flex:1 1 auto; font-size:15.5px; min-height:44px; padding:2px 12px; white-space:nowrap}
     .tbtn-tutorial{grid-column:auto}
     .tbtn-icon svg{width:20px; height:20px}
-    .maker{padding:8px 12px 12px}
-    .maker .bismillah-plaque{min-height:66px; padding:4px 36px}
-    .arch-portrait{width:118px; height:146px}
-    .arch-quran{width:118px}
-    .arch-quran img{height:98px}
-    .ayat{padding:12px 14px 14px; margin-top:12px}
-    .maker-phone{min-height:44px; padding:2px 16px}
+    /* half height on a phone takes a new arrangement, not smaller
+       letters: the portrait and the Qur'an stand beside his name
+       again instead of over it in a row of their own, and the
+       service, the place and both numbers take the full width
+       underneath, each on one clean line */
+    .maker{padding:5px 10px 8px; margin-top:12px; border-radius:16px}
+    .maker .bismillah-plaque{min-height:29px; padding:0 34px}
+    .maker .bismillah{font-size:min(15.5px,4.4vw)}
+    .maker-main{
+      grid-template-columns:70px minmax(0,1fr) 60px; gap:0 10px; margin-top:3px;
+      grid-template-areas:
+        "portrait kicker quran"
+        "portrait name quran"
+        "portrait en quran"
+        "service service service"
+        "place place place"
+        "contacts contacts contacts";
+    }
+    .maker-text{display:contents}
+    .arch-portrait{grid-area:portrait; width:70px; height:80px; padding:4px;
+      margin:0; align-self:center; justify-self:center}
+    .arch-quran{grid-area:quran; width:60px; margin:0; align-self:center;
+      justify-self:center; padding:4px}
+    .arch-quran img{height:58px}
+    .maker-kicker{grid-area:kicker; font-size:11.5px; text-align:center; margin:0}
+    .maker-kicker .en{font-size:9.5px; letter-spacing:.14em}
+    .maker-name{grid-area:name; font-size:21.5px; line-height:1.75; text-align:center;
+      padding:0 2px}
+    .maker-en{grid-area:en; font-size:10px; text-align:center; letter-spacing:.13em;
+      text-indent:.13em; margin:1px 0 0}
+    .maker-service{grid-area:service; font-size:14px; line-height:1.9;
+      text-align:center; margin-top:2px}
+    .maker-place{grid-area:place; font-size:12.5px; line-height:1.9; text-align:center}
+    .maker-contacts{grid-area:contacts; gap:7px; margin-top:4px; flex-wrap:nowrap}
+    .maker-phone{flex:1 1 0; justify-content:center; min-height:34px;
+      padding:1px 6px; font-size:14px}
+    .ayat{padding:4px 12px 6px; margin-top:6px}
+    .ayat-label{display:block; font-size:11.5px; line-height:1.85}
+    .ayat-ar{font-size:15.5px; line-height:2}
+    .ayat-ur{font-size:12.5px; line-height:1.95; margin-top:3px}
     /* still one line on a phone: the number sits above the name and
        the full name wraps under it, so all seven are in sight at
        once and the case starts a screen sooner */
-    .tabs{padding:12px 0 12px}
-    .tabs-in{gap:3px; padding:6px; border-radius:19px;
+    .tabs{padding:10px 0 10px}
+    .tabs-in{gap:2px; padding:4px; border-radius:18px;
       grid-template-columns:repeat(7,minmax(0,1fr))}
     .tab{flex-direction:column; justify-content:flex-start; gap:1px;
-      min-height:92px; padding:7px 2px 8px; border-radius:13px;
+      min-height:92px; padding:7px 1px 8px; border-radius:13px;
       font-size:12.5px; line-height:1.7; white-space:normal; text-align:center}
     .tab .n{width:21px; height:21px; font-size:12px; margin-bottom:2px}
     .panel{padding:20px 16px 22px; margin-bottom:16px}
@@ -2772,19 +3042,61 @@
     .fields{gap:11px}
     input[type="text"],input[type="number"],input[type="date"],select,
     input[type="email"],input[type="tel"]{min-height:52px}
+    /* the phone's boxes take 20px writing, so the card's marks take
+       it too or they would drift out from under the digits */
+    .cnic-mask{font-size:20px}
     .btn{font-size:18.5px; min-height:50px}
     .seg button{font-size:17.5px; min-height:46px}
     .witness-role-options button{min-height:48px}
-    .branch-child-options{grid-template-columns:repeat(4,minmax(0,1fr)); padding:4px; gap:3px}
-    .branch-child-options button{min-height:40px; font-size:15px; padding:1px 2px 3px}
+    .branch-child-options{grid-template-columns:repeat(4,minmax(0,1fr)); padding:3px; gap:2px}
+    .branch-child-options button{min-height:40px; font-size:15px; padding:1px 1px 3px}
+    .paper-picker{grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px}
+    .paper-opt{gap:7px; padding:4px 8px 6px; min-height:48px}
+    /* the size says it on a phone; the long note under it was what
+       made these two tiles three lines tall */
+    .paper-opt .paper-note{display:none}
+    .paper-opt .paper-name{font-size:15.5px}
+    .paper-opt .paper-dim{font-size:11.5px}
     table.responsive tr.branch-kid-tr{margin-inline-start:14px}
-  }
-  @media (max-width:640px){
-    /* the banner's own two-column phone arrangement, restated here
-       because the tighter desktop columns above would otherwise
-       squeeze Rao's name into the middle of the portrait and the
-       Qur'an */
-    .maker-main{grid-template-columns:1fr 1fr}
+
+    /* Rao, 20 Dec 2026: the phone view itself gets better, with as
+       many tabs in sight as a phone allows. All seven were already
+       in one line, but full names wrapped into tall thin columns
+       and the bar scrolled away, so in practice he saw none of them
+       while working. Now the bar sticks to the top of the phone,
+       each tab carries a short name at a larger size, and the
+       toolbar above it folds into two tidy rows, which together
+       hand back roughly a third of the first screen to the case. */
+    .lbl-full{display:none}
+    .lbl-short{display:inline}
+    .wrap{padding:0 8px 56px}
+    .toolbar-in{padding:8px 10px 10px; gap:6px 10px}
+    .case-title{font-size:23px; line-height:1.7}
+    .case-sub{display:none}
+    .toolbar-actions{display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:6px; width:100%}
+    .tbtn{font-size:14.5px; min-height:42px; padding:1px 4px 3px; gap:5px;
+      justify-content:center; border-radius:13px}
+    .tbtn-en,.tbtn-reset,.tbtn-tutorial{font-size:11.5px; letter-spacing:.01em}
+    .tbtn-icon svg{width:17px; height:17px; flex:none}
+    .price-grid{grid-template-columns:minmax(0,1fr)}
+    .free-meter{padding:0 10px 7px; font-size:13px}
+    .tabs{position:sticky; top:0; z-index:60; padding:6px 0 8px; margin:0 -8px;
+      padding-inline:8px;
+      background:linear-gradient(180deg,rgba(4,32,21,.97),rgba(4,32,21,.92));
+      backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px)}
+    .tabs-in{border-radius:16px}
+    .tab{min-height:60px; padding:5px 1px 4px; font-size:14px; line-height:1.65;
+      justify-content:center}
+    .tab .n{width:20px; height:20px; font-size:11.5px; margin-bottom:1px}
+    .tab[aria-selected="true"]{box-shadow:inset 0 0 0 1.5px rgba(230,200,122,.9)}
+    .panel{padding:14px 12px 16px; margin-bottom:12px; border-radius:18px}
+    .panel h2{font-size:22px; line-height:1.75}
+    .panel h3{font-size:19px; line-height:1.75}
+    .panel>h2,.panel>h3:first-child{padding:2px 14px 6px; margin-bottom:10px}
+    .hint{font-size:15px; line-height:1.9; margin-bottom:10px}
+    .fields{gap:9px}
+    section[data-pane]{scroll-margin-top:82px}
   }
   }
 
@@ -2831,15 +3143,17 @@
     </div>
     <div class="toolbar-actions">
       <button class="tbtn solid" id="btnNew" type="button">نیا کیس</button>
-      <button class="tbtn tbtn-icon" id="btnSave" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="svGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="svCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#d9d0b6"/></linearGradient><linearGradient id="svGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145c40"/><stop offset="1" stop-color="#06301f"/></linearGradient></defs><path d="M10.5 4.5 H31 L41.5 15 V39.5 a4 4 0 0 1-4 4 h-27 a4 4 0 0 1-4-4 v-31 a4 4 0 0 1 4-4 Z" fill="url(#svGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 7.5 H29.8 L38.5 16.2 V39.5 a1 1 0 0 1-1 1 h-27 a1 1 0 0 1-1-1 v-31 a1 1 0 0 1 1-1 Z" fill="none" stroke="rgba(255,248,220,.65)" stroke-width="1.1"/><rect x="13.5" y="4.5" width="18" height="11.5" rx="1.6" fill="url(#svCream)" stroke="#7d5a10" stroke-width="1.4"/><rect x="24.5" y="7" width="4.6" height="6.6" rx="1" fill="#0a4631"/><rect x="16.4" y="7" width="2" height="6.6" rx="1" fill="rgba(125,90,16,.35)"/><rect x="12" y="20.5" width="24" height="19" rx="2.4" fill="url(#svGreen)" stroke="#04241a" stroke-width="1.3"/><rect x="14.2" y="22.7" width="19.6" height="14.6" rx="1.6" fill="none" stroke="#e6c87a" stroke-width="1"/><g fill="none" stroke="#ecd28d" stroke-width="1.15"><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8"/><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8" transform="rotate(45 24 30)"/></g><circle cx="24" cy="30" r="1.7" fill="#f2dc9e"/></svg><span>کیس فائل محفوظ کریں</span></button>
-      <button class="tbtn tbtn-icon" id="btnOpen" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="opGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="opGoldBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ae5a"/><stop offset="1" stop-color="#a67c22"/></linearGradient><linearGradient id="opCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#efe4c6"/></linearGradient></defs><path d="M6 13.5 a3.5 3.5 0 0 1 3.5-3.5 h8.6 l4.4 4.6 H38.5 A3.5 3.5 0 0 1 42 18.1 V40 H6 Z" fill="url(#opGoldBack)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 30 V8.5 a2.5 2.5 0 0 1 2.5-2.5 h11.5 l7 7 V30 Z" fill="url(#opCream)" stroke="#a98c4c" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.5 6 v5 a2 2 0 0 0 2 2 h5 Z" fill="#e2d3a8" stroke="#a98c4c" stroke-width="1.1" stroke-linejoin="round"/><g stroke="#145c40" stroke-width="1.7" stroke-linecap="round"><path d="M17.5 11.5 h6.5"/><path d="M17.5 16 h13"/><path d="M17.5 20.5 h9.5"/></g><path d="M3.8 21.5 h40.4 l-3.4 18.6 a4 4 0 0 1-3.9 3.4 H11.1 a4 4 0 0 1-3.9-3.4 Z" fill="url(#opGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 24.5 h35.2" fill="none" stroke="rgba(255,248,220,.7)" stroke-width="1.2" stroke-linecap="round"/><g fill="none" stroke="#8a6318" stroke-width="1.15" opacity=".85"><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8"/><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8" transform="rotate(45 24 33)"/></g><circle cx="24" cy="33" r="1.6" fill="#0a4631"/></svg><span>کیس کھولیں</span></button>
+      <button class="tbtn tbtn-icon" id="btnSave" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="svGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="svCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#d9d0b6"/></linearGradient><linearGradient id="svGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145c40"/><stop offset="1" stop-color="#06301f"/></linearGradient></defs><path d="M10.5 4.5 H31 L41.5 15 V39.5 a4 4 0 0 1-4 4 h-27 a4 4 0 0 1-4-4 v-31 a4 4 0 0 1 4-4 Z" fill="url(#svGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 7.5 H29.8 L38.5 16.2 V39.5 a1 1 0 0 1-1 1 h-27 a1 1 0 0 1-1-1 v-31 a1 1 0 0 1 1-1 Z" fill="none" stroke="rgba(255,248,220,.65)" stroke-width="1.1"/><rect x="13.5" y="4.5" width="18" height="11.5" rx="1.6" fill="url(#svCream)" stroke="#7d5a10" stroke-width="1.4"/><rect x="24.5" y="7" width="4.6" height="6.6" rx="1" fill="#0a4631"/><rect x="16.4" y="7" width="2" height="6.6" rx="1" fill="rgba(125,90,16,.35)"/><rect x="12" y="20.5" width="24" height="19" rx="2.4" fill="url(#svGreen)" stroke="#04241a" stroke-width="1.3"/><rect x="14.2" y="22.7" width="19.6" height="14.6" rx="1.6" fill="none" stroke="#e6c87a" stroke-width="1"/><g fill="none" stroke="#ecd28d" stroke-width="1.15"><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8"/><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8" transform="rotate(45 24 30)"/></g><circle cx="24" cy="30" r="1.7" fill="#f2dc9e"/></svg><span class="lbl-full">کیس فائل محفوظ کریں</span><span class="lbl-short">محفوظ</span></button>
+      <button class="tbtn tbtn-icon" id="btnOpen" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="opGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="opGoldBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ae5a"/><stop offset="1" stop-color="#a67c22"/></linearGradient><linearGradient id="opCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#efe4c6"/></linearGradient></defs><path d="M6 13.5 a3.5 3.5 0 0 1 3.5-3.5 h8.6 l4.4 4.6 H38.5 A3.5 3.5 0 0 1 42 18.1 V40 H6 Z" fill="url(#opGoldBack)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 30 V8.5 a2.5 2.5 0 0 1 2.5-2.5 h11.5 l7 7 V30 Z" fill="url(#opCream)" stroke="#a98c4c" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.5 6 v5 a2 2 0 0 0 2 2 h5 Z" fill="#e2d3a8" stroke="#a98c4c" stroke-width="1.1" stroke-linejoin="round"/><g stroke="#145c40" stroke-width="1.7" stroke-linecap="round"><path d="M17.5 11.5 h6.5"/><path d="M17.5 16 h13"/><path d="M17.5 20.5 h9.5"/></g><path d="M3.8 21.5 h40.4 l-3.4 18.6 a4 4 0 0 1-3.9 3.4 H11.1 a4 4 0 0 1-3.9-3.4 Z" fill="url(#opGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 24.5 h35.2" fill="none" stroke="rgba(255,248,220,.7)" stroke-width="1.2" stroke-linecap="round"/><g fill="none" stroke="#8a6318" stroke-width="1.15" opacity=".85"><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8"/><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8" transform="rotate(45 24 33)"/></g><circle cx="24" cy="33" r="1.6" fill="#0a4631"/></svg><span class="lbl-full">کیس کھولیں</span><span class="lbl-short">کھولیں</span></button>
       <button class="tbtn tbtn-reset" id="btnReset" type="button" lang="en" dir="ltr">RESET</button>
       <button class="tbtn tbtn-sub tbtn-en" id="btnSubscription" type="button" lang="en" dir="ltr">Subscription</button>
       <button class="tbtn tbtn-en" id="btnRenewal" type="button" lang="en" dir="ltr" style="border-color:rgba(230,200,122,.85);color:#f2dc9e">Redeem Code</button>
       <button class="tbtn tbtn-tutorial" id="btnExample" type="button" lang="en" dir="ltr">Tutorial</button>
+      <button class="tbtn tbtn-login" id="btnLogin" type="button">لاگ اِن</button>
       <input type="file" id="fileInput" accept=".json,application/json" hidden>
     </div>
   </div>
+  <div class="free-meter" id="freeMeter" role="status"></div>
 </header>
 
 <div class="wrap">
@@ -2897,13 +3211,13 @@
 
   <nav class="tabs" aria-label="مراحل">
     <div class="tabs-in" role="tablist">
-      <button class="tab" role="tab" data-tab="case" aria-selected="true"><span class="n">1</span>کیس اور وارثان</button>
-      <button class="tab" role="tab" data-tab="tree" aria-selected="false"><span class="n">2</span>شجرہ نسب</button>
-      <button class="tab" role="tab" data-tab="shares" aria-selected="false"><span class="n">3</span>حصوں کی تقسیم</button>
-      <button class="tab" role="tab" data-tab="quick" aria-selected="false"><span class="n">4</span>تیز کیلکولیٹر</button>
-      <button class="tab" role="tab" data-tab="print" aria-selected="false"><span class="n">5</span>پرنٹ شیٹ</button>
-      <button class="tab" role="tab" data-tab="refs" aria-selected="false"><span class="n">6</span>محمدن لا حوالہ جات</button>
-      <button class="tab" role="tab" data-tab="update" aria-selected="false"><span class="n">7</span>اپڈیٹ</button>
+      <button class="tab" role="tab" data-tab="case" aria-selected="true"><span class="n">1</span><span class="lbl-full">کیس اور وارثان</span><span class="lbl-short">کیس</span></button>
+      <button class="tab" role="tab" data-tab="tree" aria-selected="false"><span class="n">2</span><span class="lbl-full">شجرہ نسب</span><span class="lbl-short">شجرہ</span></button>
+      <button class="tab" role="tab" data-tab="shares" aria-selected="false"><span class="n">3</span><span class="lbl-full">حصوں کی تقسیم</span><span class="lbl-short">حصے</span></button>
+      <button class="tab" role="tab" data-tab="quick" aria-selected="false"><span class="n">4</span><span class="lbl-full">تیز کیلکولیٹر</span><span class="lbl-short">حساب</span></button>
+      <button class="tab" role="tab" data-tab="print" aria-selected="false"><span class="n">5</span><span class="lbl-full">پرنٹ شیٹ</span><span class="lbl-short">پرنٹ</span></button>
+      <button class="tab" role="tab" data-tab="refs" aria-selected="false"><span class="n">6</span><span class="lbl-full">محمدن لا حوالہ جات</span><span class="lbl-short">حوالہ</span></button>
+      <button class="tab" role="tab" data-tab="update" aria-selected="false"><span class="n">7</span><span class="lbl-full">اپڈیٹ</span><span class="lbl-short">اپڈیٹ</span></button>
     </div>
   </nav>
 
@@ -2912,21 +3226,6 @@
     <div class="panel tutorial-guide" id="tutorialGuide" hidden>
       <h2>Tutorial — بھری ہوئی مثال</h2>
       <p class="hint">نیچے ظہیر احمد خاں ولد چودھری رشید احمد خان کا شجرہ مثال کے طور پر بھرا ہوا ہے۔ خانہ نمبر 1 میں انٹریاں دیکھیں، نمبر 2 میں شجرہ نسب، نمبر 3 میں حصوں کی تقسیم اور نمبر 5 میں پرنٹ شیٹ۔ اپنی انٹری شروع کرنی ہو تو اوپر <span dir="ltr"><b>RESET</b></span> دبائیں، ساری انٹریاں خالی ہو جائیں گی، اور مثال دوبارہ چاہیے ہو تو <span dir="ltr"><b>Tutorial</b></span> دبا دیں۔</p>
-      <div class="tutorial-sub admin-only">
-        <h3>فیس اور سبسکرپشن — 500 روپے فی مہینہ</h3>
-        <p class="hint" style="margin-bottom:4px">پہلے <b>3 شجرے بالکل مفت</b> ہیں۔ اس کے بعد سبسکرپشن <b>500 روپے فی مہینہ</b> ہے، سبسکرپشن کا سارا کام ایک ہی جگہ ہے: اوپر سبز پٹی کا سنہرا بٹن <b>”Subscription“</b>۔ اسی کو کھولیں تو فیس، شرائط، ادائیگی، ثبوت بھیجنا اور Redeem Code درج کرنا، سب وہیں ملے گا، کہیں اور نہیں۔ چوتھا شجرہ شروع کرتے ہی وہی Subscription والا صفحہ خود سامنے آ جائے گا۔</p>
-        <ol class="steps">
-          <li><span><b>3 مفت شجرے ختم۔</b> آپ کے بنائے ہوئے کیس محفوظ رہیں گے، نیا شجرہ سبسکرپشن کے بعد شروع ہوگا۔</span></li>
-          <li><span><b>ای میل لکھیں۔</b> اسی ای میل پر تصدیقی کوڈ آئے گا، تاکہ سبسکرپشن آپ کے اپنے نام پر رہے۔</span></li>
-          <li><span><b>500 روپے بھیجیں۔</b> جاز کیش، میزان بینک، عسکری بینک یا سادہ پے، جس سے آسان لگے۔ اکاؤنٹ نمبر اوپر والے Subscription میں لکھے ہوں گے۔</span></li>
-          <li><span><b>ثبوت بھیجیں۔</b> ادائیگی کا اسکرین شاٹ واٹس ایپ یا ایڈمن کی Gmail پر بھیج دیں۔</span></li>
-          <li><span><b>واٹس ایپ پر آپ کا اپنا کوڈ آئے گا۔</b> ادائیگی چیک کر کے ایڈمن صرف آپ کے لیے ایک منفرد کوڈ بنائیں گے۔ وہ کوڈ اسی <b>Subscription</b> کے اندر کوڈ ڈالنے کی جگہ میں ڈالیں، پیکیج رینیو ہو کر سافٹ ویئر <b>پورے ایک مہینے</b> کے لیے کھل جائے گا۔ اگلے مہینے نیا کوڈ آئے گا، پرانا کوڈ دوبارہ نہیں چلے گا۔</span></li>
-        </ol>
-        <div class="row-actions">
-          <button class="btn" type="button" data-goto="subscription">Subscription میں پورا طریقہ دیکھیں</button>
-          <button class="btn ghost" id="btnTutorialRenewal" type="button">رینیول کوڈ والا خانہ دیکھیں</button>
-        </div>
-      </div>
       <div class="row-actions">
         <button class="btn ghost small" id="btnHideTutorial" type="button">رہنمائی بند کریں</button>
       </div>
@@ -2957,7 +3256,7 @@
               </div>
             </div>
             <label class="f"><span>قوم / ذات</span><input type="text" id="c_caste"></label>
-            <label class="f"><span>تاریخِ وفات</span><input type="text" class="date-input" id="c_death" dir="ltr" lang="en" inputmode="numeric" autocomplete="off" maxlength="10"><span class="date-hint" id="deathHint">دن / مہینہ / سال، مثلاً 07/04/1997</span></label>
+            <div class="f"><label class="f-label" for="c_death">تاریخِ وفات</label><span class="date-box"><input type="text" class="date-input" id="c_death" dir="ltr" lang="en" inputmode="numeric" autocomplete="off" maxlength="10" aria-haspopup="dialog" aria-expanded="false"><svg class="date-icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="10" width="36" height="32" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M6 19h36M15 5v9M33 5v9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g fill="currentColor"><circle cx="15" cy="27" r="2.4"/><circle cx="24" cy="27" r="2.4"/><circle cx="33" cy="27" r="2.4"/><circle cx="15" cy="35" r="2.4"/><circle cx="24" cy="35" r="2.4"/></g></svg></span><span class="date-hint" id="deathHint">خانے پر کلک کریں تو کیلنڈر کھلے گا، دن / مہینہ / سال</span></div>
             <div class="f cnic-field" data-cnic-key="cnic">
               <label class="f-label" for="c_cnic">شناختی کارڈ نمبر (اختیاری)</label>
               <input class="cnic-input" type="text" id="c_cnic" inputmode="numeric" autocomplete="off" dir="ltr" maxlength="15" data-cnic-type="cnic">
@@ -2973,6 +3272,7 @@
             <label class="f"><span>ضلع</span><input type="text" id="c_district"></label>
             <label class="f"><span>کھیوٹ / کھاتہ نمبر</span><input type="text" id="c_khewat"></label>
             <label class="f"><span>انتقال نمبر (اگر مل گیا ہو)</span><input type="text" id="c_intiqal"></label>
+            <label class="f"><span>حاضر وارث کا نام (شجرہ بنوانے والا)</span><input type="text" id="c_presentHeir" list="presentHeirList" autocomplete="off"><datalist id="presentHeirList"></datalist><span class="date-hint">جو وارث خود حاضر ہو کر یہ شجرہ بنوا رہا ہے، اس کا نام یہاں لکھیں۔ پرنٹ شیٹ پر یہی نام حاضری کے طور پر تاریخ اور وقت کے ساتھ آئے گا</span></label>
           </div>
           <h3 style="margin-top:16px">ترکہ، یعنی جو تقسیم ہونا ہے</h3>
           <p class="hint">رقبہ تین الگ خانوں میں لکھیں، کنال، مرلہ اور مربع فٹ، ان کو آپس میں جمع نہ کریں۔ آخر والے خانے میں سارا رقبہ جمع ہو کر کل مربع فٹ خود آ جائے گا۔ اگر صرف کل مربع فٹ معلوم ہو تو وہ آخر والے خانے میں لکھ دیں، کنال، مرلہ اور مربع فٹ خود الگ الگ بن جائیں گے۔ آپ کے علاقے کا مرلہ جتنے مربع فٹ کا ہے، وہ معیار بھی چن لیں، ساری تبدیلی اسی حساب سے ہوگی۔ اگر آپ کے علاقے کا معیار فہرست میں نہ ہو تو مینوئل چن کر فی مرلہ مربع فٹ خود لکھ دیں۔</p>
@@ -3259,13 +3559,13 @@
           <span class="paper-check" aria-hidden="true">✓</span>
           <span class="sheet-icon icon-legal" aria-hidden="true"></span>
           <span><span class="paper-name">لیگل <span class="en" dir="ltr">Legal</span></span>
-          <span class="paper-dim"><span class="en">8.5 × 14 inch</span> · لمبا کاغذ، بڑے شجرے کے لیے بہتر</span></span>
+          <span class="paper-dim"><span class="en">8.5 × 14 inch</span><span class="paper-note"> · لمبا کاغذ، بڑے شجرے کے لیے بہتر</span></span></span>
         </button>
         <button class="paper-opt" type="button" data-paper-opt="a4" aria-pressed="false">
           <span class="paper-check" aria-hidden="true">✓</span>
           <span class="sheet-icon icon-a4" aria-hidden="true"></span>
           <span><span class="paper-name">اے فور <span class="en" dir="ltr">A4</span></span>
-          <span class="paper-dim"><span class="en">210 × 297 mm</span> · عام دفتر والا کاغذ</span></span>
+          <span class="paper-dim"><span class="en">210 × 297 mm</span><span class="paper-note"> · عام دفتر والا کاغذ</span></span></span>
         </button>
       </div>
       <p class="fine" id="paperHint"></p>
@@ -3407,238 +3707,90 @@
       <p class="fine">اپڈیٹ کا لنک کھولتے ہی نیا ورژن خود کھل جائے گا، الگ سے کچھ ڈاؤن لوڈ یا انسٹال نہیں کرنا پڑے گا، اور آپ کے کیس اور سبسکرپشن ویسے ہی رہیں گے۔</p>
     </div>
 
-    <div class="panel" id="adminLoginPanel">
-      <h3>ایڈمن لاگ اِن</h3>
-      <p class="hint">یہ صرف ایڈمن، راؤ عتیق احمد خان، کے لیے ہے۔ اندر کی ساری چیزیں، اپڈیٹ کی تفصیل، ادائیگیوں کا ریکارڈ اور Redeem Code بنانا، صرف ایڈمن کو نظر آتی ہیں، عام صارف کو اوپر صرف ورژن اور اپڈیٹ کا لنک دکھائی دیتا ہے۔</p>
-      <div class="update-link-row">
-        <label class="f"><span>ایڈمن Gmail</span>
-          <input type="email" id="adminEmail" autocomplete="email"></label>
-        <button class="btn" id="btnAdminLogin" type="button">ایڈمن پینل کھولیں</button>
-      </div>
-      <p class="fine" id="adminLoginMsg" role="status"></p>
-      <p class="fine">ڈیمو میں ایڈمن Gmail لکھنے سے پینل پیش نظارے کے طور پر کھل جاتا ہے تاکہ راؤ صاحب دیکھ سکیں۔ لائیو میں اتنا کافی نہیں ہوگا: اسی Gmail پر ایک کوڈ جائے گا اور وہ کوڈ ڈالے بغیر پینل نہیں کھلے گا، اس لیے Gmail جاننے والا بھی اندر نہیں آ سکے گا۔</p>
-    </div>
-
-    <div id="adminArea" hidden>
-      <div class="admin-bar">
-        <span><b>ایڈمن پینل</b> · راؤ عتیق احمد خان · <span class="admin-email">Talhaattique@gmail.com</span></span>
-        <button class="btn ghost small" id="btnAdminLogout" type="button">ایڈمن پینل بند کریں</button>
-      </div>
-
-      <div class="panel">
-        <h3>Redeem Code بنائیں — ایک بندہ، ایک کوڈ، ایک مہینہ</h3>
-        <p class="hint">جس نے 500 روپے بھیج کر ثبوت دے دیا، اس کی تفصیل یہاں لکھ کر کوڈ بنائیں۔ ہر بار نیا منفرد کوڈ بنے گا، کبھی پرانا دہرایا نہیں جائے گا۔ پھر ”واٹس ایپ پر بھیجیں“ دبائیں، کوڈ اسی بندے کے واٹس ایپ پر لکھا ہوا کھل جائے گا۔ وہ اوپر والے ”Redeem Code“ سے کوڈ Redeem کرے گا تو اسی لمحے سے اس کا پورا ایک مہینہ، 30 دن، شروع ہو جائے گا۔ کوڈ اسی کی ای میل سے جڑا ہوتا ہے، ایک ہی بار چلتا ہے، اور آگے کسی کو بھیجنے سے کام نہیں کرتا، اس لیے سیکیورٹی مضبوط رہتی ہے اور ہر بندے کا مہینہ اسی کا رہتا ہے۔</p>
-        <div class="fields">
-          <label class="f"><span>گاہک کا نام</span><input type="text" id="rcName"></label>
-          <label class="f"><span>گاہک کی ای میل</span><input type="email" id="rcEmail"></label>
-          <label class="f"><span>گاہک کا واٹس ایپ نمبر</span><input type="tel" id="rcMobile"></label>
-        </div>
-        <div class="row-actions">
-          <button class="btn" id="btnGenCode" type="button">نیا Redeem Code بنائیں</button>
-          <span class="fine" id="rcMsg" role="status"></span>
-        </div>
-        <div id="rcIssued"></div>
-        <h3 style="margin-top:16px">اس نشست میں بنے ہوئے کوڈ</h3>
-        <p class="hint" style="margin-bottom:4px">ڈیمو میں یہ فہرست صرف اسی وقت تک رہتی ہے جب تک صفحہ کھلا ہے، اور یہی کوڈ اوپر والے Subscription میں Redeem کر کے آزمایا جا سکتا ہے۔ لائیو میں ہر کوڈ سرور پر محفوظ ہوگا: کس کے لیے بنا، کب بھیجا، کب Redeem ہوا، مہینہ کب ختم ہوگا، اور ضرورت پڑے تو آپ کسی کوڈ کو بند بھی کر سکیں گے۔</p>
-        <div id="rcList"><div class="empty">ابھی کوئی کوڈ نہیں بنایا۔ اوپر گاہک کی تفصیل لکھ کر پہلا کوڈ بنائیں۔</div></div>
-      </div>
-
-      <div class="panel">
-        <h3>ادائیگیاں اور ریکارڈ</h3>
-        <p class="hint" style="margin-bottom:2px">ایڈمن Gmail <span class="admin-email">Talhaattique@gmail.com</span> لگا دی گئی ہے۔ ادائیگی کا سارا ڈیٹا اسی پر جائے گا: کس نے، کس ای میل اور واٹس ایپ نمبر سے، کس اکاؤنٹ میں 500 روپے بھیجے، ٹرانزیکشن آئی ڈی اور اسکرین شاٹ۔ Subscription میں ”Gmail پر ثبوت بھیجیں“ والا بٹن یہی تفصیل لکھ کر اسی Gmail پر ای میل تیار کر دیتا ہے، اور واٹس ایپ والا بٹن وہی بات آپ کے واٹس ایپ پر لے آتا ہے۔ مفت 3 شجرے ای میل، ڈیوائس اور انٹرنیٹ پتے (IP) تینوں سے گنے جائیں گے، اس لیے ایک بندہ نئی ای میل بنا کر بار بار مفت نہیں لے سکے گا۔</p>
-        <div class="note-box"><b>ابھی باقی ہے:</b> جاز کیش، میزان بینک، عسکری بینک اور سادہ پے کے اصل اکاؤنٹ نمبر اور ٹائٹل آپ نے ابھی نہیں دیے، اس لیے Subscription میں کوئی نمبر نہیں لکھا اور صاف لکھا ہے کہ ڈیمو میں ادائیگی نہ کریں۔ نمبر ملتے ہی وہیں لگ جائیں گے۔ ای میل پر تصدیقی کوڈ، مفت حد کی گنتی اور Redeem Code کا مستقل ریکارڈ سرور مانگتے ہیں، یہ آپ کی منظوری کے بعد لائیو اشاعت میں آئیں گے، ڈیمو ابھی کہیں اپلوڈ نہیں ہوا۔</div>
-      </div>
-
-      <div class="panel">
-        <h3>ڈیٹا صرف ایڈمن کے پاس — راؤ صاحب کا طے شدہ فیصلہ</h3>
-        <p class="hint" style="margin-bottom:2px"><b>فیصلہ ہو چکا ہے، یہ اب کھلا سوال نہیں ہے:</b> لائیو نظام میں سارا ڈیٹا صرف راؤ ایڈمن کے کلاؤڈ میں محفوظ ہوگا۔ صارف کے پاس اپنے ڈیٹا کی کوئی کاپی محفوظ نہیں ہوگی، نہ اس کی Gmail میں، نہ اس کے Google Drive میں، اور نہ ہی اسے بیک اپ ڈاؤن لوڈ کرنے کی راہ ملے گی۔ جس کو بیک اپ یا بحالی (restore) چاہیے ہوگی، وہ راؤ صاحب سے ہی ملے گی۔</p>
-        <ol class="steps">
-          <li><span><b>سب کا ڈیٹا ایک ہی جگہ، ایڈمن کے پاس۔</b> ہر صارف کے کیس سرور پر راؤ صاحب کے اکاؤنٹ کے تحت محفوظ ہوں گے اور ہر کیس اس صارف کی ای میل سے جڑا ہوگا، تاکہ ایڈمن پینل سے کسی بھی صارف کا ڈیٹا نکالا اور بحال کیا جا سکے۔ صارف صرف اپنا کام کرے گا، ڈیٹا کی ملکیت اور اختیار ایڈمن کے پاس رہے گا۔</span></li>
-          <li><span><b>ڈیٹا کی ترتیب ڈیجیٹل اور ہلکی ہوگی، تاکہ جگہ زیادہ نہ گھرے۔</b> ہر کیس صرف اصل انٹریوں کی صورت میں محفوظ ہوگا، یعنی نام، رشتے، رقبہ اور تاریخیں، جبکہ شجرے کی تصویر، حصے اور پرنٹ شیٹ ضرورت پڑنے پر انہی انٹریوں سے دوبارہ بن جائیں گے۔ بھاری تصویریں اور تیار شدہ صفحے ہر کیس کے ساتھ محفوظ نہیں ہوں گے، اس لیے ہزاروں کیس بھی تھوڑی سی جگہ لیں گے۔</span></li>
-          <li><span><b>اس کے لیے سرور والا لائیو نظام چاہیے۔</b> سرور، ڈیٹا بیس، صارف لاگ اِن اور اصل ایڈمن تالا، وہی چیزیں جو Redeem Code کے مستقل ریکارڈ کے لیے بھی درکار ہیں۔ اصل تالا آتے ہی یہ بھی نافذ ہو سکے گا کہ صارف کو اپنے ڈیٹا کی فائل نہ ملے، کیونکہ بغیر سرور کے صفحے میں ایسی پابندی صرف دکھاوا ہوگی، اصل روک نہیں۔</span></li>
-        </ol>
-        <div class="note-box"><b>آج کی سچی حالت:</b> یہ ڈیمو سرور کے بغیر چلتا ہے، اس لیے یہ اس وقت کسی کلاؤڈ میں کچھ محفوظ نہیں کرتا، نہ ایڈمن کے پاس اور نہ کہیں اور، اور کسی کا ڈیٹا بحال بھی نہیں کر سکتا۔ اسی وجہ سے یہاں کوئی کلاؤڈ یا بیک اپ کا بٹن نہیں لگایا گیا۔ ڈیمو میں کیس بچانے کا واحد اصل ذریعہ اب بھی اوپر والی کیس فائل ہے، جسے محفوظ کر کے دوبارہ کھولا جا سکتا ہے؛ لائیو نظام میں یہ راہ صارف کے لیے بند ہو کر ڈیٹا سیدھا ایڈمن کے کلاؤڈ میں جائے گا۔</div>
-      </div>
-
-      <div class="panel" id="securityPanel">
-        <h3>سیکیورٹی اور رسائی — ایک Redeem Code، دو رسائیاں</h3>
-        <p class="hint" style="margin-bottom:2px"><b>راؤ صاحب کا طے شدہ اصول:</b> ہر Redeem Code پر صرف دو رسائیاں ملیں گی، ایک گاہک کے اپنے کمپیوٹر کی اور ایک اس کے اپنے موبائل کی، اس سے زیادہ نہیں۔ لائیو نظام میں جب کوئی پہلی بار کوڈ لگائے گا تو سرور اس ڈیوائس کی شناخت اپنے پاس درج کر لے گا اور وہ جگہ اسی ڈیوائس سے بندھ جائے گی۔ اس کے بعد دوسرے کمپیوٹر پر سافٹ ویئر نہیں چلے گا، اور دوسرے موبائل پر بھی نہیں چلے گا۔ <b>دوسری ڈیوائس میں اس کی اپنی Gmail لاگ اِن ہو تب بھی نہیں چلے گا،</b> کیونکہ Gmail صرف بندے کو پہچانتی ہے، چلنے کی اجازت سرور درج شدہ ڈیوائس کو دیکھ کر دے گا۔ ڈیوائس بدلنی ہو، کمپیوٹر خراب ہو جائے یا موبائل نیا آ جائے، تو جگہ خالی کرنا صرف آپ ایڈمن کے ہاتھ میں ہوگا، گاہک خود اپنی جگہ نہیں چھڑوا سکے گا۔</p>
-        <ol class="steps">
-          <li><span><b>دو جگہیں، بس۔</b> ایک کمپیوٹر کی اور ایک موبائل کی۔ تیسری ڈیوائس سرور سے انکار پا کر واپس آ جائے گی، چاہے کوڈ بھی درست ہو اور Gmail بھی اسی بندے کی ہو۔</span></li>
-          <li><span><b>فیصلہ سرور کرے گا، ڈیوائس خود نہیں۔</b> کوڈ، مدت اور درج شدہ ڈیوائسیں سرور کے ریکارڈ میں رہیں گی، اس لیے ڈیوائس کی گھڑی بدلنے، براؤزر صاف کرنے یا فائل کاپی کر کے دوسری جگہ لے جانے سے مہینہ نہیں بڑھے گا اور نہ نئی ڈیوائس کھلے گی۔</span></li>
-          <li><span><b>ڈیٹا صرف آپ کے پاس رہے گا۔</b> ہر گاہک کو صرف اپنا ڈیٹا نظر آئے گا، کسی اور کا نہیں، اور سارا ڈیٹا آپ ایڈمن کے کلاؤڈ میں محفوظ ہوگا جیسا پہلے طے ہو چکا ہے۔ آمد و رفت خفیہ (encrypted) راستے سے ہوگی، سرور پر باقاعدہ بیک اپ رہے گا، اور کس نے کب لاگ اِن یا ڈیوائس درج کرانے کی کوشش کی، اس کا ریکارڈ بھی رہے گا تاکہ غلط کوشش پکڑی جا سکے۔</span></li>
-          <li><span><b>غلط کوششوں پر روک لگے گی۔</b> بار بار غلط کوڈ یا غلط لاگ اِن آزمانے والے کو سرور کچھ دیر کے لیے روک دے گا، اور ایڈمن پینل صرف آپ کی Gmail پر بھیجے گئے کوڈ سے کھلے گا، صرف Gmail لکھ دینے سے نہیں۔</span></li>
-          <li><span><b>ہر ڈیوائس کو اسی کا ورژن ملے گا۔</b> درج شدہ موبائل پر موبائل ورژن کھلے گا، جو چھوٹی سکرین کے ناپ کا ہوگا، اور درج شدہ لیپ ٹاپ یا کمپیوٹر پر پورا لیپ ٹاپ ورژن، بڑی سکرین کے ساتھ پھیلا ہوا۔ یہ حصہ ڈیمو میں ابھی بھی اصل میں کام کر رہا ہے، کیونکہ صفحہ سکرین کا سائز دیکھ کر خود اسی ناپ میں ڈھل جاتا ہے، موبائل پر بھی اور لیپ ٹاپ پر بھی۔</span></li>
-        </ol>
-        <div class="note-box"><b>سچی بات، وعدے سے پہلے:</b> دنیا کا کوئی سافٹ ویئر ایسا نہیں بن سکتا جسے کوئی کبھی کاپی یا تبدیل نہ کر سکے، اس لیے یہاں یہ دعویٰ نہیں کیا جائے گا۔ اصل حفاظت اسی میں ہے کہ قیمتی چیز، یعنی ڈیٹا، کوڈ اور چلنے کی اجازت، سرور پر رہے اور ہر بار وہیں چیک ہو، تاکہ کسی کے ہاتھ لگی ہوئی کاپی بغیر سرور کی اجازت کے کسی کام کی نہ رہے۔ <b>یہ ڈیمو اس وقت اصل میں کچھ بھی نہیں روک رہا،</b> کیونکہ اس کے پیچھے سرور نہیں ہے، ڈیمو کے سارے فیچر سب کے لیے کھلے ہیں اور ایڈمن لاگ اِن بھی صرف پیش نظارہ ہے، اصل تالا نہیں۔ نیچے والی آزمائش بھی صرف ماڈل چلا کر دکھانے کے لیے ہے: یہ آپ کی اصل ڈیوائس کی کوئی شناخت نہیں پڑھتی، نہ کوئی ہیش کی لیتی ہے، اور اس کی یادداشت صفحہ بند کرتے ہی ختم ہو جاتی ہے۔</div>
-
-        <h3 style="margin-top:16px">ماڈل چلا کر دیکھیں — فرضی ڈیوائسوں پر آزمائش</h3>
-        <p class="hint" style="margin-bottom:0">پہلے اوپر کسی گاہک کے لیے کوڈ بنائیں اور وہ کوڈ Subscription میں Redeem کر لیں، پھر یہاں وہ گاہک چن کر فرضی ڈیوائسوں سے آنے کی کوشش کر کے دیکھیں۔ پہلا کمپیوٹر اور پہلا موبائل درج ہو جائیں گے، اس کے بعد دوسرا کمپیوٹر بھی رُکے گا اور دوسرا موبائل بھی، چاہے Gmail وہی درست والی لکھی ہو۔</p>
-        <div id="simBody"></div>
-      </div>
-
-      <div class="panel">
-        <h3>اپڈیٹ کی اندرونی تفصیل</h3>
-        <p class="hint">یہ ابھی ڈیمو ہے اور آپ کی منظوری کے بغیر کہیں شائع نہیں ہوا، اس لیے ابھی نہ کوئی لنک بنا ہے اور نہ ہی یہ صفحہ کہیں سے خود اپڈیٹ کھینچتا ہے۔ آپ منظوری دے دیں تو سافٹ ویئر ایک ہی لنک پر شائع ہوگا، نئی اپڈیٹ اسی لنک پر لگ جائے گی، اور صارف کو اوپر صرف وہی لنک نظر آئے گا، جسے کھولتے ہی نیا ورژن خود آ جائے گا۔</p>
-        <div class="update-facts">
-          <div class="stat"><div class="v"><span class="en" id="updateDate">20/12/2026</span></div><div class="k">آخری اپڈیٹ کی تاریخ</div></div>
-          <div class="stat"><div class="v"><span class="en" id="updateTime">2:56 PM</span></div><div class="k">آخری اپڈیٹ کا وقت، پاکستان</div></div>
-          <div class="stat"><div class="v"><span class="en" id="nextVersion">2.0</span></div><div class="k">اگلی اپڈیٹ کا ورژن</div></div>
-          <div class="stat"><div class="v" style="font-family:var(--urdu)">منظوری کے بعد</div><div class="k">خودکار اپڈیٹ کی حالت</div></div>
-        </div>
-        <p class="fine" style="margin-top:8px">ورژن کی ترتیب یہی رہے گی: 4.9 کے بعد 5.0، پھر 5.1، 5.5 اور 5.9، اور اس کے بعد 6.0۔ ہر اپڈیٹ کے ساتھ اوپر تاریخ اور وقت بھی بدل جائے گا، تاکہ پرانا اور نیا ورژن کبھی گڈمڈ نہ ہوں۔</p>
-        <div class="row-actions">
-          <button class="btn" id="btnCheckUpdate" type="button">اپڈیٹ چیک کریں</button>
-          <span class="fine" id="updateCheckedAt"></span>
-        </div>
-        <div class="note-box update-status" id="updateStatus" hidden role="status"></div>
-        <div class="ok-box" id="updateLinkBox" style="margin-top:12px"><b>اپڈیٹ لنک:</b> ابھی نہیں بنایا گیا، کیونکہ یہ ڈیمو آپ کی منظوری کے بغیر شائع نہیں ہوگا۔</div>
-        <div class="update-link-row" style="margin-top:14px">
-          <label class="f"><span>اپڈیٹ لنک ملا ہو تو یہاں لگائیں</span>
-            <input type="url" id="updateLinkInput" inputmode="url" autocomplete="off"></label>
-          <button class="btn ghost" id="btnOpenUpdateLink" type="button">لنک کھولیں</button>
-        </div>
-        <p class="fine" id="updateLinkMsg"></p>
-      </div>
-
-      <div class="panel">
-        <h3>ورژن 1.0 میں آخری تبدیلی</h3>
-        <p class="hint" style="margin-bottom:2px">اسکرین اب خالی نئے کیس سے کھلتی ہے، سارے خانے خالی، اور ظہیر احمد خاں کی بھری ہوئی مثال صرف اس وقت آتی ہے جب اوپر Tutorial کا بٹن دبائیں، اس کی رہنمائی والا خانہ بھی اسی کے ساتھ کھلتا ہے۔ اسی کے ساتھ پی ڈی ایف اور شجرے میں والد اور والدہ اب دونوں نظر آتے ہیں: مرحوم کے خانے میں صرف ان کا اپنا نام رہ گیا ہے، جیسے ظہیر احمد خاں، ولد چودھری رشید احمد خان ساتھ نہیں لکھا جاتا، کیونکہ والد اوپر اپنے خانے میں مرحوم کے بالکل اوپر کھڑے ہوتے ہیں اور والدہ ان کے دائیں طرف پان کے پتے میں آتی ہیں، بالکل بیوہ کی طرح۔ والدہ کے نام کا خانہ ولدیت کے ساتھ دے دیا ہے، نام لکھیں تو پتے میں وہی آئے گا اور نہ لکھیں تو پتے میں صرف والدہ لکھا رہے گا، کوئی نام گھڑا نہیں جاتا۔ والد یا والدہ وارثوں میں شامل ہوں تو ان کا حصہ اور حیثیت بھی اسی جگہ آ جاتے ہیں، اور شامل نہ ہوں تو بھی دونوں شجرے میں رہتے ہیں۔ پہلے گواہ کے لیے چار آپشن آ گئے ہیں، نمبردار، گواہ، کونسلر اور چیئرمین: جس پر کلک کریں گے پی ڈی ایف پر دستخط کے اوپر وہی نام لکھا آئے گا، اور یہ انتخاب کیس فائل میں بھی ساتھ جاتا ہے۔ اسی کے ساتھ پی ڈی ایف میں "قانونی و شرعی حوالہ جات، محمدن لا (باب نمبر 6)" کے نیچے سارا قانون اب چھوٹے باریک فونٹ میں آتا ہے، تعارفی سطر، پیرا نمبر اور تفصیل سب، تاکہ نام اور سہام ہی نظر میں آئیں؛ الفاظ پورے رہتے ہیں اور سکرین پر حوالہ جات پہلے جتنے ہی بڑے ہیں۔ جدول کے وجہ والے خانے کا فونٹ بھی پی ڈی ایف میں چھوٹا اور سمٹا ہوا کر دیا ہے، اور وارثان زیادہ ہوں تو یہ خانہ خود ایک درجہ اور چھوٹا ہو جاتا ہے، تاکہ قطاریں لمبی نہ ہوں اور شیٹ زیادہ وارثان کی وجہ سے بڑے کاغذ پر نہ جائے؛ وجہ کے الفاظ پورے رہتے ہیں اور سکرین والا جدول پہلے جتنا ہی پڑھنے کے قابل ہے۔ اس سے پہلے اے فور پر اب حروف ضرورت کے مطابق چھوٹے ہو جاتے ہیں مگر شیٹ تقریباً مکمل ایک ہی صفحے پر آتی ہے: چوڑائی پوری رہتی ہے، شجرہ، جدول، حوالہ جات، بیان اور دستخط سب اسی صفحے پر ہوتے ہیں، اور پہلے کی طرح بیچ میں تنگ کالم بن کر دونوں طرف سفید جگہ نہیں بچتی۔ اے فور کی اپنی ترتیب بھی ذرا سمٹی ہوئی ہے، کنارے آٹھ ملی میٹر ہیں، اور سکرین والا پورا صفحہ اور ڈاؤن لوڈ ہونے والی پرنٹ فائل دونوں یہی ناپ دکھاتے ہیں۔ چھوٹا خاندان ہو تو حروف ذرا بڑھ بھی جاتے ہیں تاکہ آدھا صفحہ خالی نہ رہے۔ اسی کے ساتھ PDF اور پرنٹ شیٹ میں حیثیت اب چھوٹے اور ہلکے حروف میں آتی ہے، اور "مرحوم سے پہلے فوت شدہ" اور "مرحوم کے بعد فوت شدہ" اس سے بھی ذرا چھوٹے، تاکہ نام اور سہام ہی نظر میں آئیں اور حیثیت اپنا خانہ نہ گھیرے۔ الفاظ پورے رہتے ہیں، اور سکرین پر حصوں کا جدول پہلے جتنا ہی بڑا ہے۔ اس سے پہلے مرحوم سے پہلے فوت شدہ بیٹے یا بیٹی کے ساتھ اب "وارث نہیں بنتے" کہیں نہیں لکھا آتا۔ اس کی جگہ مسلم عائلی قوانین آرڈیننس 1961 کی دفعہ 4 کی تفصیل ہلکے رنگ اور چھوٹے حروف میں اسی کے نام کے نیچے آ جاتی ہے: ان کی وہ اولاد جو مرحوم کی وفات کے وقت زندہ ہو، شاخ وار وہی حصہ پاتی ہے جو انہیں زندہ ہونے پر ملتا، شاخ کے اندر پوتے کو پوتی سے اور نواسے کو نواسی سے دگنا، اور یہ حق صرف اس بیٹے یا بیٹی کی اولاد تک ہے۔ یہی ہلکی تفصیل حیثیت چنتے وقت، وارثان کی فہرست میں، شاخ کے نیچے، حصوں کے جدول اور پرنٹ شیٹ پر بھی آتی ہے، جبکہ حصہ پہلے کی طرح نیچے والی شاخ کی اولاد کو ہی ملتا ہے۔ اس سے پہلے فوت شدہ بیٹے یا بیٹی کی اولاد شاخ کے نیچے صاف نظر آتی ہے: جو بچہ شامل کریں وہ شامل کی گئی اولاد میں اپنی الگ لائن میں آ جاتا ہے، اور شاخ محفوظ ہونے کے بعد بھی ہر بچہ اپنے نام، رشتے، شناختی کارڈ اور حصے کے ساتھ نیچے الگ کھڑا رہتا ہے، کیونکہ پہلے بچوں کے نام ایک ہی بھری ہوئی لائن کے آخر میں تھے اور موبائل پر کٹ جاتے تھے۔ شجرے میں پہلے فوت شدہ بیٹے کی بیوہ بھی اب اپنے خاوند کی دائیں طرف کھڑی ہوتی ہے، اسی طرح جیسے پہلی بیوی مرحوم کی دائیں طرف آتی ہے، پتے کی دم خاوند کی طرف اور منہ باہر کی طرف۔ اس سے پہلے جہاں بھی عورت کا نام آتا ہے — بیوہ، بیٹی، والدہ، دادی، نانی، پوتی، بہن، فوت شدہ بیٹی اور اس کی بیٹیاں — ساتھ خاوند اور والد دونوں کے ٹیب آ جاتے ہیں، شناختی کارڈ پر جو نام بنا ہو وہی چن کر لکھ دیں۔ ترتیب یہی ہے: نام اور مرحوم سے رشتہ ایک جتنے بڑے، آگے عورت کا اپنا شناختی کارڈ، پھر خاوند یا والد کا نام، اس کے ساتھ اس کا الگ شناختی کارڈ، اور حیثیت سب سے آخر میں، اس لیے بیٹی کا اپنا کارڈ کبھی نہیں ہٹتا۔ حیثیت میں تینوں باتیں صاف لکھی جاتی ہیں، زندہ، مرحوم سے پہلے فوت شدہ، یا مرحوم کے بعد فوت شدہ، اور بعد میں فوت شدہ وارث کا شناختی کارڈ بھی ساتھ آتا ہے۔ گواہان سے اوپر فوت شدہ بیٹے یا بیٹی کی اولاد کا خانہ ہے، اس کے نیچے پوتا، پوتی، نواسا اور نواسی کے چار آپشن ہیں، نام کا صرف ایک ہی خانہ ہے اور ہر بچے کا اپنا شناختی کارڈ نمبر بھی ساتھ آتا ہے: مسلم عائلی قوانین 1961 کی دفعہ 4 کے تحت پہلے فوت شدہ بیٹے کے پوتے پوتیوں اور بیٹی کے نواسے نواسیوں کو فی شاخ وہی حصہ ملتا ہے جو ان کے والد یا والدہ کو زندہ ہونے پر ملتا، بیوہ پان کے پتے میں ساتھ آتی ہے اور اولاد نیچے۔ مرحومہ کے لیے ولدیت کے ساتھ خاوند کے نام اور اس کے کارڈ کے خانے بھی ہیں۔ نمبر معلوم نہ ہو تو خانہ خالی چھوڑ سکتے ہیں، اور بھری ہوئی شناخت وارثان کی فہرست، حصوں کے جدول، دستخطوں والی جگہ، CSV اور کاپی ہونے والے خلاصے میں ساتھ جاتی ہے، خاوند یا والد کا نام شجرے میں بیٹی کے نشان کے نیچے بھی آتا ہے۔ اس سے پہلے سبسکرپشن کا سارا کام اب اوپر سبز پٹی کے اکلوتے Subscription بٹن میں ہے، نمبر 8 والا الگ خانہ ختم کر دیا گیا ہے، اور ایڈمن پینل سے ہر گاہک کے لیے منفرد Redeem Code بنتا ہے جو واٹس ایپ پر بھیجا جاتا ہے۔ ورژن والے خانے میں صارف کو صرف ورژن، اس کی ترتیب اور اپڈیٹ کا لنک نظر آتا ہے، اندر کی ساری چیزیں ایڈمن کے پیچھے ہیں۔ اس سے پہلے مکمل شیٹ پرنٹ شیٹ کے اندر شامل ہوئی تھی، تاریخِ وفات ہر جگہ دن/مہینہ/سال میں آتی ہے، جیسے 07/04/1997، اور RESET دبانے پر Tutorial سمیت ساری انٹریاں خالی ہو جاتی ہیں۔</p>
-      </div>
+    <div class="panel admin-locked" id="adminLockedPanel">
+      <div class="lock-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M14 21v-5a10 10 0 0 1 20 0v5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><rect x="9" y="20" width="30" height="23" rx="5" fill="currentColor"/><circle cx="24" cy="29" r="3.4" fill="#07301f"/><path d="M24 31v6" stroke="#07301f" stroke-width="3.4" stroke-linecap="round"/></svg></div>
+      <h3>ایڈمن پینل بند ہے</h3>
+      <p class="hint" style="margin-bottom:2px">اس ڈیمو میں ایڈمن پینل کھلتا ہی نہیں۔ یہاں نہ ای میل کا خانہ ہے، نہ پاس ورڈ کا، اور نہ ہی کوئی کوڈ ڈالنے کی جگہ، کیونکہ ایڈمن کا مواد اس صفحے کے اندر موجود ہی نہیں ہے کہ کوئی اسے کھول سکے۔ ایڈمن کی ای میل جاننے سے بھی کچھ نہیں کھلے گا۔</p>
+      <p class="fine">اصل نظام میں ایڈمن پینل سرور پر رہے گا۔ سرور ایڈمن کی ای میل پر ایک وقتی کوڈ بھیجے گا، وہ کوڈ بھی سرور ہی جانچے گا، اور Redeem Code بنانا، ادائیگیوں کا ریکارڈ، ڈیوائسیں اور گاہکوں کا ڈیٹا صرف اسی جانچ کے بعد سرور سے آئیں گے۔ اس صفحے میں نہ کوئی ایڈمن ای میل لکھی ہے، نہ کوڈ بنانے والا کوڈ، اور نہ کسی گاہک کا ریکارڈ۔</p>
     </div>
   </section>
 
 
-  <!-- ============ SUBSCRIPTION: opened only from the top Subscription button ============ -->
+  <!-- ============ SUBSCRIPTION: opened only from the top Subscription button.
+       What a visitor gets is the code box and nothing else; the price
+       screens, the walkthrough and every admin detail used to sit
+       here behind a CSS class, which hid them from the eye and from
+       nobody else. Rao asked for server-tight security in the HTML
+       too on 20 Dec 2026, and the only way a static page can do that
+       is not to carry the material at all, so it is gone from this
+       file rather than hidden in it. ============ -->
   <section data-pane="subscription" hidden>
-    <div class="panel admin-only">
-      <h2>سبسکرپشن — 3 شجرے مفت، پھر 500 روپے فی مہینہ</h2>
-      <p class="hint">سبسکرپشن کا سارا کام یہیں، اسی ایک Subscription میں ہے: فیس، شرائط و ضوابط، ای میل، 500 روپے کی ادائیگی، ثبوت بھیجنا اور Redeem Code درج کر کے ایک مہینے کا پیکیج ایکٹو کرنا۔ نیچے پورا طریقہ قدم بہ قدم چلا کر دیکھ سکتے ہیں، جیسے خریدنے والے کو نظر آئے گا۔ یہ ابھی ڈیمو ہے، اس میں نہ اصل ادائیگی ہوتی ہے اور نہ ای میل پر کوڈ جاتا ہے۔</p>
-      <div class="ok-box">سبسکرپشن صرف ایک ہے اور وہ اوپر سبز پٹی کا <b>Subscription</b> بٹن ہے۔ 3 مفت شجرے پورے ہونے کے بعد چوتھا شجرہ شروع کرتے ہی یہی صفحہ خود سامنے آ جائے گا، کوڈ ڈالنے کی جگہ بھی اسی Subscription کے اندر ہے، اور اوپر والا <b>Redeem Code</b> بٹن سیدھا اسی جگہ پر لے آتا ہے۔</div>
-      <div class="price-grid">
-        <div class="price-card">
-          <div class="pk">شروع میں</div>
-          <div class="pv"><span class="en">3</span> شجرے مفت</div>
-          <ul>
-            <li>پورا شجرہ، حصے، سہام اور پرنٹ شیٹ، سب کچھ کھلا</li>
-            <li>کارڈ یا ادائیگی کی کوئی شرط نہیں</li>
-            <li>مفت حد ای میل، ڈیوائس اور انٹرنیٹ پتے سے گنی جائے گی، نئی ای میل بنانے سے دوبارہ نہیں ملے گی</li>
-          </ul>
-        </div>
-        <div class="price-card paid">
-          <div class="pk">اس کے بعد، ہر مہینہ</div>
-          <div class="pv"><span class="en">Rs 500</span> فی مہینہ</div>
-          <ul>
-            <li>ادائیگی پر صرف آپ کے لیے منفرد کوڈ، واٹس ایپ پر</li>
-            <li>کوڈ ڈالتے ہی پورا ایک مہینہ، 30 دن، سب کچھ کھلا</li>
-            <li>ہر مہینے نیا کوڈ، پرانا کوڈ دوبارہ یا کسی اور کے پاس نہیں چلے گا</li>
-            <li>ایک کوڈ پر دو رسائیاں، ایک کمپیوٹر اور ایک موبائل، دوسری ڈیوائس پر اپنی Gmail کے ساتھ بھی نہیں</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel terms admin-only">
-      <h3>شرائط و ضوابط <span class="en-head" lang="en" dir="ltr">· Terms and Conditions</span></h3>
-      <p class="hint" style="margin-bottom:2px">سبسکرپشن لینے سے پہلے یہ شرائط پڑھ لیں۔ خلاصہ یہ ہے کہ <b>پیسے جاز کیش پر بھیجیں گے تو آپ کو اپنا Redeem Code ملے گا، اور وہ کوڈ درج کرتے ہی ایک مہینے کا پیکیج ایکٹو ہو جائے گا۔</b></p>
-      <ol>
-        <li><b>پہلے 3 شجرے مفت ہیں، اس کے بعد فیس 500 روپے فی مہینہ ہے۔</b> مفت حد ای میل، ڈیوائس اور انٹرنیٹ پتے سے گنی جاتی ہے، نئی ای میل بنانے سے مفت شجرے دوبارہ نہیں ملیں گے۔</li>
-        <li><b>500 روپے جاز کیش (JazzCash) پر بھیجیں۔</b> میزان بینک، عسکری بینک اور سادہ پے بھی دستیاب ہیں، جس سے آسان لگے اسی سے بھیجیں۔ ادائیگی کے نوٹ یا ریفرنس میں اپنی وہی ای میل لکھیں جو یہاں دی ہو، اسی سے آپ کی ادائیگی پہچانی جائے گی۔</li>
-        <li><b>ادائیگی کا ثبوت بھیجیں،</b> اسکرین شاٹ اور ٹرانزیکشن آئی ڈی واٹس ایپ پر یا ایڈمن کی Gmail پر۔ ثبوت کے بغیر کوڈ جاری نہیں ہوگا، کیونکہ کوڈ ادائیگی کی تصدیق کے بعد ہی بنتا ہے۔</li>
-        <li><b>تصدیق کے بعد آپ کو صرف آپ کے لیے بنا ہوا منفرد Redeem Code واٹس ایپ پر ملے گا۔</b> ہر ادائیگی پر نیا کوڈ بنے گا، پرانا کوڈ کبھی دہرایا نہیں جائے گا۔</li>
-        <li><b>کوڈ اسی Subscription کے اندر درج کرتے ہی ایک مہینے، 30 دن، کا پیکیج اسی لمحے ایکٹو ہو جائے گا،</b> اور اس مدت میں پورا سافٹ ویئر کھلا رہے گا، شجرہ، حصے، سہام اور پرنٹ شیٹ سمیت۔</li>
-        <li><b>ہر کوڈ ایک ہی بار چلے گا اور اس پر صرف دو رسائیاں ملیں گی، آپ کا ایک کمپیوٹر اور آپ کا ایک موبائل۔</b> پہلی بار کوڈ لگاتے ہی سرور وہ ڈیوائس درج کر لے گا، اس کے بعد نہ دوسرے کمپیوٹر پر سافٹ ویئر چلے گا اور نہ دوسرے موبائل پر، چاہے وہاں آپ کی اپنی Gmail لاگ اِن ہو۔ کوڈ کسی اور کو آگے بھیجنے سے اس کے پاس کام نہیں کرے گا، استعمال شدہ کوڈ دوبارہ نہیں چلے گا، اور ڈیوائس بدلنی ہو تو جگہ صرف ایڈمن خالی کریں گے۔ موبائل پر موبائل ورژن کھلے گا اور لیپ ٹاپ یا کمپیوٹر پر پورا لیپ ٹاپ ورژن۔</li>
-        <li><b>مہینہ ختم ہونے پر آپ کے بنائے ہوئے کیس اور فائلیں محفوظ رہیں گی،</b> صرف نیا شجرہ اگلی ادائیگی کے بعد شروع ہوگا۔ نیا کوڈ وقت سے پہلے درج کر دیں تو دن ضائع نہیں ہوں گے، نیا مہینہ موجودہ مدت کے آخر سے جڑ جائے گا۔</li>
-        <li><b>غلط نمبر پر یا ادھوری ادائیگی کی ذمہ داری بھیجنے والے کی ہوگی۔</b> بھیجنے سے پہلے اکاؤنٹ نمبر اور نام ملا لیں، اور کوئی مسئلہ ہو تو ثبوت کے ساتھ واٹس ایپ پر رابطہ کریں، ادائیگی ملتے ہی کوڈ جاری کر دیا جائے گا۔</li>
-      </ol>
-    </div>
-
     <div class="panel redeem-panel" id="redeemPanel">
+      <h3>سبسکرپشن</h3>
+      <div id="subDemand" role="alert"></div>
+      <div class="price-grid">
+        <div class="price-card"><div class="pk">شروع میں</div><div class="pv"><span class="en">3</span> شجرے مفت</div>
+          <ul><li>پورا سافٹ ویئر، کوئی کمی نہیں</li><li>پرنٹ شیٹ، کیس فائل اور شجرے کی تصویر سمیت</li></ul></div>
+        <div class="price-card paid"><div class="pk">اس کے بعد</div><div class="pv"><span class="en">500</span> روپے فی مہینہ</div>
+          <ul><li>مہینے بھر جتنے شجرے چاہیں</li><li>ایک کمپیوٹر اور ایک موبائل، دونوں پر</li><li>اگلے مہینے نیا کوڈ، پرانا دوبارہ نہیں چلے گا</li></ul></div>
+      </div>
+      <p class="hint" style="margin-top:12px">ادائیگی جاز کیش، میزان بینک، عسکری بینک یا سادہ پے سے ہوگی۔ اکاؤنٹ کی تفصیل اور ادائیگی کا ثبوت بھیجنے کے لیے راؤ عتیق احمد خان سے واٹس ایپ پر رابطہ کر لیں، <a href="https://wa.me/923006376316" target="_blank" rel="noopener"><span dir="ltr">0300 6376316</span></a>۔ ثبوت چیک ہو جائے تو آپ کا اپنا Redeem Code اسی واٹس ایپ پر آ جائے گا۔</p>
       <h3 lang="en" dir="ltr" style="text-align:right;font-family:system-ui,sans-serif;letter-spacing:.02em">Redeem Code</h3>
-      <p class="hint admin-only">ادائیگی چیک کر کے ایڈمن صرف آپ کے لیے ایک منفرد کوڈ بنائیں گے اور آپ کے واٹس ایپ پر بھیجیں گے۔ کوڈ ڈالنے کی جگہ یہی ہے، اسی Subscription کے اندر۔ ایڈمن کا بھیجا ہوا کوڈ یہاں لکھ کر نیچے والا بٹن دبائیں، آپ کا پیکیج اسی لمحے رینیو ہو جائے گا اور سافٹ ویئر پورے ایک مہینے، 30 دن، کے لیے کھل جائے گا۔ ہر مہینے نیا کوڈ آتے ہی یہی کرنا ہے، کہیں اور جانے کی ضرورت نہیں۔ کوڈ ایک ہی بار چلتا ہے اور اس پر صرف دو رسائیاں ملتی ہیں، آپ کا ایک کمپیوٹر اور آپ کا ایک موبائل، دوسرے کمپیوٹر یا دوسرے موبائل پر آپ کی اپنی Gmail کے ساتھ بھی نہیں چلے گا۔</p>
+      <p class="hint">ادائیگی کی تصدیق کے بعد راؤ عتیق احمد خان آپ کو واٹس ایپ پر صرف آپ کے لیے بنا ہوا کوڈ بھیجیں گے۔ وہ کوڈ یہاں درج ہوگا اور سرور اسے جانچ کر ایک مہینے کا پیکیج کھولے گا۔</p>
       <label class="f"><span>Redeem Code</span><input type="text" class="code-box" id="renewalCode" autocomplete="off" maxlength="24" aria-label="Redeem Code"></label>
       <div class="row-actions">
         <button class="btn" id="btnActivateCode" type="button">کوڈ درج کریں، پیکیج رینیو کریں</button>
-        <button class="btn ghost admin-only" type="button" data-sub-go="3">کوڈ نہیں ملا، ادائیگی والا قدم</button>
       </div>
       <div id="renewalResult" role="status"></div>
-      <p class="fine admin-only">ڈیمو میں یہ کوڈ آزما کر دیکھنے کے لیے ہے: خانہ نمبر 7 میں ایڈمن لاگ اِن کر کے ایک کوڈ بنائیں، پھر وہی کوڈ یہاں ڈالیں۔ لائیو میں کوڈ سرور پر محفوظ ہوگا، اس لیے بند کر کے دوبارہ کھولنے پر بھی مہینہ چلتا رہے گا اور پرانا کوڈ دوبارہ نہیں چلے گا۔</p>
+      <p class="fine">یہ ڈیمو سرور سے جڑا ہوا نہیں ہے، اس لیے یہ خانہ کوئی کوڈ قبول نہیں کرتا۔ کوڈ کی جانچ اسی صفحے کے اندر رکھنا حفاظت نہیں ہوتی، کیونکہ جو چیز صفحے میں ہو وہ ہر دیکھنے والے کے پاس پہنچ چکی ہوتی ہے۔</p>
     </div>
+  </section>
 
-    <div class="panel admin-only">
-      <h3>خریدنے کا طریقہ، قدم بہ قدم چلا کر دیکھیں</h3>
-      <p class="hint" style="margin-bottom:0">کسی بھی قدم پر کلک کریں، نیچے وہی سکرین آ جائے گی جو اس وقت خریدنے والے کو نظر آئے گی۔</p>
-      <div class="sub-steps" role="group" aria-label="سبسکرپشن کے قدم">
-        <button class="sub-step" type="button" data-sub-step="1" aria-pressed="true"><span class="n">1</span>مفت شجرے ختم</button>
-        <button class="sub-step" type="button" data-sub-step="2" aria-pressed="false"><span class="n">2</span>ای میل اور تصدیق</button>
-        <button class="sub-step" type="button" data-sub-step="3" aria-pressed="false"><span class="n">3</span>500 روپے بھیجیں</button>
-        <button class="sub-step" type="button" data-sub-step="4" aria-pressed="false"><span class="n">4</span>ثبوت بھیجیں</button>
+
+  <!-- ============ ACCOUNT: email + one-time code. Rao asked on
+       20 Dec 2026 for the server's rules to stand in the HTML now,
+       so the whole flow is here and can be walked through: code,
+       five minutes, three tries, one use, a minute before a new
+       code. What a static page cannot do is send mail or keep the
+       record, so the demo shows its code on screen and says plainly
+       that the real one travels by email alone, and the count lives
+       in this tab. The admin panel is a different door entirely and
+       stays locked, because its material is not in this file. ============ -->
+  <section data-pane="account" hidden>
+    <div class="panel account-panel" id="accountPanel">
+      <h3>لاگ اِن</h3>
+      <div id="loginStepEmail">
+        <p class="hint">اپنی ای میل لکھیں۔ پاس ورڈ کوئی نہیں ہے، چھ ہندسوں کے ایک وقتی کوڈ (OTP) سے لاگ اِن ہوگا، اور آپ کے 3 مفت شجرے اور بعد کی سبسکرپشن اسی ای میل سے جڑیں گے۔ <b>یہ ڈیمو سرور سے جڑا نہیں ہے، اس لیے کوڈ ابھی ای میل پر نہیں جاتا، آزمائش کا کوڈ اگلی سکرین پر لکھا آئے گا، اور گنتی بھی صرف اسی ٹیب میں رہے گی۔</b> اصل نظام میں سرور کوڈ صرف ای میل پر بھیجے گا اور ریکارڈ بھی اپنے پاس رکھے گا۔</p>
+        <label class="f"><span>ای میل</span><input type="email" id="loginEmail" dir="ltr" autocomplete="email" placeholder="name@example.com"></label>
+        <div class="row-actions"><button class="btn" id="btnSendOtp" type="button">کوڈ حاصل کریں</button></div>
+        <div id="loginMsg" role="status"></div>
       </div>
-
-      <div class="sub-screen" data-sub-screen="1">
-        <span class="screen-tag">ڈیمو سکرین</span>
-        <h3>آپ کے 3 مفت شجرے پورے ہو گئے</h3>
-        <p class="hint">چوتھا شجرہ شروع کرتے ہی یہ سکرین آئے گی۔ آپ کے بنائے ہوئے کیس اور ان کی فائلیں جوں کی توں رہیں گی، کچھ حذف نہیں ہوگا، صرف نیا شجرہ سبسکرپشن کے بعد شروع ہوگا۔ سبسکرپشن 500 روپے فی مہینہ ہے، اور کوڈ پہلے سے مل چکا ہو تو اوپر اسی Subscription میں کوڈ ڈالنے کی جگہ موجود ہے، وہاں ڈالتے ہی پیکیج رینیو ہو جائے گا۔</p>
+      <div id="loginStepOtp" hidden>
+        <p class="hint" id="otpSentTo"></p>
+        <div id="otpDemoBox"></div>
+        <label class="f"><span>چھ ہندسوں کا کوڈ</span><input type="text" id="otpCode" class="otp-box" dir="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="6"></label>
+        <p class="fine" id="otpTimer"></p>
         <div class="row-actions">
-          <button class="btn" type="button" data-sub-go="2">سبسکرپشن خریدیں، 500 روپے</button>
-          <button class="btn ghost" type="button" data-sub-go="5">میرے پاس کوڈ ہے</button>
+          <button class="btn" id="btnVerifyOtp" type="button">کوڈ جانچیں، لاگ اِن کریں</button>
+          <button class="btn ghost" id="btnResendOtp" type="button" disabled>نیا کوڈ بھیجیں</button>
+          <button class="btn ghost" id="btnOtpBack" type="button">ای میل بدلیں</button>
         </div>
+        <div id="otpMsg" role="status"></div>
       </div>
-
-      <div class="sub-screen" data-sub-screen="2" hidden>
-        <span class="screen-tag">ڈیمو سکرین</span>
-        <h3>اپنی ای میل اور واٹس ایپ نمبر لکھیں</h3>
-        <p class="hint">لائیو میں اسی ای میل پر 6 ہندسوں کا تصدیقی کوڈ جائے گا، وہ ڈالنے سے ای میل آپ کی ثابت ہو جائے گی اور سبسکرپشن اسی ای میل سے جڑ جائے گی اور اس پر صرف دو ڈیوائسیں درج ہوں گی، ایک کمپیوٹر اور ایک موبائل۔ رینیول کوڈ آپ کے اسی واٹس ایپ نمبر پر آئے گا، اس لیے نمبر وہی لکھیں جو چل رہا ہو۔ ڈیمو میں اصل کوڈ نہیں بھیجا جاتا۔</p>
-        <div class="fields">
-          <label class="f"><span>نام</span><input type="text" id="subName" autocomplete="name"></label>
-          <label class="f"><span>ای میل</span><input type="email" id="subEmail" autocomplete="email"></label>
-          <label class="f"><span>واٹس ایپ نمبر</span><input type="tel" id="subMobile" autocomplete="tel"></label>
+      <div id="accountHome" hidden>
+        <div class="ok-box" id="accountWho"></div>
+        <div class="slot-grid">
+          <div class="slot-card"><div class="sk">مفت شجرے</div><div class="sv" id="accFree"></div>
+            <div class="fine">پہلے 3 شجرے مفت ہیں۔ چوتھا شجرہ بناتے ہی سبسکرپشن مانگی جائے گی، 500 روپے فی مہینہ۔</div></div>
+          <div class="slot-card"><div class="sk">ڈیوائسیں</div><div class="sv">ایک کمپیوٹر · ایک موبائل</div>
+            <div class="fine">ایک سبسکرپشن ایک کمپیوٹر اور ایک موبائل پر چلتی ہے۔ دوسرا کمپیوٹر یا دوسرا موبائل اپنی ای میل سے بھی نہیں چلے گا، ڈیوائس بدلوانی ہو تو راؤ صاحب سے کہنا ہوگا۔</div></div>
         </div>
-        <p class="fine" id="subEmailMsg" role="status"></p>
+        <p class="fine">یہ ڈیمو سرور سے جڑا نہیں ہے، اس لیے لاگ اِن اور مفت شجروں کی گنتی صرف اسی ٹیب میں رہتی ہے اور صفحہ دوبارہ کھولنے پر نئی شروع ہوتی ہے۔ اصل نظام میں یہ ریکارڈ سرور پر رہے گا، ای میل، ڈیوائس اور انٹرنیٹ پتے تینوں سے گنا جائے گا، اس لیے نئی ای میل بنا کر بار بار مفت شجرے نہیں ملیں گے۔</p>
         <div class="row-actions">
-          <button class="btn" id="btnSubEmailNext" type="button">تصدیق کے بعد آگے بڑھیں</button>
-          <button class="btn ghost" type="button" data-sub-go="1">پیچھے</button>
+          <button class="btn" id="btnAccSubscription" type="button">سبسکرپشن دیکھیں</button>
+          <button class="btn ghost" id="btnLogout" type="button">لاگ آؤٹ</button>
         </div>
       </div>
-
-      <div class="sub-screen" data-sub-screen="3" hidden>
-        <span class="screen-tag">ڈیمو سکرین</span>
-        <h3>500 روپے کہاں بھیجیں</h3>
-        <p class="hint">چاروں میں سے جس سے آسان لگے، اسی سے بھیجیں۔ ادائیگی کرتے وقت نوٹ یا ریفرنس میں اپنی وہی ای میل لکھ دیں جو پچھلے قدم میں دی تھی، اس سے آپ کی ادائیگی فوراً پہچانی جائے گی۔</p>
-        <div class="pay-methods" role="group" aria-label="ادائیگی کا طریقہ">
-          <button class="pay-method" type="button" data-pay="جاز کیش (JazzCash)" aria-pressed="true"><b>جاز کیش</b><span>JazzCash</span></button>
-          <button class="pay-method" type="button" data-pay="میزان بینک (Meezan Bank)" aria-pressed="false"><b>میزان بینک</b><span>Meezan Bank</span></button>
-          <button class="pay-method" type="button" data-pay="عسکری بینک (Askari Bank)" aria-pressed="false"><b>عسکری بینک</b><span>Askari Bank</span></button>
-          <button class="pay-method" type="button" data-pay="سادہ پے (SadaPay)" aria-pressed="false"><b>سادہ پے</b><span>SadaPay</span></button>
-        </div>
-        <div class="note-box" id="payDetail"></div>
-        <div class="row-actions">
-          <button class="btn" type="button" data-sub-go="4">پیسے بھیج دیے، اب ثبوت بھیجیں</button>
-          <button class="btn ghost" type="button" data-sub-go="2">پیچھے</button>
-        </div>
-      </div>
-
-      <div class="sub-screen" data-sub-screen="4" hidden>
-        <span class="screen-tag">ڈیمو سکرین</span>
-        <h3>ادائیگی کا ثبوت بھیجیں</h3>
-        <p class="hint">اسکرین شاٹ اور ٹرانزیکشن آئی ڈی بھیج دیں۔ ادائیگی کا سارا ریکارڈ ایڈمن کی Gmail <span class="admin-email">Talhaattique@gmail.com</span> پر جاتا ہے، اور واٹس ایپ سے بھیجنا زیادہ تیز رہتا ہے کیونکہ کوڈ بھی واٹس ایپ پر ہی واپس آئے گا۔ نیچے والا بٹن آپ کی تفصیل خود لکھ دے گا، اسکرین شاٹ آپ کو وہاں ساتھ لگانا ہوگا۔</p>
-        <div class="fields two">
-          <label class="f"><span>ٹرانزیکشن آئی ڈی (اگر ملی ہو)</span><input type="text" id="subTxid" dir="ltr" style="text-align:left;font-family:system-ui,sans-serif"></label>
-          <label class="f"><span>ادائیگی کا طریقہ</span><input type="text" id="subMethodEcho" readonly></label>
-        </div>
-        <div class="row-actions">
-          <a class="btn" id="btnProofWhatsApp" href="https://wa.me/923006376316" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">واٹس ایپ پر ثبوت بھیجیں</a>
-          <a class="btn ghost" id="btnProofGmail" href="mailto:Talhaattique@gmail.com" style="text-decoration:none;display:inline-flex;align-items:center">Gmail پر ثبوت بھیجیں</a>
-          <button class="btn ghost" type="button" data-sub-go="5">کوڈ آ گیا، آگے</button>
-        </div>
-        <p class="fine">واٹس ایپ نمبر: <span class="ph" dir="ltr">0300 6376316</span> · <span dir="ltr">0300 5557114</span></p>
-      </div>
-
-    </div>
-
-    <div class="panel admin-only">
-      <h3>مہینہ ختم ہونے پر کیا ہوگا</h3>
-      <p class="hint" style="margin-bottom:2px">30 دن پورے ہونے پر نیا شجرہ پھر رک جائے گا، مگر آپ کے پرانے کیس اور فائلیں کہیں نہیں جائیں گی۔ دوبارہ 500 روپے بھیج کر ثبوت واٹس ایپ کر دیں، نیا منفرد کوڈ اسی واٹس ایپ پر آ جائے گا، اسی Subscription میں کوڈ ڈالنے کی جگہ پر ڈالیں، پیکیج رینیو ہو کر اگلا مہینہ کھل جائے گا۔ کوڈ وقت سے پہلے ڈال دیں تو دن ضائع نہیں ہوں گے، نیا مہینہ موجودہ مدت کے آخر سے جڑے گا۔</p>
     </div>
   </section>
 
@@ -3648,6 +3800,25 @@
     <a href="https://wa.me/923005557114" target="_blank" rel="noopener"><span class="ph">0300 5557114</span></a><br>
     ورژن <span class="ph" id="footVersion">1.0</span> · آخری اپڈیٹ <span class="ph" id="footUpdated">20/12/2026، 2:56 PM</span>
   </footer>
+</div>
+
+<div class="print-locked-note">یہ شجرہ آپ کے 3 مفت شجروں سے آگے کا ہے، اس لیے اس کی پرنٹ شیٹ سبسکرپشن کے بعد نکلے گی۔ 500 روپے فی مہینہ، راؤ عتیق احمد خان، 0300 6376316۔</div>
+<div class="cal" id="deathCal" role="dialog" aria-label="تاریخِ وفات چنیں" hidden>
+  <div class="cal-head">
+    <button type="button" class="cal-nav" id="calPrev" aria-label="پچھلا مہینہ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div class="cal-title">
+      <select id="calMonth" aria-label="مہینہ"></select>
+      <select id="calYear" aria-label="سال" dir="ltr" lang="en"></select>
+    </div>
+    <button type="button" class="cal-nav" id="calNext" aria-label="اگلا مہینہ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="cal-week" dir="ltr" aria-hidden="true"></div>
+  <div class="cal-days" id="calDays" dir="ltr"></div>
+  <div class="cal-foot">
+    <button type="button" class="cal-act" id="calToday">آج کی تاریخ</button>
+    <span class="cal-chosen" id="calChosen" dir="ltr" lang="en"></span>
+    <button type="button" class="cal-act cal-clear" id="calClear">خالی کریں</button>
+  </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
@@ -3983,6 +4154,7 @@ function blankCase(){
 function exampleCase(){
   uid=1;
   return {
+    tutorial:true,
     gender:"male",
     fields:{name:"ظہیر احمد خاں",father:"چودھری رشید احمد خان",caste:"راجپوت",death:"1997-04-07",cnic:"",
       mauza:"تلمبہ",hadbast:"39",tehsil:"میاں چنوں",district:"خانیوال",
@@ -4272,6 +4444,41 @@ function cnicLabel(type){
 }
 function cnicHtml(value){ return '<span class="cnic-num" dir="ltr">'+esc(value)+'</span>' }
 
+/* The marks Rao wants in sight: five digits, a dash, seven, a dash,
+   one. An overseas number may run past the thirteenth digit, and
+   once it does the marks are simply finished, because the number
+   itself is showing where it goes. */
+var CNIC_MASK="_____-_______-_";
+function cnicMaskOf(input){
+  var box=input.parentNode;
+  if(!box||!box.classList||!box.classList.contains("cnic-box")){
+    box=document.createElement("div"); box.className="cnic-box";
+    input.parentNode.insertBefore(box,input); box.appendChild(input);
+  }
+  var mask=box.querySelector(".cnic-mask");
+  if(!mask){
+    mask=document.createElement("span"); mask.className="cnic-mask";
+    mask.setAttribute("aria-hidden","true");
+    mask.appendChild(document.createElement("span"));
+    box.appendChild(mask);
+    /* a long overseas number scrolls inside its box; the marks
+       travel with it instead of standing still under the digits */
+    input.addEventListener("scroll",function(){
+      mask.firstChild.style.transform="translateX("+(-input.scrollLeft)+"px)";
+    });
+  }
+  return mask;
+}
+function refreshCnicMask(input){
+  var mask=cnicMaskOf(input), typed=input.value.length, html="";
+  for(var i=0;i<CNIC_MASK.length;i++){
+    if(i<typed) html+=" ";
+    else if(CNIC_MASK[i]==="-") html+="<i>-</i>";
+    else html+="_";
+  }
+  mask.firstChild.innerHTML=html;
+  mask.firstChild.style.transform="translateX("+(-input.scrollLeft)+"px)";
+}
 function refreshCnicField(input){
   var wrap=input.closest(".cnic-field"); if(!wrap) return;
   var type=input.dataset.cnicType==="overseas"?"overseas":"cnic";
@@ -4280,6 +4487,7 @@ function refreshCnicField(input){
     b.setAttribute("aria-pressed", b.dataset.cnicTab===type ? "true" : "false");
   });
   input.maxLength = max+2;   /* the digits plus the two dashes */
+  refreshCnicMask(input);
   var hint=wrap.querySelector(".cnic-hint");
   hint.className="cnic-hint"+(type==="cnic"&&n===13 ? " ok" : (type==="cnic"&&n>0 ? " warn" : ""));
   hint.textContent = type==="overseas"
@@ -4577,10 +4785,141 @@ function updateDeathHint(){
   var el=document.getElementById("c_death"), hint=document.getElementById("deathHint");
   if(!el||!hint) return;
   var v=el.value.trim();
-  if(!v){ hint.textContent="دن / مہینہ / سال، مثلاً 07/04/1997"; hint.className="date-hint"; }
+  if(!v){ hint.textContent="خانے پر کلک کریں تو کیلنڈر کھلے گا، دن / مہینہ / سال"; hint.className="date-hint"; }
   else if(isoFromDmy(v)){ hint.textContent="✓ تاریخ درج ہو گئی ہے: "+v; hint.className="date-hint"; }
   else if(v.length===10){ hint.textContent="یہ تاریخ درست نہیں لگتی، دن / مہینہ / سال دیکھ کر لکھیں"; hint.className="date-hint warn"; }
   else { hint.textContent="دن / مہینہ / سال، آٹھ ہندسے لکھیں، سلیش خود لگیں گے"; hint.className="date-hint"; }
+}
+/* The calendar behind the death date. Every click on the box opens
+   it, Rao's word on 20 Dec 2026, and what it hands back is always
+   DD/MM/YYYY through the box's own input event, so the case, the
+   sheet and the saved file cannot tell a picked date from a typed
+   one. The view starts on the date already in the box, or on today
+   when the box is empty. */
+var CAL_MONTHS=["جنوری","فروری","مارچ","اپریل","مئی","جون","جولائی","اگست","ستمبر","اکتوبر","نومبر","دسمبر"];
+var CAL_WEEK=["اتوار","پیر","منگل","بدھ","جمعرات","جمعہ","ہفتہ"];
+var calView=null;   /* {y, m} the month on show, m 0-11 */
+function calPad(n){ return ("0"+n).slice(-2) }
+function calDmy(y,m,d){ return calPad(d)+"/"+calPad(m+1)+"/"+y }
+function calSelected(){
+  var iso=isoFromDmy(maskDmy(document.getElementById("c_death").value.trim()));
+  if(!iso) return null;
+  var p=iso.split("-"); return {y:+p[0],m:+p[1]-1,d:+p[2]};
+}
+function renderCal(){
+  var cal=document.getElementById("deathCal"); if(!cal||!calView) return;
+  var y=calView.y, m=calView.m, sel=calSelected(), now=new Date();
+  document.getElementById("calMonth").value=String(m);
+  document.getElementById("calYear").value=String(y);
+  document.getElementById("calChosen").textContent=
+    sel ? calDmy(sel.y,sel.m,sel.d) : "DD/MM/YYYY";
+  var first=new Date(y,m,1), start=first.getDay();
+  var days=new Date(y,m+1,0).getDate(), prevDays=new Date(y,m,0).getDate();
+  var cells=[], i, d, cy, cm, out;
+  for(i=0;i<42;i++){
+    d=i-start+1; cy=y; cm=m; out=false;
+    if(d<1){ d=prevDays+d; cm=m-1; out=true; }
+    else if(d>days){ d=d-days; cm=m+1; out=true; }
+    if(cm<0){ cm=11; cy=y-1; } else if(cm>11){ cm=0; cy=y+1; }
+    /* a sixth row only when the month really reaches it */
+    if(i>=35 && out && cm!==m && i-start+1>days && start+days<=35) break;
+    cells.push({y:cy,m:cm,d:d,out:out});
+  }
+  document.getElementById("calDays").innerHTML=cells.map(function(c){
+    var on=sel && sel.y===c.y && sel.m===c.m && sel.d===c.d;
+    var today=now.getFullYear()===c.y && now.getMonth()===c.m && now.getDate()===c.d;
+    return '<button type="button" data-cal-day="'+c.y+"-"+c.m+"-"+c.d+'"'
+      +' class="'+(c.out?"cal-out":"")+(today?" cal-today":"")+'"'
+      +' aria-pressed="'+(on?"true":"false")+'"'
+      +' aria-label="'+calDmy(c.y,c.m,c.d)+'">'+c.d+'</button>';
+  }).join("");
+}
+function placeCal(){
+  var cal=document.getElementById("deathCal"), el=document.getElementById("c_death");
+  if(!cal||cal.hidden) return;
+  var r=el.getBoundingClientRect(), w=cal.offsetWidth, h=cal.offsetHeight;
+  var left=Math.min(Math.max(8,r.right-w), Math.max(8,window.innerWidth-w-8));
+  var top=r.bottom+8;
+  if(top+h>window.innerHeight-8 && r.top-h-8>8) top=r.top-h-8;
+  top=Math.max(8,Math.min(top,Math.max(8,window.innerHeight-h-8)));
+  cal.style.left=left+"px"; cal.style.top=top+"px";
+}
+function closeCal(){
+  var cal=document.getElementById("deathCal"); if(!cal) return;
+  cal.hidden=true;
+  document.getElementById("c_death").setAttribute("aria-expanded","false");
+}
+function openCal(){
+  var cal=document.getElementById("deathCal"); if(!cal) return;
+  var sel=calSelected(), now=new Date();
+  calView=sel ? {y:sel.y,m:sel.m} : {y:now.getFullYear(),m:now.getMonth()};
+  renderCal();
+  cal.hidden=false;
+  document.getElementById("c_death").setAttribute("aria-expanded","true");
+  placeCal();
+}
+function initDeathCal(){
+  var cal=document.getElementById("deathCal"), el=document.getElementById("c_death");
+  if(!cal||!el) return;
+  cal.querySelector(".cal-week").innerHTML=CAL_WEEK.map(function(w,i){
+    return '<span'+(i===5?' class="cal-fri"':"")+'>'+w+'</span>';
+  }).join("");
+  document.getElementById("calMonth").innerHTML=CAL_MONTHS.map(function(n,i){
+    return '<option value="'+i+'">'+n+'</option>';
+  }).join("");
+  /* a death can be a century back, so the years run well past memory
+     in both directions and the list opens on the year on show */
+  var thisYear=new Date().getFullYear(), years="";
+  for(var y=thisYear+5;y>=1500;y--) years+='<option value="'+y+'">'+y+'</option>';
+  document.getElementById("calYear").innerHTML=years;
+  function step(n){
+    var m=calView.m+n;
+    calView={y:calView.y+Math.floor(m/12), m:((m%12)+12)%12};
+    renderCal(); placeCal();
+  }
+  document.getElementById("calPrev").addEventListener("click",function(){ step(-1) });
+  document.getElementById("calNext").addEventListener("click",function(){ step(1) });
+  document.getElementById("calMonth").addEventListener("change",function(e){
+    calView.m=+e.target.value; renderCal(); placeCal();
+  });
+  document.getElementById("calYear").addEventListener("change",function(e){
+    calView.y=+e.target.value; renderCal(); placeCal();
+  });
+  function put(value){
+    el.value=value;
+    el.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+  document.getElementById("calDays").addEventListener("click",function(e){
+    var b=e.target.closest("[data-cal-day]"); if(!b) return;
+    var p=b.dataset.calDay.split("-");
+    put(calDmy(+p[0],+p[1],+p[2]));
+    closeCal(); el.focus();
+  });
+  document.getElementById("calToday").addEventListener("click",function(){
+    var n=new Date(); put(calDmy(n.getFullYear(),n.getMonth(),n.getDate()));
+    closeCal(); el.focus();
+  });
+  document.getElementById("calClear").addEventListener("click",function(){
+    put(""); closeCal(); el.focus();
+  });
+  /* every click opens it, including a click on a date already there,
+     and typing underneath it still works and the calendar follows */
+  el.addEventListener("click",openCal);
+  el.addEventListener("input",function(){
+    if(cal.hidden) return;
+    var sel=calSelected();
+    if(sel) calView={y:sel.y,m:sel.m};
+    renderCal(); placeCal();
+  });
+  document.addEventListener("pointerdown",function(e){
+    if(cal.hidden) return;
+    if(!cal.contains(e.target) && e.target!==el) closeCal();
+  });
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape" && !cal.hidden){ closeCal(); el.focus(); }
+  });
+  window.addEventListener("scroll",placeCal,true);
+  window.addEventListener("resize",placeCal);
 }
 function toast(msg){
   var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show");
@@ -5057,6 +5396,14 @@ function renderAll(){
   document.getElementById("treeBox").innerHTML = c.display.length
     ? treeSvg(c,false)
     : '<div class="empty">ابھی کوئی رشتے دار شامل نہیں۔ پہلے مرحلے میں وارثان شامل کریں، شجرہ یہاں خود بن جائے گا۔</div>';
+  /* the حاضر وارث box offers the heirs already entered, with their
+     relation, and still takes any name typed by hand */
+  var dl=document.getElementById("presentHeirList");
+  if(dl){
+    var opts=heirsOf(c).filter(function(d){ return lifeOf(d)==="alive" })
+      .map(function(d){ return d.name+" ("+d.label+")" });
+    dl.innerHTML=opts.map(function(o){ return '<option value="'+esc(o)+'"></option>' }).join("");
+  }
   renderShares(c); renderSheet(c); scheduleSheetFit();
 }
 
@@ -5423,6 +5770,24 @@ function syncW1Role(){
 }
 
 /* ---------- official sheet, Legal or A4, always one page ---------- */
+/* When this shajra was created, for the foot of the paper: the day
+   in Urdu, the date DD/MM/YYYY like every other date here, and the
+   time. It is read from the clock at the moment the sheet is made,
+   and read again just before printing or downloading, so a sheet
+   left open over lunch still carries the time it was actually
+   taken out rather than the time the case was opened. */
+function madeWhenText(now){
+  now=now||new Date();
+  var h=now.getHours(), ampm=h<12?"AM":"PM"; h=h%12||12;
+  return CAL_WEEK[now.getDay()]+"، "
+    +calPad(now.getDate())+"/"+calPad(now.getMonth()+1)+"/"+now.getFullYear()
+    +" · "+h+":"+calPad(now.getMinutes())+" "+ampm;
+}
+function refreshMadeWhen(){
+  var t=madeWhenText();
+  document.querySelectorAll(".made-when").forEach(function(el){ el.textContent=t });
+  return t;
+}
 function renderSheet(c){
   var f=field, female=state.gender==="female";
   var deceased=(f("name")||"………………")+deceasedRefText();
@@ -5496,12 +5861,14 @@ function renderSheet(c){
     + '<div class="foot">تقسیم فقہ حنفی، ملا کی محمدن لا باب نمبر 6 کے مطابق کی گئی ہے'
     +(c.awl?"، اس مسئلے میں عول ہوا":"")+(c.radd?"، اس مسئلے میں ردّ ہوا":"")
     +'۔ فوت شدہ اولاد کی شاخ کو مسلم عائلی قوانین 1961 کی دفعہ 4 کے تحت حصہ دیا گیا ہے۔ حتمی تصدیق محکمہ مال کے ریکارڈ سے کی جائے۔</div>'
-    + '<div class="doc-maker">'
-    + '<img src="assets/rao-portrait.jpg" alt="راؤ عتیق احمد خان کی تصویر">'
-    + '<div><div class="dm-role">تیار کردہ · ڈیزائن و ایڈیٹر</div>'
-    + '<div class="dm-name">راؤ عتیق احمد خان</div>'
-    + '<div class="dm-line">تلمبہ · <span class="ph">0300 6376316</span> · <span class="ph">0300 5557114</span></div>'
-    + '</div></div>';
+    /* the attendance, then one small credit line and no photograph */
+    + '<div class="doc-present">'
+    + '<span><b>حاضر وارث:</b> <span class="dp-name">'+esc(f("presentHeir")||"………………")+'</span>'
+    + ' — یہ شجرہ اسی وارث کی حاضری میں، اس کے کہنے پر تیار کیا گیا</span>'
+    + '<span class="dp-when"><b>تاریخ و وقتِ تیاری:</b> <span class="made-when">'+esc(madeWhenText())+'</span></span>'
+    + '</div>'
+    + '<div class="doc-maker">تیار کردہ · ڈیزائن و ایڈیٹر: <b>راؤ عتیق احمد خان</b>، تلمبہ · '
+    + '<span class="ph">0300 6376316</span> · <span class="ph">0300 5557114</span></div>';
   document.getElementById("sheet").innerHTML=h;
   /* the whole-page view in this same print tab shows the very same
      sheet, so it can never drift from what prints. Its gradient ids
@@ -5632,7 +5999,7 @@ function renderQuick(){
    Wiring
    ================================================================ */
 var FIELD_IDS=["name","father","mother","husband","husbandCnic","caste","death","cnic","mauza","hadbast","tehsil","district",
-               "khewat","intiqal","kanal","marla","sqft","sqftTotal","marlaStd","marlaStdCustom","sihaam","value","w1","w1cnic","w2","w2cnic"];
+               "khewat","intiqal","presentHeir","kanal","marla","sqft","sqftTotal","marlaStd","marlaStdCustom","sihaam","value","w1","w1cnic","w2","w2cnic"];
 var editingId=null;
 
 function syncForm(){
@@ -6020,9 +6387,6 @@ function nextVersion(){
 }
 function initUpdate(){
   document.getElementById("appVersion").textContent=APP_VERSION;
-  document.getElementById("updateDate").textContent=APP_UPDATED_DATE;
-  document.getElementById("updateTime").textContent=APP_UPDATED_TIME;
-  document.getElementById("nextVersion").textContent=nextVersion()||"—";
   document.getElementById("footVersion").textContent=APP_VERSION;
   document.getElementById("footUpdated").textContent=APP_UPDATED_DATE+"، "+APP_UPDATED_TIME;
   var now=VERSION_PATH.indexOf(APP_VERSION);
@@ -6038,447 +6402,209 @@ function initUpdate(){
     ? '<b>اپڈیٹ دستیاب ہے۔</b> نیچے والا لنک کھولیں، نیا ورژن خود کھل جائے گا۔'
       +'<a class="btn user-update-link" style="margin-top:10px" href="'+esc(UPDATE_LINK)+'" target="_blank" rel="noopener">اپڈیٹ کا لنک کھولیں</a>'
     : "<b>ابھی کوئی نیا اپڈیٹ دستیاب نہیں،</b> آپ کے پاس موجودہ ورژن "+APP_VERSION+" ہی تازہ ترین ہے۔ جب اپڈیٹ آئے گی تو اس کا لنک یہیں نظر آئے گا۔";
-  if(UPDATE_LINK){
-    document.getElementById("updateLinkBox").innerHTML="<b>اپڈیٹ لنک:</b> "
-      +'<a href="'+esc(UPDATE_LINK)+'" target="_blank" rel="noopener" dir="ltr">'+esc(UPDATE_LINK)+'</a>';
-    document.getElementById("updateLinkInput").value=UPDATE_LINK;
-  }
-  document.getElementById("btnCheckUpdate").addEventListener("click",function(){
-    var box=document.getElementById("updateStatus");
-    var d=new Date();
-    function two(n){ return (n<10?"0":"")+n }
-    document.getElementById("updateCheckedAt").innerHTML="آخری چیک: "
-      +'<span class="en-date">'+two(d.getDate())+"/"+two(d.getMonth()+1)+"/"+d.getFullYear()
-      +", "+two(((d.getHours()+11)%12)+1)+":"+two(d.getMinutes())+" "+(d.getHours()<12?"AM":"PM")+'</span>';
-    box.hidden=false;
-    box.innerHTML=UPDATE_LINK
-      ? "<b>اپڈیٹ لنک لگا ہوا ہے۔</b> وہی لنک کھولیں، جو ورژن وہاں شائع ہے وہی آپ کے سامنے آ جائے گا۔ آپ کے پاس ابھی ورژن "+APP_VERSION+" ہے، آخری اپڈیٹ "+APP_UPDATED_DATE+" کو "+APP_UPDATED_TIME+" پر آئی تھی۔"
-      : "<b>ابھی کوئی اپڈیٹ شائع نہیں ہوئی۔</b> یہ ڈیمو ہے اور آپ کی منظوری کے بغیر کہیں اپلوڈ نہیں ہوا، اس لیے چیک کرنے کے لیے کوئی شائع شدہ صفحہ موجود ہی نہیں۔ آپ کے پاس ورژن "+APP_VERSION+" ہے، جو "+APP_UPDATED_DATE+" کو "+APP_UPDATED_TIME+" پر اپڈیٹ ہوا تھا، اور یہی تازہ ترین ہے۔ منظوری کے بعد یہی بٹن اسی لنک سے نیا ورژن لے آئے گا۔";
-  });
-  document.getElementById("btnOpenUpdateLink").addEventListener("click",function(){
-    var v=document.getElementById("updateLinkInput").value.trim();
-    var msg=document.getElementById("updateLinkMsg");
-    if(!v){ msg.textContent="پہلے اپڈیٹ لنک یہاں لگائیں۔ ابھی ڈیمو کا کوئی لنک بنا ہی نہیں ہے۔"; return; }
-    var u=null;
-    try{ u=new URL(v) }catch(err){ u=null }
-    if(!u || (u.protocol!=="https:" && u.protocol!=="http:")){
-      msg.textContent="یہ لنک ٹھیک نہیں لگتا، پورا لنک https:// سے شروع کر کے لگائیں۔"; return;
-    }
-    msg.textContent="";
-    window.open(u.href,"_blank","noopener");
-  });
+
 }
 
 
 
 /* ================================================================
-   Subscription, redeem codes and the admin panel. Rao's decisions,
-   20 Dec 2026: three shajras free, then Rs 500 a month. The option
-   sits in three places so nobody hunts for it, the gold button in
-   the top bar, with the Redeem Code button beside it opening the same view, and
-   the screen a fourth shajra will bring up on its own. Payment goes
-   to JazzCash, Meezan, Askari or SadaPay, the proof and the whole
-   payment record go to Rao's admin Gmail, and Rao then generates a
-   unique redeem code for that one person from the admin panel and
-   sends it on WhatsApp. Redeeming it opens exactly one month, and
-   the code works once, for that email only.
-   This page is still the demo Rao has not approved for upload, so
-   nothing here pretends to be live: no account numbers are shown
-   because Rao has not given them yet, no email code is sent, and
-   redeem codes live in this session's memory so Rao can generate
-   one and redeem it himself. The live build keeps codes, the free
-   limit (email, device and IP together) and the admin login code on
-   a server, which is the only place any of that can be enforced.
+   Subscription in the demo, and why there is so little of it here.
+   Rao's word on 20 Dec 2026: the admin panel was opening for anyone
+   who typed the admin email, so close it, keep it locked in the
+   demo, and make the HTML's security as tight as the server's will
+   be. Hiding admin material behind a CSS class or a check written
+   in this same file is not a lock, because the file itself travels
+   to every visitor, so the admin panel, the code generator, the
+   payment record, the device walkthrough and the admin email are
+   not in this page at all. There is no login form to attack and
+   nothing to unhide. The same goes for redeeming: a code checked
+   here would be checked by code the visitor already holds, so the
+   box accepts nothing and says why. In the live build the server
+   sends a one-time code to Rao's email, verifies it itself, and
+   only then serves the panel, the codes, the devices and the data.
    ================================================================ */
-var ADMIN_EMAIL="Talhaattique@gmail.com";
-var redeemCodes=[];      /* demo only, this session: {code,name,email,mobile,madeAt,usedAt,until} */
-var demoSubUntil=null;
-function dmyOf(d){
-  function two(n){ return (n<10?"0":"")+n }
-  return two(d.getDate())+"/"+two(d.getMonth()+1)+"/"+d.getFullYear();
+
+/* ================================================================
+   The server's rules, standing in the HTML now at Rao's word on
+   20 Dec 2026. A customer signs in with an email and a six digit
+   one-time code, five minutes to use it, three tries, a minute
+   before another code, and the code dies the moment it works.
+   Three shajras are free and the fourth asks for the subscription
+   wherever it tries to leave the screen: print, print file, case
+   file, tree picture, copied summary. A case counts once, by the
+   deceased it is about, so printing the same shajra five times is
+   still one shajra, and the Tutorial example never counts at all.
+   Two things a static page honestly cannot do, and the screens say
+   both out loud: it cannot send mail, so the demo shows its code
+   where the real one would travel by email alone, and it cannot
+   keep the record, so the count lives in this tab and a reload
+   starts it again. The server is where the mail, the record, the
+   device binding and the payment codes become real, and the admin
+   panel is not in this file in any case, so nothing here can open it.
+   ================================================================ */
+var account={email:null, otp:null, otpUntil:0, otpTries:0, otpSentAt:0, timer:null};
+var freeShajras={};            /* email -> {fingerprint:true}, this tab only */
+var FREE_LIMIT=3;
+function freeSet(){ return account.email ? (freeShajras[account.email]=freeShajras[account.email]||{}) : {} }
+function freeUsed(){ return Object.keys(freeSet()).length }
+function caseFingerprint(){
+  return [field("name"),field("father"),field("death")].join("|").replace(/\s+/g," ").trim().toLowerCase();
 }
-function pkMobile(raw){
-  var d=String(raw||"").replace(/\D/g,"");
-  if(d.indexOf("0092")===0) d=d.slice(2);
-  if(d.indexOf("92")===0 && d.length===12) return d;
-  if(d.charAt(0)==="0" && d.length===11) return "92"+d.slice(1);
-  if(d.charAt(0)==="3" && d.length===10) return "92"+d;
-  return d.length>=10 ? d : "";
+function caseComplete(){
+  return !!(field("name") && (state.people.length || state.branches.length));
 }
-function goRedeem(){
-  var el=document.getElementById("renewalCode");
-  document.getElementById("redeemPanel").scrollIntoView({block:"start"});
-  setTimeout(function(){ el.focus() },60);
+function isTutorialCase(){
+  return !!(state.tutorial && field("name")==="ظہیر احمد خاں");
 }
-function showSubStep(n){
-  if(n===5){ goRedeem(); return; }
-  document.querySelectorAll("[data-sub-step]").forEach(function(b){
-    b.setAttribute("aria-pressed", +b.dataset.subStep===n ? "true" : "false");
-  });
-  document.querySelectorAll("[data-sub-screen]").forEach(function(p){
-    p.hidden=+p.dataset.subScreen!==n;
-  });
-  if(n===4) refreshProofLinks();
+function renderFreeMeter(){
+  var el=document.getElementById("freeMeter"); if(!el) return;
+  if(!account.email){
+    el.innerHTML="پہلے <b>3 شجرے مفت</b> ہیں، اس کے بعد <b>500 روپے فی مہینہ</b>۔ شجرہ نکالنے سے پہلے اوپر <b>لاگ اِن</b> سے کوڈ والا لاگ اِن کر لیں۔";
+  } else {
+    var u=Math.min(freeUsed(),FREE_LIMIT), dots="";
+    for(var i=0;i<FREE_LIMIT;i++) dots+= i<u ? "●" : "○";
+    el.innerHTML='<span dir="ltr">'+esc(account.email)+'</span> · مفت شجرے <b>'+u+" / "+FREE_LIMIT+'</b> '
+      +'<span class="dots">'+dots+"</span>"
+      +(u>=FREE_LIMIT ? " · مفت شجرے پورے ہو گئے، اگلا شجرہ سبسکرپشن سے نکلے گا" : " · "+(FREE_LIMIT-u)+" مفت شجرے باقی");
+  }
+  var acc=document.getElementById("accFree");
+  if(acc) acc.textContent=Math.min(freeUsed(),FREE_LIMIT)+" / "+FREE_LIMIT+" استعمال ہو گئے";
 }
-function openSubscription(step){
-  showTab("subscription");
-  if(step===5){ goRedeem(); return; }
-  showSubStep(step||1);
+function demandSubscription(){
+  document.getElementById("subDemand").innerHTML=
+    '<div class="deny-box"><b>آپ کے 3 مفت شجرے پورے ہو گئے ہیں۔</b> '
+    +"یہ چوتھا شجرہ ہے، اس لیے اس کی پرنٹ شیٹ، کیس فائل اور تصویر سبسکرپشن کے بعد نکلیں گی۔ "
+    +"آپ کا کام کہیں نہیں گیا، کیس اسی طرح سکرین پر ہے اور حوالہ جات اور Tutorial بھی کھلے ہیں۔ "
+    +"500 روپے بھیج کر ثبوت واٹس ایپ پر بھیج دیں، آپ کا Redeem Code آ جائے گا اور پورا مہینہ کھل جائے گا۔</div>";
+  openSubscription(true);
 }
-function payMethod(){
-  var b=document.querySelector("[data-pay][aria-pressed='true']");
-  return b ? b.dataset.pay : "جاز کیش (JazzCash)";
+/* the one gate every output goes through */
+function shajraAccess(){
+  if(isTutorialCase()) return true;
+  if(!caseComplete()) return true;      /* an empty sheet is not a shajra */
+  if(!account.email){
+    openAccount();
+    document.getElementById("loginMsg").innerHTML=
+      '<div class="note-box"><b>پہلے لاگ اِن کر لیں۔</b> شجرہ آپ کی ای میل پر گنا جاتا ہے، اسی لیے نکالنے سے پہلے کوڈ والا لاگ اِن کرنا ہوتا ہے۔ آپ کا کیس ویسے ہی سکرین پر ہے۔</div>';
+    return false;
+  }
+  var fp=caseFingerprint(), set=freeSet();
+  if(set[fp]) return true;
+  if(freeUsed()>=FREE_LIMIT){ demandSubscription(); return false; }
+  set[fp]=true; renderFreeMeter();
+  var left=FREE_LIMIT-freeUsed();
+  toast(left>0 ? "مفت شجرہ نمبر "+freeUsed()+" گن لیا گیا، "+left+" مفت شجرے باقی ہیں"
+               : "یہ آپ کا تیسرا مفت شجرہ تھا، اگلا شجرہ سبسکرپشن سے نکلے گا");
+  return true;
 }
-function subVal(id){ var el=document.getElementById(id); return el ? el.value.trim() : "" }
-function proofText(){
-  return "السلام علیکم، میں نے شجرہ نسب سافٹ ویئر کی ایک مہینے کی سبسکرپشن کے 500 روپے بھیج دیے ہیں۔\n"
-    +"نام: "+(subVal("subName")||"—")+"\n"
-    +"ای میل: "+(subVal("subEmail")||"—")+"\n"
-    +"واٹس ایپ نمبر: "+(subVal("subMobile")||"—")+"\n"
-    +"ادائیگی کا طریقہ: "+payMethod()+"\n"
-    +"ٹرانزیکشن آئی ڈی: "+(subVal("subTxid")||"—")+"\n"
-    +"اسکرین شاٹ اسی پیغام کے ساتھ لگا رہا ہوں۔ براہ کرم میرا Redeem Code واٹس ایپ پر بھیج دیں۔";
+function openAccount(){
+  showTab("account");
+  document.getElementById("accountPanel").scrollIntoView({block:"start"});
 }
-function refreshProofLinks(){
-  var echo=document.getElementById("subMethodEcho");
-  if(echo) echo.value=payMethod();
-  var t=proofText();
-  var wa=document.getElementById("btnProofWhatsApp"), gm=document.getElementById("btnProofGmail");
-  if(wa) wa.href="https://wa.me/923006376316?text="+encodeURIComponent(t);
-  if(gm) gm.href="mailto:"+ADMIN_EMAIL+"?subject="
-    +encodeURIComponent("شجرہ نسب سبسکرپشن، 500 روپے کی ادائیگی کا ثبوت")
-    +"&body="+encodeURIComponent(t);
-}
-function makeRedeemCode(){
-  var alphabet="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";   /* no 0/O or 1/I to misread on WhatsApp */
-  function chunk(){
-    var out="";
-    var buf=new Uint32Array(4);
+function initAccount(){
+  var emailBox=document.getElementById("loginEmail"), codeBox=document.getElementById("otpCode");
+  document.getElementById("btnLogin").addEventListener("click",openAccount);
+  document.getElementById("btnAccSubscription").addEventListener("click",openSubscription);
+  function show(step){
+    ["loginStepEmail","loginStepOtp","accountHome"].forEach(function(id){
+      document.getElementById(id).hidden = id!==step;
+    });
+  }
+  function tick(){
+    var left=Math.max(0,Math.round((account.otpUntil-Date.now())/1000));
+    var again=Math.max(0,60-Math.round((Date.now()-account.otpSentAt)/1000));
+    document.getElementById("otpTimer").textContent = left
+      ? "کوڈ "+Math.floor(left/60)+":"+("0"+left%60).slice(-2)+" منٹ اور چلے گا، اور صرف ایک بار۔"
+      : "کوڈ کا وقت ختم ہو گیا، نیا کوڈ منگوائیں۔";
+    var r=document.getElementById("btnResendOtp");
+    r.disabled=again>0;
+    r.textContent=again>0 ? "نیا کوڈ "+again+" سیکنڈ بعد" : "نیا کوڈ بھیجیں";
+    if(!left && !again){ clearInterval(account.timer); account.timer=null }
+  }
+  function sendOtp(){
+    var email=emailBox.value.trim().toLowerCase();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+      document.getElementById("loginMsg").innerHTML='<div class="note-box">پوری ای میل لکھیں، جیسے <span dir="ltr">name@example.com</span>۔</div>';
+      emailBox.focus(); return;
+    }
+    var buf=new Uint32Array(1);
     if(window.crypto && crypto.getRandomValues) crypto.getRandomValues(buf);
-    else for(var i=0;i<4;i++) buf[i]=Math.floor(Math.random()*4294967296);
-    for(var j=0;j<4;j++) out+=alphabet[buf[j]%alphabet.length];
-    return out;
+    else buf[0]=Math.floor(Math.random()*4294967296);
+    account.pending=email;
+    account.otp=String(100000+buf[0]%900000);
+    account.otpUntil=Date.now()+5*60*1000; account.otpSentAt=Date.now(); account.otpTries=0;
+    show("loginStepOtp");
+    document.getElementById("otpSentTo").innerHTML=
+      'کوڈ <span dir="ltr"><b>'+esc(email)+'</b></span> کے لیے بن گیا ہے۔ اصل نظام میں یہ کوڈ صرف اسی ای میل پر جائے گا اور سکرین پر کبھی نظر نہیں آئے گا۔';
+    document.getElementById("otpDemoBox").innerHTML=
+      '<div class="note-box">ڈیمو سرور سے جڑا نہیں ہے اور ای میل بھیج نہیں سکتا، اس لیے آزمائش کا کوڈ یہیں لکھا ہے: '
+      +'<b dir="ltr" style="font-family:ui-monospace,monospace;font-size:22px;letter-spacing:.3em">'+account.otp+"</b></div>";
+    document.getElementById("otpMsg").innerHTML=""; codeBox.value="";
+    clearInterval(account.timer); tick(); account.timer=setInterval(tick,1000);
+    setTimeout(function(){ codeBox.focus() },60);
   }
-  var code;
-  do { code="SN-"+chunk()+"-"+chunk()+"-"+chunk(); }
-  while(redeemCodes.some(function(c){ return c.code===code }));
-  return code;
-}
-function codeWhatsAppHref(c){
-  var num=pkMobile(c.mobile); if(!num) return "";
-  var t="السلام علیکم "+(c.name||"")+"، آپ کی 500 روپے کی ادائیگی مل گئی ہے، شکریہ۔\n"
-    +"آپ کا Redeem Code یہ ہے: "+c.code+"\n"
-    +"سافٹ ویئر کھول کر اوپر سبز پٹی میں ”Redeem Code“ دبائیں، یہ کوڈ اور اپنی ای میل "+(c.email||"")+" لکھ کر Redeem کر دیں۔ اسی لمحے سے آپ کا پورا ایک مہینہ، 30 دن، شروع ہو جائے گا۔\n"
-    +"یہ کوڈ صرف آپ کے لیے ہے اور ایک ہی بار چلتا ہے، اس لیے کسی اور کو نہ بھیجیں۔ اگلے مہینے نیا کوڈ اسی واٹس ایپ پر آ جائے گا۔\n"
-    +"راؤ عتیق احمد خان، تلمبہ";
-  return "https://wa.me/"+num+"?text="+encodeURIComponent(t);
-}
-function renderRedeemList(){
-  var el=document.getElementById("rcList"); if(!el) return;
-  if(!redeemCodes.length){
-    el.innerHTML='<div class="empty">ابھی کوئی کوڈ نہیں بنایا۔ اوپر گاہک کی تفصیل لکھ کر پہلا کوڈ بنائیں۔</div>';
-    return;
-  }
-  el.innerHTML='<div class="ref-list">'+redeemCodes.slice().reverse().map(function(c){
-    var wa=codeWhatsAppHref(c);
-    return '<div class="ref-item"><div><span class="cite" dir="ltr">'+esc(c.code)+'</span></div>'
-      +'<div class="rt"><b>'+esc(c.name||"بے نام گاہک")+'</b> · <span class="admin-email">'+esc(c.email||"—")+'</span>'
-      +(c.mobile?' · <span dir="ltr">'+esc(c.mobile)+'</span>':"")
-      +'<br>بنا: <span class="en-date" dir="ltr">'+dmyOf(c.madeAt)+'</span> · '
-      +(c.usedAt
-        ? 'Redeem ہو چکا، مہینہ <span class="en-date" dir="ltr">'+dmyOf(c.until)+'</span> تک'
-        : 'ابھی استعمال نہیں ہوا')
-      +(wa && !c.usedAt ? ' · <a href="'+esc(wa)+'" target="_blank" rel="noopener">واٹس ایپ پر بھیجیں</a>' : "")
-      +'</div></div>';
-  }).join("")+'</div>';
-}
-/* ================================================================
-   Rao's two-access model, 20 Dec 2026, with his two corrections the
-   same day: one redeem code covers one computer and one mobile, and
-   neither a second computer nor a second mobile may run the
-   software, not even with the customer's own Gmail signed in there.
-   Device replacement stays in Rao's hands alone.
-   None of that can be enforced from a static page, so what follows
-   is a walkthrough, not a lock. The devices are pretend ones Rao
-   picks from a list, the page reads no real device identity or hash
-   key, nothing is stored anywhere, and no demo feature is withheld
-   from anyone. The live server keeps the codes, the registered
-   devices and the data, and it is the only place a refusal can be
-   real.
-   ================================================================ */
-var SIM_DEVICES=[
-  {id:"pc-a", kind:"computer", name:"گاہک کا اپنا لیپ ٹاپ", sub:"پہلا کمپیوٹر · لیپ ٹاپ ورژن"},
-  {id:"pc-b", kind:"computer", name:"کوئی دوسرا کمپیوٹر", sub:"دفتر یا دوست کا کمپیوٹر"},
-  {id:"mb-a", kind:"mobile",   name:"گاہک کا اپنا موبائل", sub:"پہلا موبائل · موبائل ورژن"},
-  {id:"mb-b", kind:"mobile",   name:"کوئی دوسرا موبائل", sub:"نیا فون یا کسی اور کا موبائل"}
-];
-var simRegistry={};   /* this session only: email -> {computer:deviceId|null, mobile:deviceId|null, log:[]} */
-var simDevice="pc-a";
-function simDeviceOf(id){ return SIM_DEVICES.find(function(d){ return d.id===id }) || null }
-function simRecord(email){
-  var k=String(email||"").toLowerCase();
-  if(!simRegistry[k]) simRegistry[k]={computer:null, mobile:null, log:[]};
-  return simRegistry[k];
-}
-function simCustomers(){
-  var seen={}, out=[];
-  redeemCodes.forEach(function(c){
-    var k=c.email.toLowerCase();
-    if(!seen[k]){ seen[k]=1; out.push(c) }
+  document.getElementById("btnSendOtp").addEventListener("click",sendOtp);
+  document.getElementById("btnResendOtp").addEventListener("click",sendOtp);
+  emailBox.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); sendOtp() } });
+  document.getElementById("btnOtpBack").addEventListener("click",function(){
+    account.otp=null; clearInterval(account.timer); show("loginStepEmail");
   });
-  return out;
-}
-function simActive(email){
-  var k=String(email||"").toLowerCase(), now=new Date();
-  return redeemCodes.some(function(c){
-    return c.email.toLowerCase()===k && c.usedAt && c.until && c.until>now;
-  });
-}
-function renderSecuritySim(){
-  var el=document.getElementById("simBody"); if(!el) return;
-  var customers=simCustomers();
-  if(!customers.length){
-    el.innerHTML='<div class="empty">آزمائش کے لیے پہلے ایک گاہک چاہیے۔ اوپر ”Redeem Code بنائیں“ میں گاہک کا نام اور ای میل لکھ کر کوڈ بنائیں، پھر وہ کوڈ Subscription میں Redeem کر لیں، اس کے بعد اس گاہک کی دو رسائیاں یہاں آ جائیں گی۔</div>';
-    return;
-  }
-  var picked=document.getElementById("simCustomer");
-  var email=(picked && customers.some(function(c){ return c.email===picked.value }))
-    ? picked.value : customers[customers.length-1].email;
-  var gmailEl=document.getElementById("simGmail");
-  var gmail=(gmailEl && gmailEl.dataset.forEmail===email) ? gmailEl.value : email;
-  var rec=simRecord(email), active=simActive(email);
-  function slot(kind,label,version){
-    var d=simDeviceOf(rec[kind]);
-    return '<div class="slot-card'+(d?" filled":"")+'"><div class="sk">'+label+' · '+version+'</div>'
-      +(d ? '<div class="sv">'+esc(d.name)+'</div>'
-            +'<div class="fine">یہ جگہ اسی ڈیوائس سے بندھی ہوئی ہے۔ اسی قسم کی کوئی اور ڈیوائس آئے گی تو سرور انکار کر دے گا۔</div>'
-            +'<button class="btn ghost small" type="button" data-sim-reset="'+kind+'">ایڈمن: یہ جگہ خالی کریں</button>'
-          : '<div class="sv empty-slot">ابھی خالی ہے</div>'
-            +'<div class="fine">پہلی بار اس قسم کی جو ڈیوائس آئے گی، وہی یہاں درج ہو جائے گی۔</div>')
-      +'</div>';
-  }
-  el.innerHTML=
-    '<div class="fields two" style="margin-top:10px">'
-    +'<label class="f"><span>گاہک</span><select id="simCustomer">'
-    +customers.map(function(c){
-        return '<option value="'+esc(c.email)+'"'+(c.email===email?" selected":"")+'>'
-          +esc(c.name||c.email)+' — '+esc(c.email)+'</option>';
-      }).join("")
-    +'</select></label>'
-    +'<label class="f"><span>ڈیوائس پر لاگ اِن Gmail</span>'
-    +'<input type="email" id="simGmail" data-for-email="'+esc(email)+'" value="'+esc(gmail)+'"></label>'
-    +'</div>'
-    +(active ? "" : '<div class="note-box">اس گاہک کا کوڈ ابھی Redeem نہیں ہوا، اس لیے سرور ابھی کسی ڈیوائس کو اجازت نہیں دے گا۔ پہلے Subscription میں اس کا کوڈ Redeem کر لیں، پھر یہاں آزمائیں۔</div>')
-    +'<div class="slot-grid">'
-    +slot("computer","کمپیوٹر کی رسائی","لیپ ٹاپ ورژن")
-    +slot("mobile","موبائل کی رسائی","موبائل ورژن")
-    +'</div>'
-    +'<p class="hint" style="margin:12px 0 0">اب چنیں کہ گاہک کس ڈیوائس سے آ رہا ہے، پھر بٹن دبا کر دیکھیں سرور کیا جواب دے گا۔ Gmail وہی درست والی رہنے دیں، تب بھی دوسرا کمپیوٹر اور دوسرا موبائل رُکیں گے۔</p>'
-    +'<div class="sim-devices" role="group" aria-label="فرضی ڈیوائس چنیں">'
-    +SIM_DEVICES.map(function(d){
-        return '<button class="sim-device" type="button" data-sim-device="'+d.id+'" aria-pressed="'+(d.id===simDevice?"true":"false")+'">'
-          +'<b>'+esc(d.name)+'</b><span>'+esc(d.sub)+'</span></button>';
-      }).join("")
-    +'</div>'
-    +'<div class="row-actions" style="margin-top:6px">'
-    +'<button class="btn" type="button" id="btnSimCheck">سرور سے اجازت مانگیں</button>'
-    +'<span class="fine">فرضی آزمائش ہے، اصل ڈیوائس کی کوئی شناخت نہیں پڑھی جاتی۔</span></div>'
-    +'<div id="simResult" role="status"></div>'
-    +(rec.log.length
-      ? '<h3 style="margin-top:14px">اس آزمائش کا ریکارڈ</h3><ul class="sim-log">'
-        +rec.log.slice().reverse().map(function(l){
-            return '<li'+(l.ok?"":' class="refused"')+'><b>'+(l.ok?"اجازت ملی":"انکار")+'</b> · '+esc(l.text)+'</li>';
-          }).join("")+'</ul>'
-      : "");
-  document.getElementById("simCustomer").addEventListener("change",function(){
-    var g=document.getElementById("simGmail");
-    if(g) g.dataset.forEmail="";   /* the Gmail box follows the customer just picked */
-    renderSecuritySim();
-  });
-  el.querySelectorAll("[data-sim-device]").forEach(function(b){
-    b.addEventListener("click",function(){
-      simDevice=b.dataset.simDevice;
-      el.querySelectorAll("[data-sim-device]").forEach(function(x){
-        x.setAttribute("aria-pressed", x===b ? "true" : "false");
-      });
-    });
-  });
-  el.querySelectorAll("[data-sim-reset]").forEach(function(b){
-    b.addEventListener("click",function(){
-      var kind=b.dataset.simReset, old=simDeviceOf(rec[kind]);
-      rec[kind]=null;
-      rec.log.push({ok:true, text:"ایڈمن نے "+(kind==="computer"?"کمپیوٹر":"موبائل")+" کی جگہ خالی کی"
-        +(old?" ("+old.name+" ہٹ گیا)":"")+"، اب نئی ڈیوائس درج ہو سکتی ہے۔"});
-      renderSecuritySim();
-      toast("جگہ خالی ہو گئی، اب نئی ڈیوائس درج ہو سکتی ہے");
-    });
-  });
-  document.getElementById("btnSimCheck").addEventListener("click",function(){
-    var d=simDeviceOf(simDevice), typed=subVal("simGmail");
-    var kindUr=d.kind==="computer" ? "کمپیوٹر" : "موبائل";
-    var versionUr=d.kind==="computer" ? "پورا لیپ ٹاپ ورژن" : "موبائل کے ناپ کا موبائل ورژن";
-    var ok=false, head="", body="";
-    if(!typed || typed.toLowerCase()!==email.toLowerCase()){
-      head="انکار، یہ Gmail اس سبسکرپشن کی نہیں ہے۔";
-      body="ڈیوائس پر جو Gmail لکھی ہے وہ اس گاہک کی نہیں، اس لیے سرور آگے بڑھے گا ہی نہیں، ڈیوائس چیک کرنے کی نوبت بھی نہیں آئے گی۔";
-    } else if(!active){
-      head="انکار، سبسکرپشن ابھی چل نہیں رہی۔";
-      body="کوڈ Redeem نہیں ہوا یا مہینہ پورا ہو چکا ہے، اس لیے سرور کسی ڈیوائس کو اجازت نہیں دے گا۔ نیا کوڈ لگتے ہی وہی دو درج شدہ ڈیوائسیں دوبارہ کھل جائیں گی۔";
-    } else if(!rec[d.kind]){
-      rec[d.kind]=d.id; ok=true;
-      head="اجازت ملی، "+d.name+" درج ہو گیا۔";
-      body="یہ اس گاہک کا پہلا "+kindUr+" ہے، اس لیے سرور نے اسے "+kindUr+" والی جگہ پر درج کر لیا اور "+versionUr+" کھول دیا۔ اب اسی قسم کی کوئی اور ڈیوائس نہیں چلے گی۔";
-    } else if(rec[d.kind]===d.id){
-      ok=true;
-      head="اجازت ملی، یہ وہی درج شدہ "+kindUr+" ہے۔";
-      body="سرور نے Gmail بھی پہچانی اور ڈیوائس بھی، اس لیے "+versionUr+" کھل گیا اور گاہک کا ڈیٹا آپ کے کلاؤڈ سے آ گیا۔";
-    } else {
-      var held=simDeviceOf(rec[d.kind]);
-      head="انکار، اس "+kindUr+" پر سافٹ ویئر نہیں چلے گا۔";
-      body="Gmail بالکل درست ہے اور کوڈ بھی چل رہا ہے، پھر بھی انکار ہے، کیونکہ "+kindUr+" والی جگہ پہلے سے ”"+(held?held.name:"")+"“ سے بندھی ہوئی ہے۔ Gmail صرف بندے کو پہچانتی ہے، چلنے کی اجازت درج شدہ ڈیوائس سے ملتی ہے۔ ڈیوائس واقعی بدل گئی ہو تو گاہک آپ سے کہے گا اور آپ ایڈمن پینل سے جگہ خالی کر دیں گے، گاہک خود یہ نہیں کر سکتا۔";
+  function verify(){
+    var msg=document.getElementById("otpMsg"), v=codeBox.value.replace(/\D/g,"");
+    function fail(t){ msg.innerHTML='<div class="note-box">'+t+"</div>" }
+    if(!account.otp){ fail("کوئی کوڈ جاری نہیں ہے، پہلے نیا کوڈ منگوائیں۔"); return }
+    if(Date.now()>account.otpUntil){ account.otp=null; fail("<b>کوڈ کا وقت ختم ہو گیا۔</b> نیا کوڈ منگوا کر پانچ منٹ کے اندر درج کریں۔"); return }
+    if(v!==account.otp){
+      account.otpTries++;
+      if(account.otpTries>=3){ account.otp=null; fail("<b>تین بار غلط کوڈ لکھا گیا، یہ کوڈ ختم کر دیا گیا ہے۔</b> ایک منٹ بعد نیا کوڈ منگوائیں۔"); }
+      else fail("<b>کوڈ درست نہیں ہے۔</b> "+(3-account.otpTries)+" کوشش باقی ہے۔");
+      codeBox.select(); return;
     }
-    rec.log.push({ok:ok, text:d.name+" سے کوشش، Gmail "+(typed||"خالی")+" — "+head});
-    renderSecuritySim();
-    document.getElementById("simResult").innerHTML=
-      '<div class="'+(ok?"ok-box":"deny-box")+'"><b>'+esc(head)+'</b> '+esc(body)+'</div>';
+    account.email=account.pending; account.otp=null; clearInterval(account.timer);
+    document.getElementById("btnLogin").textContent="میرا اکاؤنٹ";
+    document.getElementById("accountWho").innerHTML=
+      '<b>لاگ اِن ہو گیا ہے۔</b> <span dir="ltr">'+esc(account.email)+"</span>";
+    show("accountHome"); renderFreeMeter();
+    toast("لاگ اِن ہو گیا ہے");
+  }
+  document.getElementById("btnVerifyOtp").addEventListener("click",verify);
+  codeBox.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); verify() } });
+  document.getElementById("btnLogout").addEventListener("click",function(){
+    account.email=null; account.otp=null;
+    document.getElementById("btnLogin").textContent="لاگ اِن";
+    show("loginStepEmail"); renderFreeMeter(); toast("لاگ آؤٹ ہو گیا ہے");
   });
+  renderFreeMeter();
+}
+
+function openSubscription(demanded){
+  showTab("subscription");
+  document.getElementById("redeemPanel").scrollIntoView({block:"start"});
+  /* when the fourth shajra brings someone here, the reason sits at
+     the top of the panel, so focus must not pull the phone past it
+     down to the code box */
+  if(!demanded) setTimeout(function(){ document.getElementById("renewalCode").focus() },60);
 }
 function initSubscription(){
-  document.getElementById("btnSubscription").addEventListener("click",function(){ openSubscription(1) });
-  document.getElementById("btnRenewal").addEventListener("click",function(){ openSubscription(5) });
-  var tr=document.getElementById("btnTutorialRenewal");
-  if(tr) tr.addEventListener("click",function(){ openSubscription(5) });
+  document.getElementById("btnSubscription").addEventListener("click",openSubscription);
+  document.getElementById("btnRenewal").addEventListener("click",openSubscription);
   var hide=document.getElementById("btnHideTutorial");
   if(hide) hide.addEventListener("click",function(){ document.getElementById("tutorialGuide").hidden=true });
-  document.querySelectorAll("[data-sub-step]").forEach(function(b){
-    b.addEventListener("click",function(){ showSubStep(+b.dataset.subStep) });
-  });
-  document.querySelectorAll("[data-sub-go]").forEach(function(b){
-    b.addEventListener("click",function(){ showSubStep(+b.dataset.subGo) });
-  });
-  function payDetail(){
-    document.getElementById("payDetail").innerHTML="<b>"+esc(payMethod())+":</b> "
-      +"اکاؤنٹ نمبر اور ٹائٹل لائیو اشاعت سے پہلے راؤ صاحب کے دیے ہوئے اصل نمبر یہاں لگیں گے، ساتھ کاپی کرنے کا بٹن بھی ہوگا۔ ابھی کوئی نمبر درج نہیں ہے، اس لیے ڈیمو میں کہیں پیسے نہ بھیجیں۔ رقم 500 روپے ہے اور ریفرنس میں اپنی ای میل لکھنی ہے۔";
-    refreshProofLinks();
-  }
-  document.querySelectorAll("[data-pay]").forEach(function(b){
-    b.addEventListener("click",function(){
-      document.querySelectorAll("[data-pay]").forEach(function(x){
-        x.setAttribute("aria-pressed", x===b ? "true" : "false");
-      });
-      payDetail();
-    });
-  });
-  payDetail();
-  ["subName","subEmail","subMobile","subTxid"].forEach(function(id){
-    document.getElementById(id).addEventListener("input",refreshProofLinks);
-  });
-  document.getElementById("btnSubEmailNext").addEventListener("click",function(){
-    var email=subVal("subEmail"), msg=document.getElementById("subEmailMsg");
-    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-      msg.textContent="یہ ای میل ٹھیک نہیں لگتی، پوری ای میل لکھیں، جیسے name@example.com۔";
-      document.getElementById("subEmail").focus(); return;
-    }
-    if(!email){
-      msg.textContent="پہلے اپنی ای میل لکھیں، سبسکرپشن اور Redeem Code دونوں اسی سے جڑیں گے۔";
-      document.getElementById("subEmail").focus(); return;
-    }
-    msg.textContent="";
-    showSubStep(3);
-  });
-
-  /* --- redeeming a code: the code box lives inside Subscription itself --- */
-  ["renewalCode"].forEach(function(id){
-    document.getElementById(id).addEventListener("keydown",function(e){
-      if(e.key==="Enter"){ e.preventDefault(); document.getElementById("btnActivateCode").click() }
-    });
+  var box=document.getElementById("renewalCode");
+  box.addEventListener("keydown",function(e){
+    if(e.key==="Enter"){ e.preventDefault(); document.getElementById("btnActivateCode").click() }
   });
   document.getElementById("btnActivateCode").addEventListener("click",function(){
-    var code=subVal("renewalCode").toUpperCase().replace(/\s+/g,"");
     var out=document.getElementById("renewalResult");
-    function fail(t){ out.innerHTML='<div class="note-box">'+t+'</div>' }
-    if(!code){ fail("پہلے واٹس ایپ پر آیا ہوا Redeem Code لکھیں۔"); return; }
-    var c=redeemCodes.find(function(x){ return x.code===code });
-    if(!c){
-      fail("<b>یہ کوڈ درست نہیں ہے۔</b> کوڈ دوبارہ دیکھ کر لکھیں۔");
-      return;
+    if(!box.value.trim()){
+      out.innerHTML='<div class="note-box">پہلے واٹس ایپ پر آیا ہوا Redeem Code لکھیں۔</div>';
+      box.focus(); return;
     }
-    if(c.usedAt){
-      fail("<b>یہ کوڈ پہلے ہی استعمال ہو چکا ہے۔</b> نیا کوڈ منگوائیں۔");
-      return;
-    }
-    var now=new Date();
-    /* renewing early never wastes days: the new month joins onto the
-       end of whatever is still running */
-    var start=(demoSubUntil && demoSubUntil>now) ? demoSubUntil : now;
-    c.usedAt=now;
-    c.until=new Date(start.getTime()+30*24*60*60*1000);
-    demoSubUntil=c.until;
-    renderRedeemList(); renderSecuritySim();
-    out.innerHTML='<div class="ok-box"><b>کوڈ درج ہو گیا، آپ کا پیکیج رینیو ہو گیا ہے اور ایک مہینہ کھل گیا ہے۔</b> '
-      +'آپ کی سبسکرپشن <span class="en-date" dir="ltr">'+dmyOf(c.until)+'</span> تک چلے گی، '
-      +'اور اس دوران جتنے شجرے چاہیں بنا سکتے ہیں۔ مہینہ ختم ہونے سے پہلے نیا کوڈ ڈال دیں تو دن ضائع نہیں ہوں گے، نیا مہینہ اسی تاریخ سے آگے جڑ جائے گا۔ '
-      +'</div>';
-    toast("Redeem Code لگ گیا، ایک مہینہ کھل گیا");
-  });
-
-  /* --- the admin panel, behind Rao's Gmail --- */
-  var area=document.getElementById("adminArea"), login=document.getElementById("adminLoginPanel");
-  function adminLogin(){
-    var v=subVal("adminEmail").toLowerCase(), msg=document.getElementById("adminLoginMsg");
-    if(v!==ADMIN_EMAIL.toLowerCase()){
-      msg.textContent="یہ ایڈمن Gmail نہیں ہے، اس لیے اندر کی چیزیں نہیں کھلیں۔ عام صارف کے لیے اوپر ورژن اور اپڈیٹ کا لنک ہی ہے۔";
-      return;
-    }
-    msg.textContent="";
-    area.hidden=false; login.hidden=true; document.body.classList.add("admin-on");
-    renderRedeemList(); renderSecuritySim();
-    area.scrollIntoView({block:"start"});
-    toast("ایڈمن پینل کھل گیا ہے");
-  }
-  document.getElementById("btnAdminLogin").addEventListener("click",adminLogin);
-  document.getElementById("adminEmail").addEventListener("keydown",function(e){
-    if(e.key==="Enter"){ e.preventDefault(); adminLogin() }
-  });
-  document.getElementById("btnAdminLogout").addEventListener("click",function(){
-    area.hidden=true; login.hidden=false; document.body.classList.remove("admin-on");
-    document.getElementById("adminEmail").value="";
-  });
-  document.getElementById("btnGenCode").addEventListener("click",function(){
-    var email=subVal("rcEmail"), msg=document.getElementById("rcMsg");
-    if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
-      msg.textContent="گاہک کی ای میل ٹھیک لکھیں، کوڈ اسی سے جڑے گا۔"; return;
-    }
-    if(!email){
-      msg.textContent="گاہک کی ای میل ضرور لکھیں، کوڈ اسی سے جڑتا ہے اور اسی وجہ سے آگے کسی کے کام نہیں آتا۔";
-      document.getElementById("rcEmail").focus(); return;
-    }
-    msg.textContent="";
-    var c={code:makeRedeemCode(), name:subVal("rcName"), email:email,
-           mobile:subVal("rcMobile"), madeAt:new Date(), usedAt:null, until:null};
-    redeemCodes.push(c);
-    renderRedeemList(); renderSecuritySim();
-    var wa=codeWhatsAppHref(c);
-    document.getElementById("rcIssued").innerHTML=
-      '<div class="issued-code" dir="ltr">'+esc(c.code)+'</div>'
-      +'<p class="fine">یہ کوڈ <b>'+esc(c.name||"اس گاہک")+'</b> کے لیے ہے، <span class="admin-email">'+esc(c.email)+'</span> سے جڑا ہوا۔ '
-      +'وہ اسے Redeem کرے گا تو اسی لمحے سے اس کے 30 دن شروع ہوں گے، اس لیے کوڈ بھیجنے اور لگانے کے درمیان دن ضائع نہیں ہوتے۔</p>'
-      +'<div class="row-actions">'
-      +(wa ? '<a class="btn" href="'+esc(wa)+'" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">واٹس ایپ پر گاہک کو بھیجیں</a>'
-           : '<span class="fine">گاہک کا واٹس ایپ نمبر نہیں لکھا، اس لیے کوڈ کاپی کر کے خود بھیج دیں۔</span>')
-      +'<button class="btn ghost" type="button" id="btnCopyCode">کوڈ کاپی کریں</button>'
-      +'<button class="btn ghost" type="button" id="btnTryCode">ڈیمو میں یہی کوڈ آزمائیں</button></div>';
-    document.getElementById("btnCopyCode").addEventListener("click",function(){
-      if(navigator.clipboard && navigator.clipboard.writeText)
-        navigator.clipboard.writeText(c.code).then(function(){ toast("کوڈ کاپی ہو گیا") },
-          function(){ toast("کاپی نہیں ہو سکی، کوڈ اوپر لکھا ہے") });
-      else toast("اس براؤزر میں کاپی دستیاب نہیں، کوڈ اوپر لکھا ہے");
-    });
-    document.getElementById("btnTryCode").addEventListener("click",function(){
-      document.getElementById("renewalCode").value=c.code;
-      openSubscription(5);
-    });
-    toast("نیا Redeem Code بن گیا ہے");
+    box.value="";
+    out.innerHTML='<div class="note-box"><b>یہ ڈیمو کوئی کوڈ قبول نہیں کرتا۔</b> '
+      +'کوڈ سرور پر جانچا جائے گا، اس صفحے کے اندر نہیں، کیونکہ صفحے میں لکھی ہوئی جانچ ہر دیکھنے والے کے پاس ہوتی ہے اور اس سے کوئی کوڈ محفوظ نہیں رہتا۔ '
+      +'اصل نظام آتے ہی یہی خانہ آپ کا کوڈ سرور کو بھیجے گا، سرور اسے ایک ہی بار چلائے گا اور ایک مہینے کا پیکیج کھول دے گا۔ '
+      +'ابھی آپ کو کوڈ چاہیے تو راؤ عتیق احمد خان سے واٹس ایپ پر رابطہ کر لیں۔</div>';
   });
 }
 
@@ -6487,7 +6613,7 @@ document.addEventListener("DOMContentLoaded",function(){
      button is the only way the filled ظہیر احمد خاں example arrives,
      and its guide panel stays hidden until then */
   state=blankCase();
-  initCnicFields(); initRefFields(); initUpdate(); initSubscription();
+  initCnicFields(); initRefFields(); initDeathCal(); initUpdate(); initSubscription(); initAccount();
   syncForm(); renderAll(); renderQuick();
   document.querySelectorAll("[data-paper-opt]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -6502,7 +6628,13 @@ document.addEventListener("DOMContentLoaded",function(){
   /* Nastaleeq changes the sheet's height when it arrives, and printing is the
      moment the fit has to be exact, so it is measured again at both points */
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ fitSheetToPaper(); fitPeopleLines(); fitAreaTotal() });
-  window.addEventListener("beforeprint",fitSheetToPaper);
+  window.addEventListener("beforeprint",function(){
+    /* paper goes through the same gate as every other output; the
+       fourth shajra prints the subscription line instead of the sheet */
+    document.body.classList.toggle("print-locked", !shajraAccess());
+    refreshMadeWhen(); fitSheetToPaper();
+  });
+  window.addEventListener("afterprint",function(){ document.body.classList.remove("print-locked") });
   /* stage two of Nastaleeq: the page is already on screen in the
      small core copy, so the complete font can take its time in the
      background. When it lands, --urdu points at it and every name,
@@ -6888,6 +7020,7 @@ document.addEventListener("DOMContentLoaded",function(){
     toast("Tutorial کھل گیا ہے، ظہیر احمد خاں ولد چودھری رشید احمد خان کا شجرہ مثال کے طور پر بھرا ہوا ہے");
   });
   document.getElementById("btnSave").addEventListener("click",function(){
+    if(!shajraAccess()) return;
     download(caseFilename("json"),JSON.stringify({app:"shajra-nasab",version:1,state:state},null,2),
       "application/json;charset=utf-8");
     toast("کیس فائل ڈاؤن لوڈ ہو گئی");
@@ -6896,6 +7029,7 @@ document.addEventListener("DOMContentLoaded",function(){
   document.getElementById("btnOpen").addEventListener("click",function(){ fileInput.click() });
   fileInput.addEventListener("change",function(){
     var file=fileInput.files[0]; if(!file) return;
+    if(file.size>2097152){ fileInput.value=""; toast("یہ فائل بہت بڑی ہے، کیس فائل اتنی بڑی نہیں ہوتی"); return; }
     var reader=new FileReader();
     reader.onload=function(){
       try{
@@ -6976,24 +7110,20 @@ document.addEventListener("DOMContentLoaded",function(){
   document.getElementById("btnTreePrint").addEventListener("click",function(){ showTab("print") });
   document.getElementById("btnTreeSvg").addEventListener("click",function(){
     if(!window._calc.display.length){ toast("پہلے وارثان شامل کریں"); return; }
+    if(!shajraAccess()) return;
     download(caseFilename("svg"),
       '<?xml version="1.0" encoding="UTF-8"?>\n'+treeSvg(window._calc,true,true),
       "image/svg+xml;charset=utf-8");
     toast("شجرے کی تصویر ڈاؤن لوڈ ہو گئی");
   });
   document.getElementById("btnDownloadSheet").addEventListener("click",function(){
+    if(!shajraAccess()) return;
     var css=document.getElementById("app-style").textContent;
-    /* the downloaded file stands alone, so the credit photo travels inside it */
+    /* no photograph on the paper any more, so nothing travels inside
+       the file; the date and time at its foot are the moment this
+       sheet is being created, stamped now and kept as they are */
+    refreshMadeWhen();
     var sheetHtml=document.getElementById("sheet").innerHTML;
-    try{
-      var img=document.getElementById("makerPhoto");
-      if(img && img.complete && img.naturalWidth){
-        var cv=document.createElement("canvas"), w=360;
-        cv.width=w; cv.height=Math.round(w*img.naturalHeight/img.naturalWidth);
-        cv.getContext("2d").drawImage(img,0,0,cv.width,cv.height);
-        sheetHtml=sheetHtml.split("assets/rao-portrait.jpg").join(cv.toDataURL("image/jpeg",0.9));
-      }
-    }catch(e){}
     fitSheetToPaper();
     var sheetEl=document.getElementById("sheet"), paper=paperSize();
     var fit=sheetEl.style.getPropertyValue("--sheet-fit")||"1";
@@ -7020,6 +7150,7 @@ document.addEventListener("DOMContentLoaded",function(){
       : "لیگل پرنٹ فائل ڈاؤن لوڈ ہو گئی، اسے کھول کر براؤزر سے پرنٹ یا PDF کر لیں");
   });
   document.getElementById("btnCopySummary").addEventListener("click",function(){
+    if(!shajraAccess()) return;
     var c=window._calc;
     var lines=["شجرہ نسب و تقسیم وراثت",
       (state.gender==="female"?"مرحومہ ":"مرحوم ")+(field("name")||"")+deceasedRefText(),
@@ -7038,7 +7169,11 @@ document.addEventListener("DOMContentLoaded",function(){
     });
     lines.push("","محمدن لا حوالہ جات (D. F. Mulla, Principles of Mahomedan Law, Chapter 6، باب نمبر 6):");
     caseRefs(c).forEach(function(x){ lines.push(x.cite+" — "+x.text) });
-    lines.push("","ڈیزائن و ایڈیٹر: راؤ عتیق احمد خان، تلمبہ — 03006376316 / 03005557114");
+    lines.push("");
+    if(field("presentHeir"))
+      lines.push("حاضر وارث: "+field("presentHeir")+" — یہ شجرہ اسی وارث کی حاضری میں، اس کے کہنے پر تیار کیا گیا");
+    lines.push("تاریخ و وقتِ تیاری: "+madeWhenText());
+    lines.push("ڈیزائن و ایڈیٹر: راؤ عتیق احمد خان، تلمبہ — 03006376316 / 03005557114");
     var text=lines.join("\n");
     function done(){ toast("خلاصہ کاپی ہو گیا ہے") }
     if(navigator.clipboard && navigator.clipboard.writeText)
