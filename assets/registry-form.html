@@ -1,0 +1,2733 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<!-- ہر تبدیلی پر یہ ورژن ضرور بڑھائیں: کھلی سکرین اسی کو دیکھ کر خود بخود تازہ ہوتی ہے -->
+<meta name="form-version" content="65-2026-12-22-2345" />
+<link rel="icon" href="data:," />
+<title>بیع، ہبہ، تملیک اور وقف — ڈیٹا فارم</title>
+<!-- ہلکا صفحہ: پہلے جمیل نوری نستعلیق کی ۵.۴ ایم بی فائل تھی، صفحہ لوڈ ہی نہیں ہوتا تھا۔
+     اب ہلکا نستعلیق فونٹ ہے (اردو حصہ ~۱۵۶ کے بی) اور font-display:swap ہے۔
+     فونٹ کی preload بھی ہٹا دی ہے: سست نیٹ پر وہ فارم سے پہلے بینڈوڈتھ کھا لیتی تھی،
+     اب فارم سب سے پہلے کھلتا ہے اور فونٹ پیچھے آ کر خود لگ جاتا ہے۔ -->
+<style>
+  /* نوٹو نستعلیق اردو ریگولر — پورے صفحے کا واحد فونٹ، کوئی بولڈ یا دوسرا فونٹ نہیں۔
+     فونٹ فائلیں فارم کے ساتھ ہی شامل ہیں (assets) تاکہ باہر کے لنک کے بغیر بھی ضرور لوڈ ہوں۔ */
+  @font-face{
+    font-family:"Noto Nastaliq Urdu";
+    src:url("NotoNastaliqUrdu-arabic.woff2") format("woff2");
+    font-weight:400; font-style:normal; font-display:swap;
+    unicode-range:U+0600-06FF,U+0750-077F,U+0870-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC;
+  }
+  @font-face{
+    font-family:"Noto Nastaliq Urdu";
+    src:url("NotoNastaliqUrdu-latin.woff2") format("woff2");
+    font-weight:400; font-style:normal; font-display:swap;
+    unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+  }
+  :root{
+    /* اصل فونٹ نوٹو نستعلیق اردو ہے؛ باقی نام صرف اس وقت کے لیے ہیں جب تک فونٹ لوڈ نہ ہو جائے */
+    --font:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic",serif;
+    --green-950:#06231a; --green-900:#0a3527; --green-800:#0e4a36; --green-700:#14604a;
+    --green-600:#1a7a5c; --gold:#c9a227; --gold-soft:#e8cf7a; --gold-deep:#9a7b14;
+    --paper:#f7f3e8; --card:#fffdf6; --card-2:#f1ead6;
+    --ink:#1c2a23; --muted:#5c6b61; --line:#ddd2b4; --line-strong:#c9b97e;
+    --danger:#b42318; --danger-bg:#fdf0ee;
+    --shadow:0 3px 10px rgba(6,35,26,.12), 0 1px 3px rgba(6,35,26,.08);
+    --radius:18px;
+    /* معیاری ٹیب سائز = نیچے مالیت والے خانے کا سائز؛ سارے ٹیب اسی چوڑائی/اونچائی کے */
+    --tab-w:min(200px, calc((100vw - 92px) / 4));
+    --tab-h:37px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#071a13; --card:#0d2b20; --card-2:#123627;
+      --ink:#f0ead2; --muted:#b3bfae; --line:#2a4a3a; --line-strong:#8a742a;
+      --danger:#ff9d94; --danger-bg:#3a1712;
+      --shadow:0 10px 30px rgba(0,0,0,.45), 0 2px 6px rgba(0,0,0,.35);
+    }
+  }
+  /* ہر جگہ صرف نستعلیق ریگولر — سرخیاں، بٹن، خانے، پلیس ہولڈر سمیت؛ بولڈ کہیں نہیں */
+  *{box-sizing:border-box;font-family:var(--font);font-weight:400;font-style:normal;font-synthesis:none}
+  ::placeholder{font-family:var(--font);font-weight:400;font-style:normal}
+  h1,h2,h3,h4,h5,h6,strong,b{font-family:var(--font);font-weight:400;font-style:normal}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:var(--font); font-weight:400;
+    font-size:18.5px; line-height:2;
+    padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,input,select{font:inherit}
+  strong,b{font-weight:400}
+  body,button,input,select{font-weight:400}
+  button{min-height:44px; cursor:pointer}
+  :focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+
+  /* ---------- top band ---------- */
+  .band{
+    background:
+      radial-gradient(900px 300px at 85% -60px, rgba(201,162,39,.35), transparent 60%),
+      linear-gradient(135deg, var(--green-950), var(--green-800) 55%, var(--green-700));
+    color:#f7efcf; border-bottom:4px solid var(--gold);
+    padding:26px 18px 22px;
+  }
+  .band-inner{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between}
+  .band h1{
+    margin:0; font-family:var(--font); font-weight:400;
+    font-size:clamp(26px,4.4vw,40px); line-height:2; color:#fff8dd;
+  }
+  .demo-badge{
+    flex:0 0 auto; border:1.5px solid var(--gold); color:var(--gold-soft);
+    border-radius:999px; padding:6px 22px; font-weight:400; font-size:16px;
+    background:rgba(0,0,0,.22); line-height:1.7;
+  }
+  /* ورژن + اسی سکرین کو تازہ کرنے کا بٹن — تبدیلی نظر آنے کی تصدیق کے لیے */
+  .band-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+  .version-badge{
+    flex:0 0 auto; border:1.5px solid var(--gold); color:#fff3cf;
+    border-radius:999px; padding:6px 18px; font-weight:400; font-size:15.5px;
+    background:rgba(0,0,0,.35); line-height:1.7; white-space:nowrap;
+  }
+  .refresh-btn{
+    flex:0 0 auto; min-height:44px; border:1.5px solid var(--gold);
+    border-radius:999px; padding:5px 20px; font-weight:400; font-size:16px;
+    line-height:1.7; color:#2c2103; cursor:pointer;
+    background:linear-gradient(160deg,#e3c35c,var(--gold));
+    box-shadow:0 3px 0 var(--gold-deep), 0 5px 10px rgba(0,0,0,.3);
+  }
+  .refresh-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold-deep)}
+  /* نئی تبدیلی کی اطلاع — جب فارم میں ڈیٹا لکھا ہو، خود ریفریش نہیں ہوتا */
+  .update-banner{
+    display:none; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+    margin:0 0 14px; padding:10px 18px; border-radius:14px;
+    background:linear-gradient(160deg,var(--green-700),var(--green-950));
+    border:2px solid var(--gold); color:#fff3cf; font-size:17.5px; line-height:1.9;
+    box-shadow:var(--shadow);
+  }
+  .update-banner.show{display:flex}
+  .update-banner .refresh-btn{box-shadow:0 3px 0 var(--gold-deep)}
+
+  .wrap{max-width:1240px;margin:0 auto;padding:20px 16px 56px}
+
+  /* ---------- tabs: تھری ڈی بٹن ---------- */
+  /* چاروں ٹیب (بیع، ہبہ، تملیک، وقف) ایک ہی معیاری سائز کے، اونچائی تھوڑی زیادہ */
+  .tabs{
+    display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:8px;
+    width:100%;
+    margin-top:2px; padding:2px 2px 8px;
+  }
+  .tab{
+    min-height:72px; border:1.5px solid var(--line-strong); border-radius:12px;
+    padding:6px 4px 8px; text-align:center; line-height:1.5;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:0;
+    color:var(--ink);
+    background:linear-gradient(180deg,#fffdf2 0%,var(--card-2) 55%,#e2d5ae 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.95),
+      inset 0 -3px 5px rgba(122,96,20,.18),
+      0 4px 0 #b39b4e,
+      0 7px 12px rgba(6,35,26,.28);
+    transition:transform .08s ease, box-shadow .08s ease, background .15s ease;
+  }
+  @media (prefers-color-scheme: dark){
+    .tab{background:linear-gradient(180deg,#1a4633 0%,var(--card-2) 55%,#0b2a1e 100%);
+      box-shadow:inset 0 1px 0 rgba(255,243,207,.28), inset 0 -3px 5px rgba(0,0,0,.4),
+      0 4px 0 #050f0a, 0 7px 12px rgba(0,0,0,.5);}
+  }
+  .tab .t-name{font-family:var(--font);font-size:clamp(19px,2.6vw,23px);font-weight:400;line-height:1.65}
+  .tab .t-sub{font-size:13px;color:var(--muted);line-height:1.55;white-space:nowrap}
+  .tab:hover{filter:brightness(1.04)}
+  .tab:active{
+    transform:translateY(3px);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 2px 5px rgba(6,35,26,.22),
+      0 1px 0 #b39b4e, 0 2px 5px rgba(6,35,26,.3);
+  }
+  .tab[aria-selected="true"]{
+    background:linear-gradient(180deg,var(--green-600) 0%,var(--green-800) 55%,var(--green-950) 100%);
+    border-color:var(--gold); color:#fff3cf;
+    transform:translateY(3px);
+    box-shadow:
+      inset 0 1px 0 rgba(255,243,207,.45),
+      inset 0 3px 7px rgba(0,0,0,.45),
+      0 1px 0 var(--gold-deep),
+      0 3px 7px rgba(6,35,26,.35);
+  }
+  .tab[aria-selected="true"] .t-sub{color:#e8dcb0}
+  @media (max-width:640px){
+    .tabs{gap:5px;width:100%}
+    .tab{min-height:78px;padding:5px 1px 7px;border-radius:10px}
+    .tab .t-name{font-size:18px;line-height:1.6}
+    .tab .t-sub{font-size:11px;white-space:normal;line-height:1.45}
+  }
+
+  /* ---------- sections ---------- */
+  /* خانے تھوڑے چوڑے — ٹیب متوازن لگے، تنگ نہ لگے */
+  .sections{display:grid;grid-template-columns:minmax(0,860px);justify-content:center;gap:14px;margin-top:18px;align-items:start}
+  .land-wrap{width:100%;margin:0}
+
+  .section{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); overflow:hidden;
+  }
+  .section-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:8px 14px 6px;
+    background:linear-gradient(90deg, rgba(201,162,39,.18), transparent 65%);
+    border-bottom:2px solid var(--gold);
+  }
+  .section-head h2{
+    margin:0;font-family:var(--font);font-size:24px;font-weight:400;line-height:1.85;color:var(--green-800);
+  }
+  @media (prefers-color-scheme: dark){ .section-head h2{color:var(--gold-soft)} }
+  .count{
+    flex:0 0 auto; background:var(--green-800); color:#ffeeb8; border:1px solid var(--gold);
+    border-radius:999px; padding:2px 16px; font-weight:400; font-size:15px; line-height:1.8;
+  }
+  .people{padding:11px;display:flex;flex-direction:column;gap:10px}
+
+  .person{
+    border:1.5px solid var(--line); border-radius:11px; padding:10px 11px 11px;
+    background:linear-gradient(180deg, rgba(201,162,39,.06), transparent 55%);
+  }
+  .person-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+  .person-title{font-weight:400;font-size:15px;color:var(--green-700);line-height:1.7}
+  @media (prefers-color-scheme: dark){ .person-title{color:var(--gold-soft)} }
+  .remove{
+    display:inline-flex;align-items:center;gap:5px;min-height:32px;
+    background:var(--danger-bg); color:var(--danger); border:1px solid currentColor;
+    border-radius:8px; padding:2px 10px; font-size:13.5px; font-weight:400; line-height:1.6;
+  }
+  .remove svg{width:13px;height:13px;flex:0 0 auto}
+  .remove:disabled{opacity:.35;cursor:not-allowed}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+  @media (max-width:560px){ .fields{grid-template-columns:1fr} }
+  .field{display:flex;flex-direction:column;gap:1px}
+  /* سارے خانے — تمام فریقوں کے نام، ولدیت، قوم، شناختی کارڈ نمبر اور رقبہ، اور زمین و رقبے کی تفصیل کے تمام خانے — چوڑائی ۵۰٪ */
+  .fields .field{width:50%;justify-self:start}
+  .field label{font-size:15px;font-weight:400;color:var(--muted);line-height:1.7}
+  .field input,.field select{
+    width:100%; min-height:34px; padding:3px 10px;
+    background:var(--paper); color:var(--ink);
+    border:1.5px solid var(--line-strong); border-radius:8px;
+    font-size:16.5px; line-height:1.7;
+  }
+  .field input::placeholder{color:var(--muted);opacity:.65;font-size:13.5px}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--green-600);box-shadow:0 0 0 3px rgba(201,162,39,.35)}
+  .field input.cnic,.field input.num{direction:ltr;text-align:left;letter-spacing:1px;font-variant-numeric:tabular-nums}
+  .rakba-total{font-size:13.5px;color:var(--green-700);font-weight:400;line-height:1.8}
+  @media (prefers-color-scheme: dark){ .rakba-total{color:var(--gold-soft)} }
+  /* خانوں پر سرخ رنگ نہیں لگتا — خالی/غلط خانے کی اطلاع صرف تحریری پیغام سے آتی ہے */
+  .hint{font-size:12.5px;color:var(--danger);line-height:1.65;min-height:0}
+  .hint:empty{display:none}
+  .hint.ok{color:var(--green-600);font-weight:400}
+  @media (prefers-color-scheme: dark){ .hint.ok{color:var(--gold-soft)} }
+  .hint.alert{
+    background:var(--danger-bg);border:1.5px solid var(--danger);border-radius:9px;
+    padding:4px 9px;font-weight:400;font-size:13.5px;margin-top:3px;
+  }
+  /* ولدیت / دختر / زوجہ / بیوہ — ایک بٹن؛ دبانے پر چاروں نام سکرولنگ لسٹ میں کھلتے ہیں،
+     جس نام پر کلک کریں وہی منتخب ہو جاتا ہے */
+  .relation-dropdown{position:relative;width:min(190px,100%);margin-bottom:2px}
+  .relation-toggle{
+    width:100%;min-height:34px;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    border:1.5px solid var(--line-strong);border-radius:8px;
+    background:linear-gradient(180deg,var(--card),var(--card-2));color:var(--ink);
+    font-size:15.5px;font-weight:400;line-height:1.6;padding:2px 14px;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 2px 0 var(--line-strong);
+  }
+  .relation-toggle:active{transform:translateY(1px);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 1px 0 var(--line-strong)}
+  .relation-toggle[aria-expanded="true"]{
+    background:linear-gradient(160deg,var(--green-700),var(--green-950));
+    border-color:var(--gold);color:#fff3cf;
+    box-shadow:inset 0 2px 5px rgba(0,0,0,.35),0 1px 0 var(--gold-deep);
+  }
+  .relation-chevron{flex:0 0 auto;font-size:13px;line-height:1;transition:transform .15s ease}
+  .relation-toggle[aria-expanded="true"] .relation-chevron{transform:rotate(180deg)}
+  .relation-list{
+    position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:60;
+    width:100%;min-width:170px;max-height:230px;overflow-y:auto;overscroll-behavior:contain;
+    border:1.5px solid var(--gold);border-radius:10px;padding:4px;
+    background:var(--card);box-shadow:0 12px 28px rgba(6,35,26,.35),0 3px 8px rgba(6,35,26,.25);
+  }
+  .relation-list[hidden]{display:none}
+  .relation-list button{
+    display:block;width:100%;min-height:40px;text-align:start;
+    border:0;border-radius:7px;background:transparent;color:var(--ink);
+    font-size:16.5px;font-weight:400;line-height:1.7;padding:4px 14px;
+  }
+  .relation-list button:hover,.relation-list button:focus-visible{background:var(--card-2)}
+  .relation-list button[aria-selected="true"]{
+    background:linear-gradient(160deg,var(--green-700),var(--green-950));color:#fff3cf;
+  }
+
+  /* نام، والد کا نام اور قوم — لکھتے ہی نیچے تجاویز کی لسٹ (آٹو کمپلیٹ):
+     پہلے حروف لکھیں، پورا نام/قوم لسٹ میں آ جائے، کلک/ٹچ کریں تو خانے میں بھر جائے */
+  .field-name,.field-parentage,.field-caste{position:relative}
+  .ac-list{
+    position:absolute;top:calc(100% + 4px);inset-inline-start:0;z-index:90;
+    width:max(100%,190px);max-width:min(320px,88vw);
+    max-height:264px;overflow-y:auto;overscroll-behavior:contain;
+    border:1.5px solid var(--gold);border-radius:10px;padding:4px;
+    background:var(--card);box-shadow:0 12px 28px rgba(6,35,26,.35),0 3px 8px rgba(6,35,26,.25);
+  }
+  .ac-list[hidden]{display:none}
+  /* قوم والا خانہ بائیں طرف ہے — اس کی لسٹ دائیں طرف کھلے تاکہ موبائل سکرین سے باہر نہ جائے */
+  .field-caste .ac-list{inset-inline-start:auto;inset-inline-end:0}
+  .ac-list button{
+    display:flex;width:100%;min-height:40px;align-items:center;justify-content:space-between;gap:8px;
+    border:0;border-radius:7px;background:transparent;color:var(--ink);
+    font-size:16.5px;font-weight:400;line-height:1.7;padding:4px 14px;text-align:start;
+  }
+  .ac-list button:hover,.ac-list button.ac-active{
+    background:linear-gradient(160deg,var(--green-700),var(--green-950));color:#fff3cf;
+  }
+  .ac-list .ac-saved{
+    flex:0 0 auto;border:1px solid var(--gold);border-radius:999px;
+    padding:0 10px;font-size:12px;line-height:1.7;color:var(--gold-deep);white-space:nowrap;
+  }
+  .ac-list button:hover .ac-saved,.ac-list button.ac-active .ac-saved{color:var(--gold-soft)}
+  @media (max-width:700px){
+    .ac-list{width:max(100%,168px);max-height:232px}
+    .ac-list button{min-height:38px;font-size:15.5px;padding:3px 12px}
+  }
+
+  .add-btn{
+    margin:0 11px 11px; width:calc(100% - 22px); min-height:36px;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    background:linear-gradient(160deg,var(--green-700),var(--green-900));
+    color:#fff3cf; border:1.5px solid var(--gold); border-radius:10px;
+    padding:5px 12px; font-size:15.5px; font-weight:400; line-height:1.7;
+  }
+  .add-btn svg{width:16px;height:16px}
+  .add-btn:active{transform:translateY(1px)}
+
+  /* ---------- محفوظ فریق (چاروں ٹیبوں کے تمام فریق): فارم کے نیچے چھوٹی سلائیڈ، الگ ٹیب نہیں ---------- */
+  .person-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:9px}
+  .save-btn{
+    display:inline-flex;align-items:center;gap:7px;min-height:38px;
+    background:linear-gradient(160deg,var(--green-700),var(--green-900));
+    color:#fff3cf;border:1.5px solid var(--gold);border-radius:10px;
+    padding:4px 24px;font-size:16.5px;font-weight:400;line-height:1.7;
+    box-shadow:0 3px 0 var(--gold-deep);
+  }
+  .save-btn svg{width:16px;height:16px}
+  .save-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--gold-deep)}
+  .save-hint{font-size:14.5px;color:var(--danger);line-height:1.8}
+  .save-hint:empty{display:none}
+  /* محفوظ فریق کی سلائیڈ — بالکل شجرہ نسب کے محفوظ وارثان جیسی:
+     لمبی ہاتھی دانت رنگ کی گول پٹی، دائیں طرف نام + سبز گولیاں + تفصیل،
+     بائیں سرے پر صرف آئیکن والے ترمیم (پنسل) اور حذف (کچرا دان) بٹن */
+  .saved-slides{padding:2px 11px 11px;display:flex;flex-direction:column;gap:8px}
+  .saved-slides[hidden]{display:none}
+  /* محفوظ فریق کے آگے اسی لائن میں کل رقبہ — نیچے والی سلائیڈ جیسے انگریزی کوڈ میں
+     (مثلاً 4K-4M-52SQFT)، رقبہ لکھتے ہی خود جمع ہو جاتا ہے */
+  .rakba-sum .rakba-code{direction:ltr;unicode-bidi:embed;letter-spacing:.5px;white-space:nowrap}
+  .saved-slides-head{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+  .saved-slides-title{font-size:15px;color:var(--muted);line-height:1.8}
+  .saved-slides-title[hidden],.rakba-sum[hidden]{display:none}
+  .rakba-sum{
+    max-width:100%;overflow-wrap:anywhere;
+    border:1.5px solid var(--gold);border-radius:999px;padding:1px 18px;
+    font-size:16.5px;line-height:1.85;color:var(--green-900);
+    background:linear-gradient(180deg,#fff8dd 0%,#f3e5b8 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.9), 0 2px 5px rgba(6,35,26,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    .rakba-sum{color:#fff3cf;background:linear-gradient(180deg,#1a4633 0%,#0d2b20 100%)}
+  }
+  @media (max-width:560px){ .rakba-sum{border-radius:20px;font-size:15.5px;padding:1px 14px} }
+  .saved-slide{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:54px;
+    border:1px solid #d8c99a;border-radius:999px;padding:5px 22px 5px 8px;
+    background:linear-gradient(180deg,#fffef7 0%,#faf3dc 55%,#f1e7c8 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 2px 5px rgba(6,35,26,.14);
+  }
+  @media (prefers-color-scheme: dark){
+    .saved-slide{
+      border-color:#8a742a;
+      background:linear-gradient(180deg,#17402f 0%,#0d2b20 55%,#081f16 100%);
+      box-shadow:inset 0 1px 0 rgba(255,243,207,.22), 0 2px 5px rgba(0,0,0,.5);
+    }
+  }
+  .saved-slide.just-saved{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,39,.4), 0 2px 5px rgba(6,35,26,.14)}
+  .saved-slide-main{
+    flex:1 1 auto;min-width:0;
+    display:flex;flex-wrap:wrap;align-items:center;gap:2px 9px;
+  }
+  .saved-slide-name{font-size:19px;color:#22301f;line-height:1.9}
+  @media (prefers-color-scheme: dark){ .saved-slide-name{color:#fff3cf} }
+  /* سبز گولیاں — جیسے وارثان میں زندہ / وارث */
+  .saved-slide-pill{
+    flex:0 0 auto;border:1px solid var(--gold);border-radius:999px;
+    padding:0 14px;font-size:14.5px;line-height:1.85;color:#ffeeb8;white-space:nowrap;
+    background:linear-gradient(180deg,var(--green-600) 0%,var(--green-800) 55%,var(--green-950) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.45), 0 1px 3px rgba(6,35,26,.35);
+  }
+  .saved-slide-detail{font-size:15.5px;color:#4c5548;line-height:1.9;overflow-wrap:anywhere}
+  @media (prefers-color-scheme: dark){ .saved-slide-detail{color:#cfd8c2} }
+  .saved-slide-detail .cnic-num{direction:ltr;unicode-bidi:embed;letter-spacing:1px}
+  /* محفوظ سلائیڈ میں رقبہ انگریزی کوڈ میں، بائیں سے دائیں: 4K-4M-52SQFT */
+  .saved-slide-detail .rakba-code{direction:ltr;unicode-bidi:embed;letter-spacing:.5px;white-space:nowrap}
+  /* بائیں سرے کے آئیکن بٹن — ہاتھی دانت چوکور، ہلکی تھری ڈی اٹھان */
+  .saved-slide-actions{flex:0 0 auto;display:flex;gap:7px}
+  .saved-slide-actions button{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:40px;height:40px;min-height:40px;padding:0;border-radius:10px;
+    color:#5a5340;border:1px solid #d8c99a;
+    background:linear-gradient(180deg,#fffef7 0%,#f6eed2 60%,#e9dcb4 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), 0 2px 0 #c3ac6d, 0 3px 6px rgba(6,35,26,.2);
+  }
+  @media (prefers-color-scheme: dark){
+    .saved-slide-actions button{
+      color:#e8dcb0;border-color:#8a742a;
+      background:linear-gradient(180deg,#1a4633 0%,#0d2b20 60%,#081f16 100%);
+      box-shadow:inset 0 1px 0 rgba(255,243,207,.25), 0 2px 0 #050f0a, 0 3px 6px rgba(0,0,0,.5);
+    }
+  }
+  .saved-slide-actions svg{width:18px;height:18px;flex:0 0 auto}
+  .saved-slide-actions button:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.8), 0 0 0 #c3ac6d}
+  @media (max-width:560px){
+    .saved-slide{border-radius:26px;padding:6px 16px 6px 7px}
+    .saved-slide-name{font-size:17.5px}
+    .saved-slide-detail{font-size:14.5px}
+    .saved-slide-actions button{width:38px;height:38px;min-height:38px}
+  }
+
+  /* ---------- فریق کے خانے ایک ہی لائن میں، دائیں سے بائیں ----------
+     ترتیب: ۱ نام، ۲ سکرولنگ رشتہ ٹیب (ولدیت/دختر/زوجہ/بیوہ)، ۳ والد کا نام،
+     ۴ قوم، ۵ شناختی کارڈ نمبر — پانچوں ایک لائن میں؛ اس کے نیچے رقبہ (کنال، مرلہ، مربع فٹ)۔
+     پانچ خانے ایک لائن میں ہیں اس لیے ہر خانہ لائن کا اپنا حصہ لیتا ہے
+     (شناختی کارڈ سب سے چوڑا، قوم سب سے تنگ)۔ موبائل پر بھی یہی ایک لائن رہتی ہے،
+     صرف فونٹ اور خانے چھوٹے ہو جاتے ہیں تاکہ صفحہ سائیڈ پر نہ سرکے۔ */
+  .section[data-section] .person .fields{
+    display:grid;align-items:end;width:100%;
+    grid-template-columns:minmax(118px,1.3fr) 116px minmax(118px,1.3fr) minmax(82px,.75fr) minmax(166px,1.45fr);
+    gap:4px 8px;
+  }
+  .section[data-section] .person .fields .field{width:100%;justify-self:stretch;min-width:0}
+  .section[data-section] .person .fields .field-rakba{
+    grid-column:1/-1;width:min(430px,100%);justify-self:start;
+  }
+  .section[data-section] .person .relation-dropdown{width:100%;margin-bottom:0}
+  /* سکرولنگ رشتہ لسٹ سیکشن سے باہر بھی پوری نظر آئے — زوجہ/بیوہ اگلے حصے کے پیچھے نہ چھپیں */
+  .section[data-section]{overflow:visible}
+  .section[data-section] .section-head{border-radius:var(--radius) var(--radius) 0 0}
+  @media (max-width:700px){
+    /* موبائل پر بھی پانچوں خانے دائیں سے بائیں ایک ہی لائن میں */
+    .section[data-section] .person .fields{
+      grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr) minmax(0,1.25fr) minmax(0,.7fr) minmax(0,1.35fr);
+      gap:3px 4px;
+    }
+    .section[data-section] .person .fields .field label{
+      font-size:11.5px;line-height:1.55;text-align:center;overflow-wrap:anywhere;
+    }
+    .section[data-section] .person .fields .field input{
+      min-height:30px;padding:2px 4px;font-size:13px;line-height:1.5;
+    }
+    .section[data-section] .person .fields .field input::placeholder{font-size:11px}
+    .section[data-section] .person .fields .field input.cnic{font-size:11px;letter-spacing:0;padding:2px 2px}
+    .section[data-section] .person .relation-toggle{
+      min-height:30px;padding:0 4px;font-size:12.5px;gap:2px;white-space:nowrap;
+    }
+    .section[data-section] .person .relation-chevron{font-size:10px}
+  }
+
+  /* ---------- تمام فریق (بیع، ہبہ، تملیک، وقف): سب حصے بالکل ایک ہی سائز، ترتیب اور اصول ---------- */
+  .section.compact-party .section-head{padding:1px 14px}
+  .section.compact-party .section-head h2{font-size:19px;line-height:1.55}
+  .section.compact-party .count{padding:0 12px;font-size:13.5px;line-height:1.6}
+  .section.compact-party .people{padding:5px 6px;gap:6px}
+  .section.compact-party .person{position:relative;padding:5px 9px 6px}
+  .section.compact-party .person-top{margin-bottom:0;height:0}
+  .section.compact-party .person-title{display:none}
+  .section.compact-party .remove{position:absolute;top:5px;inset-inline-end:9px}
+  .section.compact-party .person-title{font-size:13.5px;line-height:1.5}
+  .section.compact-party .remove{min-height:25px;padding:0 8px;font-size:12.5px;line-height:1.5}
+  /* ایک لائن والے خانے؛ بائیں سرے پر حذف بٹن کی جگہ چھوڑی ہے تاکہ شناختی کارڈ سے نہ ٹکرائے */
+  .section.compact-party .fields{width:calc(100% - 96px)}
+  .section.compact-party .field label{font-size:14.5px;line-height:1.5}
+  .section.compact-party .field input,.section.compact-party .field select{
+    min-height:28px;padding:1px 9px;font-size:15px;line-height:1.45;
+  }
+  .section.compact-party .field input::placeholder{font-size:13px}
+  .section.compact-party .relation-toggle{
+    min-height:28px;padding:0 10px;font-size:14.5px;line-height:1.45;white-space:nowrap;
+  }
+  .section.compact-party .person-actions{margin-top:5px;width:fit-content;max-width:100%}
+  .section.compact-party .save-btn{min-height:30px;padding:1px 18px;font-size:14.5px;line-height:1.5}
+  .section.compact-party .add-btn{
+    margin:0 6px 6px;width:calc(100% - 12px);min-height:30px;padding:1px 12px;font-size:14.5px;line-height:1.5;
+  }
+  .section.compact-party:not(:has(.saved-slide)):not(:has(.rakba-sum:not([hidden]))):not(:has(.save-hint:not(:empty))) .add-btn{
+    width:min(300px,calc(50% - 12px));margin-top:-41px;margin-inline-start:auto;position:relative;z-index:2;
+  }
+  .section.compact-party .saved-slides{padding:2px 6px 6px;gap:6px}
+  .section.compact-party .saved-slides-title{font-size:14px;line-height:1.55}
+  .section.compact-party .rakba-sum{font-size:15.5px;line-height:1.7;padding:0 15px}
+  .section.compact-party .saved-slide{min-height:44px;padding:3px 16px 3px 6px}
+  .section.compact-party .saved-slide-name{font-size:17px;line-height:1.65}
+  .section.compact-party .saved-slide-pill{font-size:13px;line-height:1.65;padding:0 11px}
+  .section.compact-party .saved-slide-detail{font-size:14px;line-height:1.65}
+  .section.compact-party .saved-slide-actions button{width:34px;height:34px;min-height:34px}
+  @media (max-width:560px){
+    .section.compact-party .person-top{height:auto;margin-bottom:2px}
+    .section.compact-party .person-title{display:inline}
+    .section.compact-party .remove{position:static}
+    .section.compact-party .fields{width:100%}
+    .section.compact-party .field label{font-size:14px}
+    .section.compact-party .field input{min-height:29px;font-size:15px}
+    .section.compact-party .field input.cnic{letter-spacing:.5px}
+    .section.compact-party .relation-toggle{min-height:29px;font-size:14px;padding:0 8px}
+  }
+
+  /* ---------- نام، رشتہ، والد کا نام، قوم، شناختی کارڈ نمبر ----------
+     ان پانچوں خانوں کا فونٹ صاف نظر آئے اور سینٹر میں آئے:
+     سرخی، لکھا ہوا متن، پلیس ہولڈر اور رشتے والا لفظ — سب خانے کے بیچ میں،
+     فونٹ ذرا بڑا اور سرخی کا رنگ گہرا تاکہ واضح پڑھا جائے */
+  .section[data-section] .person .fields .field-name label,
+  .section[data-section] .person .fields .field-relation label,
+  .section[data-section] .person .fields .field-parentage label,
+  .section[data-section] .person .fields .field-caste label,
+  .section[data-section] .person .fields .field-cnic label{
+    text-align:center; font-size:16.5px; line-height:1.8; color:var(--green-800);
+  }
+  @media (prefers-color-scheme: dark){
+    .section[data-section] .person .fields .field-name label,
+    .section[data-section] .person .fields .field-relation label,
+    .section[data-section] .person .fields .field-parentage label,
+    .section[data-section] .person .fields .field-caste label,
+    .section[data-section] .person .fields .field-cnic label{color:var(--gold-soft)}
+  }
+  .section[data-section] .person .fields .field-name input,
+  .section[data-section] .person .fields .field-parentage input,
+  .section[data-section] .person .fields .field-caste input,
+  .section[data-section] .person .fields .field-cnic input{
+    text-align:center; font-size:17.5px; line-height:1.8;
+    min-height:38px; padding:2px 8px; color:var(--ink);
+  }
+  .section[data-section] .person .fields .field-name input::placeholder,
+  .section[data-section] .person .fields .field-parentage input::placeholder,
+  .section[data-section] .person .fields .field-caste input::placeholder,
+  .section[data-section] .person .fields .field-cnic input::placeholder{
+    text-align:center; font-size:15px;
+  }
+  /* شناختی کارڈ نمبر ہندسوں میں بائیں سے دائیں ہی لکھا جائے گا، مگر خانے کے سینٹر میں */
+  .section[data-section] .person .fields .field-cnic input.cnic{
+    direction:ltr; text-align:center; font-size:16px; letter-spacing:1px;
+  }
+  /* رشتہ: لفظ بالکل سینٹر میں، تیر کنارے پر */
+  .section[data-section] .person .fields .field-relation .relation-toggle{
+    position:relative; justify-content:center; text-align:center;
+    font-size:16.5px; line-height:1.8; min-height:38px; padding:2px 22px;
+  }
+  .section[data-section] .person .fields .field-relation .relation-chevron{
+    position:absolute; inset-inline-end:8px; top:50%; transform:translateY(-50%);
+  }
+  .section[data-section] .person .fields .field-relation .relation-toggle[aria-expanded="true"] .relation-chevron{
+    transform:translateY(-50%) rotate(180deg);
+  }
+  .section[data-section] .person .fields .field-relation .relation-list button{
+    text-align:center; font-size:17px; line-height:1.8;
+  }
+  @media (max-width:700px){
+    /* موبائل پر بھی پانچوں خانے ایک لائن میں، فونٹ سینٹر میں اور صاف */
+    .section[data-section] .person .fields .field-name label,
+    .section[data-section] .person .fields .field-relation label,
+    .section[data-section] .person .fields .field-parentage label,
+    .section[data-section] .person .fields .field-caste label,
+    .section[data-section] .person .fields .field-cnic label{
+      font-size:12.5px; line-height:1.7;
+    }
+    .section[data-section] .person .fields .field-name input,
+    .section[data-section] .person .fields .field-parentage input,
+    .section[data-section] .person .fields .field-caste input,
+    .section[data-section] .person .fields .field-cnic input{
+      font-size:14px; line-height:1.7; min-height:34px; padding:2px 3px;
+    }
+    .section[data-section] .person .fields .field-name input::placeholder,
+    .section[data-section] .person .fields .field-parentage input::placeholder,
+    .section[data-section] .person .fields .field-caste input::placeholder,
+    .section[data-section] .person .fields .field-cnic input::placeholder{font-size:11.5px}
+    .section[data-section] .person .fields .field-cnic input.cnic{
+      font-size:11px; letter-spacing:0; padding:2px 1px;
+    }
+    .section[data-section] .person .fields .field-relation .relation-toggle{
+      font-size:13.5px; line-height:1.7; min-height:34px; padding:1px 14px;
+    }
+    .section[data-section] .person .fields .field-relation .relation-chevron{inset-inline-end:4px}
+  }
+
+  /* ---------- کنال، مرلہ، مربع فٹ ----------
+     اسی طرح ان تینوں خانوں کا فونٹ بھی اوپر والے پانچ خانوں
+     (نام، رشتہ، والد کا نام، قوم، شناختی کارڈ نمبر) کے برابر سائز کا اور سینٹر میں:
+     سرخی، لکھا ہوا ہندسہ اور پلیس ہولڈر — سب خانے کے بیچ میں۔
+     یہ فریق کے نیچے والے رقبے اور زمین و رقبے کی تفصیل والے رقبے، دونوں پر لاگو ہے */
+  .section[data-section] .person .fields .field-rakba label,
+  .field.field-land-rakba label{
+    text-align:center; font-size:16.5px; line-height:1.8; color:var(--green-800);
+  }
+  @media (prefers-color-scheme: dark){
+    .section[data-section] .person .fields .field-rakba label,
+    .field.field-land-rakba label{color:var(--gold-soft)}
+  }
+  /* ہندسے بائیں سے دائیں ہی لکھے جائیں گے، مگر خانے کے سینٹر میں */
+  .section[data-section] .person .fields .field-rakba input,
+  .field.field-land-rakba input.num{
+    direction:ltr; text-align:center; font-size:17.5px; line-height:1.8;
+    min-height:38px; padding:2px 8px; color:var(--ink); letter-spacing:1px;
+  }
+  .section[data-section] .person .fields .field-rakba input::placeholder,
+  .field.field-land-rakba input.num::placeholder{
+    text-align:center; font-size:15px;
+  }
+  .field-land-rakba .rakba-total{text-align:center}
+  /* ترتیب دائیں سے بائیں: کنال دائیں، بیچ میں مرلہ، بائیں مربع فٹ —
+     تینوں خانے (کنال، مرلہ، مربع فٹ) بالکل برابر سائز کے،
+     ہر خانے کے اوپر اس کی اپنی ہیڈنگ (کنال / مرلہ / مربع فٹ)، سینٹر میں */
+  .rakba-grid{
+    display:grid; direction:ltr;
+    grid-template-columns:1fr 1fr 1fr; gap:7px;
+  }
+  .rakba-cell{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .rakba-cell label{direction:rtl}
+  @media (max-width:700px){
+    /* موبائل پر بھی اوپر والے خانوں کے برابر سائز اور سینٹر میں */
+    .section[data-section] .person .fields .field-rakba label,
+    .field.field-land-rakba label{
+      font-size:12.5px; line-height:1.7;
+    }
+    .section[data-section] .person .fields .field-rakba input,
+    .field.field-land-rakba input.num{
+      font-size:14px; line-height:1.7; min-height:34px; padding:2px 3px; letter-spacing:0;
+    }
+    .section[data-section] .person .fields .field-rakba input::placeholder,
+    .field.field-land-rakba input.num::placeholder{font-size:11.5px}
+  }
+
+  /* ---------- تمام فریقوں کے خانے: اونچائی مزید تقریباً ۲۵٪ کم ----------
+     سارے حصے — سرخی، خانوں کی سرخیاں، خانے، رقبہ، بٹن اور
+     محفوظ سلائیڈ سب اسی تناسب سے چھوٹے؛ باقی حصے پہلے جیسے */
+  .section.compact-party .section-head{padding:0 14px}
+  .section.compact-party .section-head h2{font-size:17px;line-height:1.5}
+  .section.compact-party .count{padding:0 10px;font-size:12.5px;line-height:1.5}
+  .section.compact-party .people{padding:3px 6px;gap:4px}
+  .section.compact-party .person{padding:3px 9px 4px}
+  .section.compact-party .remove{top:3px;min-height:23px;font-size:12px;line-height:1.45}
+  .section.compact-party .person .fields{gap:2px 8px}
+  .section.compact-party .person .fields .field{gap:0}
+  .section.compact-party .person .fields .field-name label,
+  .section.compact-party .person .fields .field-relation label,
+  .section.compact-party .person .fields .field-parentage label,
+  .section.compact-party .person .fields .field-caste label,
+  .section.compact-party .person .fields .field-cnic label,
+  .section.compact-party .person .fields .field-rakba label{
+    font-size:14px;line-height:1.5;
+  }
+  .section.compact-party .person .fields .field-name input,
+  .section.compact-party .person .fields .field-parentage input,
+  .section.compact-party .person .fields .field-caste input,
+  .section.compact-party .person .fields .field-cnic input,
+  .section.compact-party .person .fields .field-rakba input{
+    font-size:15px;line-height:1.5;min-height:28px;padding:0 8px;
+  }
+  .section.compact-party .person .fields .field-name input::placeholder,
+  .section.compact-party .person .fields .field-parentage input::placeholder,
+  .section.compact-party .person .fields .field-caste input::placeholder,
+  .section.compact-party .person .fields .field-cnic input::placeholder,
+  .section.compact-party .person .fields .field-rakba input::placeholder{font-size:13px}
+  .section.compact-party .person .fields .field-cnic input.cnic{font-size:14.5px}
+  .section.compact-party .person .fields .field-relation .relation-toggle{
+    font-size:14.5px;line-height:1.5;min-height:28px;padding:0 20px;
+  }
+  .section.compact-party .rakba-grid{gap:5px}
+  .section.compact-party .rakba-cell{gap:0}
+  .section.compact-party .rakba-total{font-size:12px;line-height:1.5}
+  .section.compact-party .person-actions{margin-top:3px}
+  .section.compact-party .save-btn{min-height:27px;padding:0 16px;font-size:13.5px;line-height:1.5}
+  .section.compact-party .add-btn{
+    margin:0 6px 4px;min-height:27px;padding:0 12px;font-size:13.5px;line-height:1.5;
+  }
+  .section.compact-party:not(:has(.saved-slide)):not(:has(.rakba-sum:not([hidden]))):not(:has(.save-hint:not(:empty))) .add-btn{
+    margin-top:-36px;
+  }
+  .section.compact-party .saved-slides{padding:1px 6px 4px;gap:4px}
+  .section.compact-party .saved-slides-title{font-size:13px;line-height:1.5}
+  .section.compact-party .rakba-sum{font-size:14px;line-height:1.55;padding:0 12px}
+  .section.compact-party .saved-slide{min-height:34px;padding:2px 14px 2px 5px}
+  .section.compact-party .saved-slide-name{font-size:15.5px;line-height:1.55}
+  .section.compact-party .saved-slide-pill{font-size:12px;line-height:1.55;padding:0 9px}
+  .section.compact-party .saved-slide-detail{font-size:13px;line-height:1.55}
+  .section.compact-party .saved-slide-actions button{width:28px;height:28px;min-height:28px}
+  .section.compact-party .saved-slide-actions svg{width:15px;height:15px}
+  @media (max-width:700px){
+    /* موبائل پر بھی ہر فریق کا خانہ اسی تناسب سے چھوٹا، خانے اسی ترتیب سے آگے بڑھتے ہیں */
+    .section.compact-party .section-head h2{font-size:16px}
+    .section.compact-party .person-top{margin-bottom:0}
+    .section.compact-party .person-title{font-size:12px;line-height:1.45}
+    .section.compact-party .remove{min-height:22px;font-size:11.5px}
+    .section.compact-party .person .fields{gap:2px 4px}
+    .section.compact-party .person .fields .field-name label,
+    .section.compact-party .person .fields .field-relation label,
+    .section.compact-party .person .fields .field-parentage label,
+    .section.compact-party .person .fields .field-caste label,
+    .section.compact-party .person .fields .field-cnic label,
+    .section.compact-party .person .fields .field-rakba label{
+      font-size:11px;line-height:1.5;
+    }
+    .section.compact-party .person .fields .field-name input,
+    .section.compact-party .person .fields .field-parentage input,
+    .section.compact-party .person .fields .field-caste input,
+    .section.compact-party .person .fields .field-cnic input,
+    .section.compact-party .person .fields .field-rakba input{
+      font-size:13px;line-height:1.5;min-height:26px;padding:0 3px;
+    }
+    .section.compact-party .person .fields .field-name input::placeholder,
+    .section.compact-party .person .fields .field-parentage input::placeholder,
+    .section.compact-party .person .fields .field-caste input::placeholder,
+    .section.compact-party .person .fields .field-cnic input::placeholder,
+    .section.compact-party .person .fields .field-rakba input::placeholder{font-size:10.5px}
+    .section.compact-party .person .fields .field-cnic input.cnic{font-size:10.5px;padding:0 1px}
+    .section.compact-party .person .fields .field-relation .relation-toggle{
+      font-size:12.5px;line-height:1.5;min-height:26px;padding:0 13px;
+    }
+  }
+
+  /* ---------- معیاری ٹیب سائز: مالیت والا خانہ ----------
+     بائع سمیت سارے فریقوں کے سارے ٹیب (نام، رشتہ، والد کا نام، قوم، شناختی کارڈ،
+     کنال، مرلہ، مربع فٹ) نیچے مالیت والے خانے جتنے ہی چوڑے اور اتنے ہی اونچے ہیں۔
+     مالیت جتنی چوڑائی میں پانچ ٹیب ایک لائن میں نہیں آتے، اس لیے ٹیب دائیں سے بائیں
+     اسی ترتیب سے اگلی لائن میں آ جاتے ہیں — سائز ہر ٹیب کا ایک ہی رہتا ہے۔
+     زمین و رقبے کی تفصیل کے خانے پہلے ہی مالیت جتنے ہیں؛ وہاں کنال/مرلہ/مربع فٹ بھی
+     اب اسی معیاری سائز کے ہیں۔ */
+  @media (max-width:560px){
+    :root{ --tab-w:calc((100vw - 81px) / 2); --tab-h:36px; }
+  }
+  /* سارے فریقوں کے حصوں کی اندرونی جگہ بائع جتنی، تاکہ معیاری ٹیب ہر حصے میں
+     اسی طرح ساتھ ساتھ آئیں (مشتری میں بھی دو ٹیب ایک لائن میں) */
+  .section[data-section] .people{padding:6px}
+  .section[data-section] .person{padding:6px 9px}
+  /* حذف بٹن اپنی الگ لائن میں، کسی ٹیب کی سرخی کے اوپر نہ آئے */
+  .section.compact-party .person-top{height:auto;margin-bottom:2px}
+  .section.compact-party .person-title{display:inline}
+  .section.compact-party .remove{position:static}
+  .section[data-section] .person .fields{
+    display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 8px;
+  }
+  .section[data-section] .person .fields .field{
+    flex:0 0 var(--tab-w);width:var(--tab-w);min-width:0;
+  }
+  .section[data-section] .person .fields .field-rakba{
+    flex:1 1 100%;width:100%;
+  }
+  /* کنال، مرلہ، مربع فٹ — تینوں معیاری سائز کے، ترتیب دائیں سے بائیں: کنال، مرلہ، مربع فٹ */
+  .rakba-grid{
+    display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px 8px;
+  }
+  .rakba-cell{flex:0 0 var(--tab-w);width:var(--tab-w)}
+  .field.field-land-rakba{grid-column:1/-1;width:100%}
+  /* ہر ٹیب کی اونچائی مالیت والے خانے جتنی، فونٹ بھی اسی جتنا */
+  .section[data-section] .person .fields .field-name input,
+  .section[data-section] .person .fields .field-parentage input,
+  .section[data-section] .person .fields .field-caste input,
+  .section[data-section] .person .fields .field-cnic input,
+  .section[data-section] .person .fields .field-rakba input,
+  .field.field-land-rakba input.num,
+  .land-wrap .field input,
+  .land-wrap .field select{
+    height:var(--tab-h);min-height:var(--tab-h);
+    font-size:16.5px;line-height:1.7;padding:2px 8px;
+  }
+  .section[data-section] .person .fields .field-cnic input.cnic{
+    font-size:15.5px;letter-spacing:.5px;
+  }
+  .section[data-section] .person .fields .field-relation .relation-toggle{
+    height:var(--tab-h);min-height:var(--tab-h);
+    font-size:16.5px;line-height:1.7;padding:2px 22px;
+  }
+  .section[data-section] .person .fields .field label,
+  .field.field-land-rakba label{
+    font-size:15px;line-height:1.7;text-align:center;
+  }
+  .section[data-section] .person .fields .field input::placeholder,
+  .field.field-land-rakba input.num::placeholder{font-size:14px}
+  /* محفوظ/شامل کرنے والے بٹن اور محفوظ سلائیڈ بھی اسی اونچائی کے */
+  .section[data-section] .save-btn,
+  .section[data-section] .add-btn{
+    min-height:var(--tab-h);font-size:15px;line-height:1.6;
+  }
+  .section.compact-party:not(:has(.saved-slide)):not(:has(.rakba-sum:not([hidden]))):not(:has(.save-hint:not(:empty))) .add-btn{
+    margin-top:-50px;
+  }
+  .saved-slide{min-height:var(--tab-h)}
+  @media (max-width:700px){
+    .section[data-section] .person .fields{gap:5px 6px}
+    .rakba-grid{gap:5px 6px}
+    .section[data-section] .person .fields .field label,
+    .field.field-land-rakba label{font-size:14px;line-height:1.65}
+    .section.compact-party:not(:has(.saved-slide)):not(:has(.rakba-sum:not([hidden]))):not(:has(.save-hint:not(:empty))) .add-btn{
+      margin-top:-42px;
+    }
+  }
+
+  /* ---------- تمام فریق: کنال، مرلہ، مربع فٹ شناختی کارڈ کے ساتھ ایک ہی لائن میں ----------
+     رقبے والا خانہ الگ پوری لائن نہیں لیتا؛ تینوں ٹیب شناختی کارڈ والی لائن کی
+     خالی جگہ میں اس کے ساتھ آ جاتے ہیں (ڈیسک ٹاپ پر چاروں ایک لائن میں:
+     دائیں شناختی کارڈ، پھر مربع فٹ، بیچ میں مرلہ، اور بائیں کنال —
+     کنال اور مربع فٹ کی ترتیب واپس پہلے والی کر دی گئی ہے، مرلہ بیچ میں ہے۔
+     موبائل پر دو ٹیب فی لائن اسی ترتیب سے آگے بڑھتے ہیں) */
+  .section.compact-party .person .fields .field-rakba{display:contents}
+  .section.compact-party .person .rakba-grid{display:contents}
+  .section.compact-party .person .rakba-cell:nth-child(1){order:3}
+  .section.compact-party .person .rakba-cell:nth-child(2){order:2}
+  .section.compact-party .person .rakba-cell:nth-child(3){order:1}
+
+  /* ---------- زمین و رقبہ کی تفصیل: سارے ٹیب مشتری جیسی الائنمنٹ میں ----------
+     مشتری کی طرح ہر ٹیب معیاری سائز کا، دائیں سے بائیں ایک لائن میں چار ٹیب،
+     پھر اسی ترتیب سے اگلی لائن؛ سرخی، لکھا ہوا متن اور پلیس ہولڈر سب سینٹر میں۔
+     پہلی لائن: ۱ بمقام (دائیں)، ۲ تحصیل، ۳ ضلع، ۴ نقل رجسٹر حقدارانِ زمین — سال۔
+     رقبے کے تینوں ٹیب اپنی الگ لائن میں سینٹر میں ہیں، ترتیب دائیں سے بائیں:
+     پہلے مربع فٹ، پھر مرلہ، پھر کنال۔ */
+  .land-wrap .section-head{padding:0 14px}
+  .land-wrap .section-head h2{font-size:17px;line-height:1.5}
+  .land-wrap .people{padding:6px}
+  .land-wrap .person{padding:6px 9px}
+  .land-wrap .fields{
+    display:flex;flex-wrap:wrap;align-items:flex-end;gap:6px 8px;width:100%;
+  }
+  .land-wrap .fields .field{
+    flex:0 0 var(--tab-w);width:var(--tab-w);min-width:0;justify-self:auto;gap:0;
+  }
+  /* رقبہ: مربع فٹ، مرلہ، کنال — تینوں ٹیب اپنی الگ پوری لائن میں سینٹر میں،
+     ترتیب دائیں سے بائیں: پہلے مربع فٹ (دائیں)، پھر مرلہ (بیچ میں)، پھر کنال (بائیں)۔
+     صرف رقبے کی تفصیل میں کنال اور مربع فٹ آپس میں بدل گئے ہیں، باقی سب پہلے جیسا ہے۔
+     موبائل پر دو ٹیب اوپر والی لائن میں اسی ترتیب سے اور تیسرا نیچے سینٹر میں آتا ہے */
+  .land-wrap .fields .field.field-land-rakba{
+    flex:0 0 100%;width:100%;flex-direction:row;justify-content:center;order:8;
+  }
+  .land-wrap .rakba-grid{
+    display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;direction:rtl;
+  }
+  .land-wrap .rakba-cell{flex:0 0 var(--tab-w);width:var(--tab-w);min-width:0;gap:0}
+  /* صرف رقبے کی تفصیل میں کنال اور مربع فٹ آپس میں بدل گئے ہیں:
+     دائیں مربع فٹ، بیچ میں مرلہ، بائیں کنال — فریقوں والا رقبہ پہلے جیسا ہی ہے */
+  .land-wrap .rakba-cell:nth-child(1){order:3}
+  .land-wrap .rakba-cell:nth-child(2){order:2}
+  .land-wrap .rakba-cell:nth-child(3){order:1}
+  /* ترتیب دائیں سے بائیں وہی جو اوپر لکھی ہے؛ رقبے والی سینٹر لائن سالم کھاتہ کے بعد */
+  .land-wrap .fields > .field:nth-child(1){order:1}
+  .land-wrap .fields > .field:nth-child(2){order:2}
+  .land-wrap .fields > .field:nth-child(3){order:3}
+  .land-wrap .fields > .field:nth-child(4){order:4}
+  .land-wrap .fields > .field:nth-child(5){order:5}
+  .land-wrap .fields > .field:nth-child(6){order:6}
+  .land-wrap .fields > .field:nth-child(7){order:7}
+  /* مربع نمبر اور خسرہ نمبر مالیت کے دائیں طرف، اسی لائن میں:
+     نئی لائن مربع نمبر سے شروع ہوتی ہے — دائیں مربع نمبر، پھر خسرہ نمبر،
+     پھر مالیت، اور بائیں سرے پر رجسٹری کا فیصلہ (چاروں ایک لائن میں)۔
+     موبائل پر دو ٹیب فی لائن اسی ترتیب سے آگے بڑھتے ہیں:
+     مربع/خسرہ اوپر والی لائن میں، مالیت/رجسٹری اس کے نیچے */
+  .land-wrap .land-row-break{flex:0 0 100%;height:0;margin:-3px 0;order:11}
+  .land-wrap .fields > .field:nth-child(10){order:12}
+  .land-wrap .fields > .field:nth-child(11){order:13}
+  .land-wrap .fields > .field:nth-child(12){order:14}
+  .land-wrap .fields > .field:nth-child(13){order:15}
+  /* مالیت اور رجسٹری کا فیصلہ اپنی لائن کے بائیں سرے پر رہتے ہیں
+     (جہاں لائن پوری نہ بھرے، خالی جگہ مربع نمبر سے پہلے، دائیں طرف آ جاتی ہے) */
+  .land-wrap .fields > .field-maliyat{margin-inline-start:auto}
+  .land-wrap .field label,
+  .land-wrap .rakba-cell label{
+    text-align:center;font-size:15px;line-height:1.7;color:var(--green-800);
+  }
+  @media (prefers-color-scheme: dark){
+    .land-wrap .field label,
+    .land-wrap .rakba-cell label{color:var(--gold-soft)}
+  }
+  .land-wrap .field input,
+  .land-wrap .field select{text-align:center}
+  .land-wrap .field input.num{direction:ltr;text-align:center}
+  .land-wrap .field input::placeholder{text-align:center;font-size:14px}
+  .land-wrap .rakba-total{display:block;text-align:center;margin-top:4px}
+  .land-wrap .rakba-total:empty{display:none}
+  @media (max-width:700px){
+    /* موبائل پر بھی مشتری جیسی الائنمنٹ: دو ٹیب فی لائن، اسی ترتیب سے */
+    .land-wrap .fields{gap:5px 6px}
+    .land-wrap .rakba-grid{gap:5px 6px}
+    .land-wrap .field label,
+    .land-wrap .rakba-cell label{font-size:14px;line-height:1.65}
+  }
+
+  /* موبائل پر لمبے ناموں (موہوب الیہ، موقوف علیہ) کے محفوظ/شامل کرنے والے بٹن بھی
+     بائع کی طرح ایک ہی لائن میں، ایک ہی اونچائی کے رہیں — متن دوسری لائن میں نہ لپٹے
+     اور دونوں بٹن آپس میں نہ ٹکرائیں */
+  @media (max-width:700px){
+    .section.compact-party .save-btn,
+    .section.compact-party .add-btn{
+      font-size:clamp(11.5px,3.6vw,13.5px);white-space:nowrap;
+      padding-inline:8px;gap:5px;
+    }
+    .section.compact-party .save-btn svg,
+    .section.compact-party .add-btn svg{width:14px;height:14px;flex:0 0 auto}
+  }
+
+  /* ---------- بائع و مشتری کے کل رقبے کا فرق / کھیوٹ نمبر اور مالیت لازمی ----------
+     خانوں پر سرخ رنگ نہیں لگتا: رقبے میں فرق ہو یا کھیوٹ/مالیت نامکمل ہو تو
+     خانے معمول کے رنگ میں رہتے ہیں، صرف تحریری تنبیہ آتی ہے اور عبارت نقل /
+     فیصلہ صفحہ ڈاؤن لوڈ آگے نہیں بڑھتا؛ رجسٹری کا فیصلہ خالی چھوڑ سکتے ہیں */
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+
+  /* ---------- preview ---------- */
+  /* فارم فوراً کھلے: نیچے والی عبارت اور لمبا فیصلہ صفحہ تب بنتے ہیں جب سکرول وہاں پہنچے،
+     کھلتے وقت موبائل پر ان کا بوجھ نہیں پڑتا */
+  .preview,.faisla-wrap{content-visibility:auto;contain-intrinsic-size:auto 900px}
+  .preview{
+    margin-top:18px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+  }
+  .preview-head{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+    padding:12px 18px 10px; border-bottom:2px solid var(--gold);
+    background:linear-gradient(90deg, rgba(201,162,39,.18), transparent 65%);
+  }
+  .preview-head h2{margin:0;font-family:var(--font);font-size:24px;font-weight:400;line-height:1.9;color:var(--green-800)}
+  @media (prefers-color-scheme: dark){ .preview-head h2{color:var(--gold-soft)} }
+  .preview-body{padding:16px 20px 8px;font-size:20px;line-height:2.3}
+  .preview-body .row{margin:0 0 8px}
+  .preview-body .who{font-weight:400;color:var(--green-700)}
+  @media (prefers-color-scheme: dark){ .preview-body .who{color:var(--gold-soft)} }
+  .preview-body .empty{color:var(--muted)}
+  .preview-body .cnic-num{direction:ltr;unicode-bidi:embed;letter-spacing:1px}
+  .warn{
+    margin:4px 20px 14px; padding:8px 16px; border-radius:11px;
+    background:var(--danger-bg); color:var(--danger); font-size:15.5px; line-height:1.9;
+    border:1px solid currentColor; display:none;
+  }
+  .warn.show{display:block}
+
+  .actions{display:flex;flex-wrap:wrap;gap:10px;padding:6px 20px 20px}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border-radius:12px;
+    padding:8px 22px;font-size:17px;font-weight:400;line-height:1.8;
+  }
+  .btn svg{width:18px;height:18px}
+  .btn-gold{background:linear-gradient(160deg,#e3c35c,var(--gold));color:#2c2103;border:1.5px solid var(--gold-deep)}
+  .btn-ghost{background:transparent;color:var(--danger);border:1.5px solid currentColor}
+  .btn-ghost.confirm{background:var(--danger);color:#fff}
+
+
+  /* ---------- faisla page ---------- */
+  .faisla-wrap{max-width:980px;margin:26px auto 0}
+  .faisla-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .faisla-head h2{margin:0;font-family:var(--font);font-size:26px;font-weight:400;line-height:1.9;color:var(--green-800)}
+  @media (prefers-color-scheme: dark){ .faisla-head h2{color:var(--gold-soft)} }
+  .faisla-sheet{
+    background:#fffdf4;color:#1c2a23;border:3px double var(--gold-deep);border-radius:6px;
+    box-shadow:var(--shadow);padding:44px 48px 52px;max-width:820px;margin:0 auto;
+    font-size:20px;line-height:2.35;
+  }
+  @media (max-width:640px){ .faisla-sheet{padding:26px 20px 34px;font-size:16.5px} }
+  .faisla-sheet .f-top{text-align:center;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:14px}
+  .faisla-sheet .f-bismillah{font-family:var(--font);font-size:20px;color:var(--green-800);line-height:2}
+  .faisla-sheet h3{margin:2px 0 0;font-family:var(--font);font-size:32px;font-weight:400;line-height:2;color:var(--green-900)}
+  .faisla-sheet .f-sub{color:#5c6b61;font-size:15px}
+  .faisla-sheet h4{margin:18px 0 2px;font-family:var(--font);font-size:21px;font-weight:400;line-height:2;color:var(--green-800)}
+  .faisla-sheet p{margin:4px 0}
+  .faisla-sheet ol{margin:2px 0;padding-inline-start:28px}
+  .faisla-sheet li{margin:2px 0}
+  .faisla-sheet .f-decision{
+    margin-top:18px;padding:14px 20px;border:1.5px solid var(--gold);border-radius:10px;
+    background:rgba(201,162,39,.08);font-size:18.5px;
+  }
+  .faisla-sheet .f-signs{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin-top:44px}
+  @media (max-width:560px){ .faisla-sheet .f-signs{grid-template-columns:1fr} }
+  .faisla-sheet .f-sign{border-top:1.5px solid #8a7a4a;padding-top:6px;color:#3d4a41;font-size:16px}
+  .faisla-sheet .blank{color:#9a8c5f;letter-spacing:2px}
+  .faisla-sheet .cnic-num{direction:ltr;unicode-bidi:embed;letter-spacing:1px}
+  .note{margin:18px 4px 0;color:var(--muted);font-size:15px;line-height:1.95;text-align:center}
+  /* تحریر کے بٹن: ایڈٹ، سیو، کاپی — خوبصورت تھری ڈی بٹن، فیصلہ صفحے کی سرخی کے ساتھ */
+  .faisla-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+  .faisla-actions .btn{
+    border-radius:14px;padding:7px 26px;font-size:17.5px;line-height:1.75;
+    transition:transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  .faisla-actions .btn svg{width:19px;height:19px;flex:0 0 auto}
+  .faisla-actions .btn:hover:not(:disabled){filter:brightness(1.07)}
+  /* بٹن دبانے پر بھی اپنی جگہ سے نہ ہلے — صرف رنگ آن/آف ہو، کوئی رہنمائی/پیغام نہ آئے */
+  .faisla-actions .btn:active:not(:disabled){transform:none}
+  /* ایڈٹ: ہاتھی دانت سنہرا تھری ڈی */
+  #faislaEditBtn{
+    color:#3a2c05;border:1.5px solid var(--gold-deep);
+    background:linear-gradient(180deg,#fffdf2 0%,#f7ecc4 45%,#ecd9a0 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(122,96,20,.22),
+      0 5px 0 #b39b4e, 0 9px 16px rgba(6,35,26,.30);
+  }
+  #faislaEditBtn:active:not(:disabled){
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8), inset 0 3px 7px rgba(122,96,20,.30),
+      0 1px 0 #b39b4e, 0 3px 7px rgba(6,35,26,.30);
+  }
+  /* سیو: گہرا سبز تھری ڈی */
+  .btn-green{color:#fff3cf;border:1.5px solid var(--gold)}
+  #faislaSaveBtn{
+    background:linear-gradient(180deg,var(--green-600) 0%,var(--green-800) 55%,var(--green-950) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.50), inset 0 -3px 6px rgba(0,0,0,.35),
+      0 5px 0 #04150e, 0 9px 16px rgba(6,35,26,.38);
+  }
+  #faislaSaveBtn:active:not(:disabled){
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.35), inset 0 3px 8px rgba(0,0,0,.45),
+      0 1px 0 #04150e, 0 3px 7px rgba(6,35,26,.35);
+  }
+  /* کاپی اور ڈاؤن لوڈ: سنہرا تھری ڈی */
+  .faisla-actions .btn-gold{
+    background:linear-gradient(180deg,#f4dc8a 0%,#e3c35c 45%,var(--gold) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 -3px 6px rgba(122,96,20,.35),
+      0 5px 0 var(--gold-deep), 0 9px 16px rgba(6,35,26,.32);
+  }
+  .faisla-actions .btn-gold:active:not(:disabled){
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.65), inset 0 3px 8px rgba(122,96,20,.40),
+      0 1px 0 var(--gold-deep), 0 3px 7px rgba(6,35,26,.32);
+  }
+  .faisla-actions .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 rgba(0,0,0,.25)}
+  /* آن/آف: بٹن دبائیں تو رنگ بدل کر اپنی جگہ دبا ہوا (آن) رہتا ہے،
+     دوبارہ دبائیں تو پہلے والے رنگ میں واپس (آف) آ جاتا ہے۔
+     سنہرے/ہاتھی دانت بٹن آن ہو کر گہرے سبز، سبز سیو بٹن آن ہو کر سنہرا ہو جاتا ہے */
+  .faisla-actions .btn{transition:transform .08s ease, box-shadow .08s ease, filter .15s ease, background .15s ease, color .15s ease}
+  #faislaEditBtn.btn-on,#faislaCopyBtn.btn-on,#faislaDownload.btn-on,#copyBtn.btn-on{
+    color:#fff3cf;border-color:var(--gold);
+    background:linear-gradient(180deg,var(--green-600) 0%,var(--green-800) 55%,var(--green-950) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.50), inset 0 3px 8px rgba(0,0,0,.45),
+      0 2px 0 #04150e, 0 4px 9px rgba(6,35,26,.35);
+  }
+  #faislaSaveBtn.btn-on{
+    color:#2c2103;border-color:var(--gold-deep);
+    background:linear-gradient(180deg,#f4dc8a 0%,#e3c35c 45%,var(--gold) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 3px 8px rgba(122,96,20,.40),
+      0 2px 0 var(--gold-deep), 0 4px 9px rgba(6,35,26,.32);
+  }
+  #faislaResetBtn{
+    color:var(--danger);border:1.5px solid var(--danger);
+    background:linear-gradient(180deg,#fffdf2 0%,#fdf0ee 55%,#f3d9d4 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 -3px 6px rgba(180,35,24,.18),
+      0 5px 0 #b98a84, 0 9px 16px rgba(6,35,26,.28);
+  }
+  #faislaResetBtn.btn-on{
+    color:#fff;border-color:#7a150d;
+    background:linear-gradient(180deg,#d6453a 0%,var(--danger) 55%,#7a150d 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), inset 0 3px 8px rgba(0,0,0,.40),
+      0 2px 0 #5c0f09, 0 4px 9px rgba(6,35,26,.32);
+  }
+  #copyBtn{transition:transform .08s ease, box-shadow .08s ease, background .15s ease, color .15s ease}
+  #copyBtn.btn-on{box-shadow:inset 0 3px 8px rgba(0,0,0,.45), 0 2px 0 #04150e}
+  @media (max-width:640px){
+    .faisla-actions{gap:8px}
+    .faisla-actions .btn{padding:6px 18px;font-size:16px}
+  }
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  /* ایڈٹ موڈ: تحریر کے گرد سنہری لکیر، کرسر وہیں لکھے گا */
+  .faisla-sheet.editing{outline:3px solid var(--gold);outline-offset:3px}
+  .faisla-sheet.editing:focus{outline:3px solid var(--gold)}
+  /* بائع، مشتری سمیت ہر فریق کا سیو (محفوظ کریں) بٹن رقبے (کنال، مرلہ، مربع فٹ)
+     کے بالکل نیچے اپنی الگ لائن میں، خوبصورت تھری ڈی سبز بٹن */
+  .section.compact-party .person-actions{width:100%;margin-top:9px}
+  .section.compact-party .save-btn{
+    min-height:40px;padding:5px 30px;font-size:16.5px;line-height:1.7;border-radius:13px;
+    background:linear-gradient(180deg,var(--green-600) 0%,var(--green-800) 55%,var(--green-950) 100%);
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.50), inset 0 -3px 6px rgba(0,0,0,.35),
+      0 5px 0 #04150e, 0 9px 16px rgba(6,35,26,.35);
+    transition:transform .08s ease, box-shadow .08s ease, filter .15s ease;
+  }
+  .section.compact-party .save-btn:hover{filter:brightness(1.07)}
+  .section.compact-party .save-btn:active{
+    transform:translateY(4px);
+    box-shadow:inset 0 1px 0 rgba(255,243,207,.35), inset 0 3px 8px rgba(0,0,0,.45),
+      0 1px 0 #04150e, 0 3px 7px rgba(6,35,26,.32);
+  }
+  /* شامل کرنے والا بٹن سیو والی لائن میں اوپر نہ کھنچے، سیو کے نیچے رہے */
+  .section.compact-party:not(:has(.saved-slide)):not(:has(.rakba-sum:not([hidden]))):not(:has(.save-hint:not(:empty))) .add-btn{
+    margin-top:2px;
+  }
+
+  @media print{
+    @page{size:A4;margin:12mm}
+    .band,.tabs,.sections,.land-wrap,.preview,.note,.faisla-head,.update-banner{display:none!important}
+    body{background:#fff;padding:0}
+    .wrap{padding:0;max-width:none}
+    .faisla-wrap{margin:0;max-width:none;content-visibility:visible}
+    .faisla-sheet{box-shadow:none;max-width:none;width:100%;page-break-inside:avoid}
+  }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="band">
+  <div class="band-inner">
+    <div>
+      <h1>بیع، ہبہ، تملیک اور وقف — ڈیٹا فارم</h1>
+    </div>
+    <div class="band-actions">
+      <span class="version-badge">ورژن ۶۵ — ۲۲ دسمبر ۲۰۲۶، رات ۱۱:۴۵</span>
+      <button class="refresh-btn" id="refreshBtn" type="button">اسی سکرین کو تازہ کریں</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="update-banner" id="updateBanner" role="status">
+    <span>نئی تبدیلی آ گئی ہے — فارم میں لکھا ڈیٹا محفوظ رکھنے کے لیے خود تازہ نہیں کیا۔</span>
+    <button class="refresh-btn" id="updateRefreshBtn" type="button">اب تازہ کریں</button>
+  </div>
+  <div class="tabs" role="tablist" aria-label="معاملے کی قسم">
+    <button class="tab" role="tab" id="tab-bay" aria-selected="true" data-tab="bay">
+      <span class="t-name">بیع</span>
+      <span class="t-sub">بائع + مشتری</span>
+    </button>
+    <button class="tab" role="tab" id="tab-hiba" aria-selected="false" data-tab="hiba">
+      <span class="t-name">ہبہ</span>
+      <span class="t-sub">واھب + موہوب الیہ</span>
+    </button>
+    <button class="tab" role="tab" id="tab-tamleek" aria-selected="false" data-tab="tamleek">
+      <span class="t-name">تملیک</span>
+      <span class="t-sub">وارثان</span>
+    </button>
+    <button class="tab" role="tab" id="tab-waqf" aria-selected="false" data-tab="waqf">
+      <span class="t-name">وقف</span>
+      <span class="t-sub">واقف + موقوف علیہ + متولی</span>
+    </button>
+  </div>
+
+  <div class="sections" id="sections"></div>
+  <div class="land-wrap" id="landWrap"></div>
+
+  <section class="preview" aria-label="تیار شدہ عبارت">
+    <div class="preview-head">
+      <h2 id="previewTitle">تیار شدہ عبارت — بیع</h2>
+    </div>
+    <div class="preview-body" id="previewBody"></div>
+    <p class="warn" id="warn"></p>
+    <div class="actions">
+      <button class="btn btn-gold" id="copyBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        عبارت نقل کریں
+      </button>
+      <button class="btn btn-ghost" id="clearBtn" type="button">اس ٹیب کا ڈیٹا صاف کریں</button>
+    </div>
+  </section>
+
+
+  <section class="faisla-wrap" aria-label="فیصلہ صفحہ">
+    <div class="faisla-head">
+      <h2 id="faislaHead">فیصلہ صفحہ — پیش منظر</h2>
+      <div class="faisla-actions">
+        <button class="btn btn-green" id="faislaEditBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+          ایڈٹ کریں
+        </button>
+        <button class="btn btn-green" id="faislaSaveBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          سیو کریں
+        </button>
+        <button class="btn btn-gold" id="faislaCopyBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          کاپی کریں
+        </button>
+        <button class="btn" id="faislaResetBtn" type="button" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5"/></svg>
+          ری سیٹ کریں
+        </button>
+        <button class="btn btn-gold" id="faislaDownload" type="button" aria-pressed="false">فیصلہ صفحہ ڈاؤن لوڈ کریں</button>
+      </div>
+    </div>
+    <div class="faisla-sheet" id="faislaSheet"></div>
+    <p class="note">پرنٹ/PDF کے لیے براؤزر سے پرنٹ کریں — صرف یہی فیصلہ صفحہ الگ صفحے پر چھپے گا۔</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  var TABS = {
+    bay:     { label:"بیع",    sections:[ {key:"baya",    title:"بائع",     person:"بائع",     add:"مزید بائع شامل کریں"},
+                                          {key:"mushtari",title:"مشتری",   person:"مشتری",   add:"مزید مشتری شامل کریں"} ] },
+    hiba:    { label:"ہبہ",    sections:[ {key:"wahib",   title:"واھب",     person:"واھب",     add:"مزید واھب شامل کریں"},
+                                          {key:"mauhub",  title:"موہوب الیہ", person:"موہوب الیہ", add:"مزید موہوب الیہ شامل کریں"} ] },
+    tamleek: { label:"تملیک",  sections:[ {key:"waris",   title:"وارثان",   person:"وارث",     add:"مزید وارث شامل کریں"} ] },
+    waqf:    { label:"وقف",    sections:[ {key:"waqif",     title:"وقف کنندہ / واقف",          person:"واقف",       add:"مزید واقف شامل کریں"},
+                                          {key:"mauquf",    title:"موقوف علیہ (مقصد / مستفید)", person:"موقوف علیہ", add:"مزید موقوف علیہ شامل کریں"},
+                                          {key:"mutawalli", title:"متولی",                      person:"متولی",      add:"مزید متولی شامل کریں"} ] }
+  };
+
+  function blank(){ return { name:"", parentage:"", relation:"ولدیت", caste:"", cnic:"", kanal:"", marla:"", sqft:"", saved:false }; }
+
+  /* چاروں ٹیبوں کے تمام فریق — بائع و مشتری (بیع)، واھب و موہوب الیہ (ہبہ)،
+     وارثان (تملیک)، واقف، موقوف علیہ و متولی (وقف) — سب کا ایک ہی ڈیزائن اور اصول،
+     جیسے شجرہ نسب کے وارثان: ٹیب کا سائز اور سیدھے چار ٹیب کی الائنمنٹ بھی ایک جیسی،
+     کنال/مرلہ/مربع فٹ شناختی کارڈ والی لائن میں، کل رقبہ خود جمع، اور ایک ہو یا زیادہ،
+     محفوظ ہوتے ہی ڈیٹا فارم کے نیچے چھوٹی سلائیڈ میں آ جاتا ہے، الگ ٹیب نہیں کھلتا */
+  function isSavableSection(secKey){
+    return ["baya", "mushtari", "wahib", "mauhub", "waris", "waqif", "mauquf", "mutawalli"]
+      .indexOf(secKey) !== -1;
+  }
+  function personHasData(p){
+    return !!(p.name.trim() || p.parentage.trim() || p.caste.trim() ||
+              p.cnic.trim() || p.kanal || p.marla || p.sqft);
+  }
+  /* محفوظ فریق کے بعد آیا ہوا خالی نیا فارم عبارت/فیصلے میں شمار نہیں ہوتا */
+  function isBlankUnsavedPerson(secKey, p){
+    return isSavableSection(secKey) && !p.saved && !personHasData(p);
+  }
+
+  /* تمام فریقوں کا اصول: کوئی بھی خانہ خالی رہ جائے تو محفوظ کرتے وقت اطلاع آئے گی
+     کہ کون سے خانے خالی ہیں (خانوں پر سرخ رنگ نہیں لگتا) —
+     صرف شناختی کارڈ نمبر خالی رہ جائے تو کوئی حرج نہیں، وہ اس فہرست میں نہیں ہے۔
+     شناختی کارڈ لکھا ہو تو اس کا درست (۱۳ ہندسے) ہونا الگ سے چیک ہوتا ہے۔ */
+  function emptyRequiredFields(person){
+    return [
+      { field:"name",      label:"نام" },
+      { field:"parentage", label:relationParentageLabel(person) },
+      { field:"caste",     label:"قوم" },
+      { field:"kanal",     label:"کنال" },
+      { field:"marla",     label:"مرلہ" },
+      { field:"sqft",      label:"مربع فٹ" }
+    ].filter(function(f){ return !String(person[f.field] || "").trim(); });
+  }
+  function emptyFieldsMessage(empty){
+    return "یہ خانے خالی ہیں: " + empty.map(function(f){ return f.label; }).join("، ") +
+      " — پہلے یہ بھر لیں، پھر محفوظ کریں۔ شناختی کارڈ نمبر خالی ہو تو کوئی حرج نہیں۔";
+  }
+  /* خالی خانوں کو aria-invalid سے نشان زد کریں (سرخ رنگ نہیں)؛ شناختی کارڈ اس نشان سے باہر ہے */
+  function markEmptyFields(card, person){
+    var empty = emptyRequiredFields(person);
+    if (card){
+      card.querySelectorAll("input[data-field]").forEach(function(inp){
+        var f = inp.getAttribute("data-field");
+        if (f === "cnic") return;
+        var isEmpty = empty.some(function(x){ return x.field === f; });
+        inp.classList.toggle("bad", isEmpty);
+        if (isEmpty) inp.setAttribute("aria-invalid", "true");
+        else inp.removeAttribute("aria-invalid");
+      });
+    }
+    return empty;
+  }
+
+  /* رشتہ ایک سکرولنگ بٹن سے منتخب ہوتا ہے: بٹن دبائیں، چاروں نام لسٹ میں آ جائیں گے —
+     ولدیت، دختر، زوجہ، بیوہ — جس پر کلک کریں وہی منتخب ہو جائے گا */
+  var RELATIONS = ["ولدیت", "دختر", "زوجہ", "بیوہ"];
+  function relationTabsFor(person){
+    return RELATIONS;
+  }
+  function fixRelation(person){
+    if (RELATIONS.indexOf(person.relation) === -1) person.relation = "ولدیت";
+    return person.relation;
+  }
+  /* عبارت و فیصلے میں لفظ: ولدِ / دخترِ / زوجہ / بیوہ */
+  function relationWord(person){
+    fixRelation(person);
+    if (person.relation === "دختر") return "دخترِ";
+    if (person.relation === "زوجہ") return "زوجہ";
+    if (person.relation === "بیوہ") return "بیوہ";
+    return "ولدِ";
+  }
+  function relationParentageLabel(person){
+    fixRelation(person);
+    if (person.relation === "زوجہ") return "خاوند کا نام";
+    if (person.relation === "بیوہ") return "مرحوم خاوند کا نام";
+    return "والد کا نام";
+  }
+  function relationPlaceholder(person){
+    fixRelation(person);
+    if (person.relation === "زوجہ") return "خاوند کا نام لکھیں";
+    if (person.relation === "بیوہ") return "مرحوم خاوند کا نام لکھیں";
+    return "والد کا نام لکھیں";
+  }
+  function relationDropdownHtml(person){
+    fixRelation(person);
+    var options = relationTabsFor(person).map(function(r){
+      return '<button type="button" role="option" data-relation="'+r+'" aria-selected="'+(person.relation===r)+'">'+r+'</button>';
+    }).join("");
+    return '<div class="relation-dropdown" data-relation-dropdown>' +
+      '<button type="button" class="relation-toggle" data-relation-toggle aria-haspopup="listbox" aria-expanded="false" aria-label="رشتہ منتخب کریں: '+esc(person.relation)+'">' +
+        '<span data-relation-current>'+esc(person.relation)+'</span>' +
+        '<span class="relation-chevron" aria-hidden="true">▾</span>' +
+      '</button>' +
+      '<div class="relation-list" data-relation-list role="listbox" aria-label="رشتہ منتخب کریں" hidden>'+options+'</div>' +
+    '</div>';
+  }
+  function closeRelationDropdowns(except){
+    sectionsEl.querySelectorAll("[data-relation-dropdown]").forEach(function(dd){
+      if (dd === except) return;
+      var list = dd.querySelector("[data-relation-list]");
+      var toggle = dd.querySelector("[data-relation-toggle]");
+      if (list) list.hidden = true;
+      if (toggle) toggle.setAttribute("aria-expanded", "false");
+    });
+  }
+  function syncCardRelation(card, person){
+    fixRelation(person);
+    var dd = card.querySelector("[data-relation-dropdown]");
+    if (dd){
+      var current = dd.querySelector("[data-relation-current]");
+      if (current) current.textContent = person.relation;
+      var toggle = dd.querySelector("[data-relation-toggle]");
+      if (toggle){
+        toggle.setAttribute("aria-label", "رشتہ منتخب کریں: " + person.relation);
+        toggle.setAttribute("aria-expanded", "false");
+      }
+      var list = dd.querySelector("[data-relation-list]");
+      if (list){
+        list.hidden = true;
+        list.querySelectorAll("[data-relation]").forEach(function(opt){
+          opt.setAttribute("aria-selected", opt.getAttribute("data-relation") === person.relation ? "true" : "false");
+        });
+      }
+    }
+    var pLabel = card.querySelector("[data-parentage-label]");
+    if (pLabel) pLabel.textContent = relationParentageLabel(person);
+    var input = card.querySelector('input[data-field="parentage"]');
+    if (input){
+      input.placeholder = relationPlaceholder(person);
+      input.setAttribute("aria-label", person.relation);
+    }
+  }
+
+  /* ---------- نام، والد کا نام اور قوم: آٹو کمپلیٹ ڈیٹا بیس ----------
+     پہلے حروف لکھتے ہی پورا نام/قوم نیچے لسٹ میں آ جاتا ہے — جیسے عبد لکھیں تو
+     عبداللہ، راج لکھیں تو راجپوت — جس پر کلک/ٹچ کریں وہی خانے میں بھر جاتا ہے۔
+     جو نام/قوم ایک بار لکھ کر خانے سے باہر آئیں، وہ اسی موبائل/کمپیوٹر میں
+     محفوظ ہو جاتا ہے اور اگلی بار تجاویز میں سب سے اوپر آتا ہے۔ */
+  var BUILTIN_NAMES = (
+    "محمد احمد علی حسن حسین عبداللہ عبدالرحمٰن عبدالرحیم عبدالکریم عبدالعزیز عبدالغفور عبدالستار عبدالجبار عبدالوہاب عبدالقدوس عبدالسلام عبدالمالک عبدالرشید عبداللطیف عبدالوحید عبدالخالق عبدالرزاق عبدالغنی عبدالحمید عبدالمجید عبدالقیوم عبدالصمد عبدالشکور عبدالناصر عبدالمنان عبدالواحد عبدالاحد عبدالباسط عبدالعلیم عبدالحکیم عبدالرؤف عبدالفتاح عبدالواسع عبدالمتین عبدالقادر عبدالقاہر عبدالجلیل عبدالکبیر عبدالحق عبدالنور عبدالسمیع عبدالقیوم " +
+    "غلام محمد غلام رسول غلام مصطفیٰ غلام مرتضیٰ غلام حیدر غلام حسین غلام حسن غلام علی غلام عباس غلام نبی غلام قادر غلام فرید غلام احمد غلام سرور غلام اکبر غلام یٰسین غلام صابر غلام جیلانی غلام دستگیر غلام شبیر غلام رضا " +
+    "اللہ دتہ اللہ بخش اللہ یار اللہ وسایا اللہ رکھا خدا بخش خدا داد کرم داد رحیم بخش کریم بخش نبی بخش رسول بخش پیر بخش امیر بخش " +
+    "عطا اللہ عطا محمد عطا الرحمٰن نور محمد نور احمد نور حسین نور حسن نور علی نور دین دین محمد دین احمد شمس الدین قمر الدین سراج الدین صلاح الدین ناصر الدین ظہیر الدین معین الدین فرید الدین شہاب الدین قطب الدین نظام الدین جلال الدین جمال الدین کمال الدین " +
+    "عمر عثمان ابوبکر بلال حمزہ عباس جعفر عقیل طالب زید سعد سعید طلحہ زبیر خالد ولید اسامہ انس مالک شافع حنیف نعمان سفیان اویس قرنی سلمان فارسی " +
+    "ابراہیم اسماعیل اسحاق یعقوب یوسف ایوب شعیب صالح ہود لوط نوح ادریس الیاس یحییٰ زکریا عیسیٰ موسیٰ ہارون داؤد سلیمان یونس الیسع ذوالکفل آدم شیث " +
+    "رمضان شعبان رجب محرم صفر شوال ذوالفقار حیدر کرار مرتضیٰ مجتبیٰ مصطفیٰ مختار احمد رضا علی رضا علی احمد حسن علی حسین علی محمد حسین محمد حسن محمد علی " +
+    "شریف صدیق فاروق عثمان غنی بلال عمر فاروق عرفان عمران اسلم اکرم اشرف انور اظہر افضل اقبال ارشد اسحاق طاہر طیب قاسم حنیف لطیف رفیق شفیق حفیظ وحید جاوید نواز شہباز فیاض ریاض امتیاز اشفاق مشتاق اخلاق آصف عارف عابد زاہد ساجد راشد ناصر منصور مسعود محمود مقصود منظور مشکور شکور غفور ستار جبار قہار وہاب رزاق خالق مالک قادر " +
+    "سرور اکبر اصغر انور اظہر افضل اعظم اکمل اجمل ارسلان عدنان عثمان فرحان ریحان سبحان سلطان سلمان عمان شایان ریان اذان ایان زایان حیان ریان " +
+    "شاہد زاہد عابد ساجد راشد واجد ماجد حامد خالد راشد ناہد فہد سعد اسد اسعد سعید وحید فرید رشید حمید مجید سعید ندیم کلیم سلیم حلیم علیم حکیم نعیم وسیم قسیم رحیم کریم عظیم " +
+    "امجد اسجد ارشد اشد احمد محمد محمود حامد حماد حمدان ریان رضوان عرفان فرقان برہان احسان عثمان سفیان لقمان عمران کامران جبران عدنان " +
+    "بشیر نذیر منیر ظہیر ظہور ظفر مظفر انور منور سرور اکبر اصغر اطہر اظہر " +
+    "فضل الرحمٰن فضل کریم فضل دین فضل احمد فضل محمد فضل حق فضل الٰہی رحمت اللہ رحمت علی رحمت خان نصر اللہ نصر الدین سیف اللہ سیف الدین حبیب اللہ حبیب الرحمٰن خلیل اللہ خلیل الرحمٰن ولی اللہ ولی محمد پیر محمد پیر بخش میاں محمد میاں احمد حاجی محمد حاجی احمد چوہدری محمد ملک محمد سردار محمد سید محمد شیخ محمد قاضی محمد حافظ محمد قاری محمد " +
+    "محمد عبداللہ محمد احمد محمد علی محمد حسین محمد حسن محمد رمضان محمد شریف محمد صدیق محمد فاروق محمد عثمان محمد بلال محمد عمر محمد عرفان محمد عمران محمد اسلم محمد اکرم محمد اشرف محمد انور محمد اظہر محمد افضل محمد اقبال محمد ارشد محمد اسحاق محمد اسماعیل محمد ابراہیم محمد یوسف محمد یعقوب محمد سلیمان محمد داؤد محمد ایوب محمد شعیب محمد صالح محمد طاہر محمد طیب محمد قاسم محمد حنیف محمد لطیف محمد رفیق محمد شفیق محمد حفیظ محمد سعید محمد وحید محمد جاوید محمد نواز محمد شہباز محمد فیاض محمد ریاض محمد امتیاز محمد اشفاق محمد مشتاق محمد اخلاق محمد آصف محمد عارف محمد عابد محمد زاہد محمد ساجد محمد راشد محمد ناصر محمد منصور محمد مسعود محمد محمود محمد مقصود محمد منظور محمد سرور محمد اکبر محمد اصغر محمد بشیر محمد نذیر محمد منیر محمد ظہیر محمد ظفر محمد شاہد محمد خالد محمد ولید محمد حمزہ محمد عباس محمد جعفر " +
+    "احمد علی احمد رضا احمد حسن احمد حسین احمد خان احمد بخش احمد دین احمد یار علی احمد علی رضا علی حسن علی حسین علی محمد علی خان علی بخش علی شیر علی اصغر علی اکبر حسن علی حسین علی حسن رضا حسین رضا حسن محمد حسین محمد " +
+    "فاطمہ خدیجہ عائشہ مریم زینب حفصہ رقیہ سکینہ آمنہ حلیمہ رابعہ بلقیس آسیہ ہاجرہ سارہ رحیمہ کریمہ نسیمہ شمیمہ نسرین پروین شاہین روبینہ فرزانہ شازیہ نازیہ رانیہ صائمہ اقرا حرا نور فاطمہ نور جہاں نور بانو " +
+    "ثریا ثمینہ ثناء سمیہ سعدیہ ساجدہ عابدہ زاہدہ راشدہ ناہدہ فاہدہ شاہدہ خالدہ رشیدہ حمیدہ مجیدہ سعیدہ ندیمہ کلیمہ سلیمہ حلیمہ علیمہ حکیمہ نعیمہ وسیمہ رحیمہ کریمہ عظیمہ " +
+    "شبانہ رخسانہ افشانہ ریحانہ فرحانہ سلطانہ رضوانہ عرفانہ احسانہ عثمانہ سفیانہ لقمانہ عمرانہ کامرانہ " +
+    "کنیز فاطمہ کنیز زہرا کنیز سکینہ کنیز رقیہ کنیز بتول کنیز زینب کنیز مریم کنیز خدیجہ کنیز عائشہ کنیز حفصہ کنیز آمنہ کنیز حلیمہ کنیز رابعہ کنیز بلقیس کنیز آسیہ کنیز ہاجرہ کنیز سارہ " +
+    "بختاور بخت بھری بختاور بی بی گلزار بی بی گل بہار گل رخ گل ناز گل اندام گل افشاں گل چین گل دستہ گل رعنا گل سیما گل چہرہ گل بدن گل برگ گل پری گل بانو گل جہاں " +
+    "دلشاد دلبر دل آرام دلکش دلناز دلنواز دلربا دلپذیر دلآویز دلنشین دلگیر دلخوش دلشادہ " +
+    "شہناز شہزادی شہبانو شہناز بی بی مہناز مہجبین مہر النساء مہر بانو مہر جہاں مہر افروز مہر انگیز مہر نگار " +
+    "زہرا بتول فاطمہ زہرا فاطمہ بتول خدیجہ کبریٰ عائشہ صدیقہ حفصہ بنت عمر زینب بنت علی رقیہ بنت محمد سکینہ بنت حسین"
+  ).split(/\s+/).filter(Boolean);
+  /* اوپر والے اکیلے الفاظ کے ساتھ عام مرکب نام بھی — عبد، غلام، محمد، نور، فضل، کنیز وغیرہ سے شروع ہونے والے */
+  var BUILTIN_FULL_NAMES = [
+    "عبداللہ","عبدالرحمٰن","عبدالرحیم","عبدالکریم","عبدالعزیز","عبدالغفور","عبدالستار","عبدالجبار","عبدالوہاب","عبدالسلام","عبدالمالک","عبدالرشید","عبداللطیف","عبدالوحید","عبدالخالق","عبدالرزاق","عبدالغنی","عبدالحمید","عبدالمجید","عبدالقیوم","عبدالصمد","عبدالشکور","عبدالناصر","عبدالمنان","عبدالواحد","عبدالاحد","عبدالباسط","عبدالعلیم","عبدالحکیم","عبدالرؤف","عبدالفتاح","عبدالواسع","عبدالمتین","عبدالقادر","عبدالقاہر","عبدالجلیل","عبدالکبیر","عبدالحق","عبدالنور","عبدالسمیع",
+    "غلام محمد","غلام رسول","غلام مصطفیٰ","غلام مرتضیٰ","غلام حیدر","غلام حسین","غلام حسن","غلام علی","غلام عباس","غلام نبی","غلام قادر","غلام فرید","غلام احمد","غلام سرور","غلام اکبر","غلام یٰسین","غلام صابر","غلام جیلانی","غلام دستگیر","غلام شبیر","غلام رضا","غلام زین العابدین",
+    "اللہ دتہ","اللہ بخش","اللہ یار","اللہ وسایا","اللہ رکھا","خدا بخش","خدا داد","کرم داد","رحیم بخش","کریم بخش","نبی بخش","رسول بخش","پیر بخش","امیر بخش",
+    "عطا اللہ","عطا محمد","عطا الرحمٰن","نور محمد","نور احمد","نور حسین","نور حسن","نور علی","نور دین","دین محمد","دین احمد","شمس الدین","قمر الدین","سراج الدین","صلاح الدین","ناصر الدین","ظہیر الدین","معین الدین","فرید الدین","شہاب الدین","قطب الدین","نظام الدین","جلال الدین","جمال الدین","کمال الدین",
+    "فضل الرحمٰن","فضل کریم","فضل دین","فضل احمد","فضل محمد","فضل حق","فضل الٰہی","رحمت اللہ","رحمت علی","رحمت خان","نصر اللہ","نصر الدین","سیف اللہ","سیف الدین","حبیب اللہ","حبیب الرحمٰن","خلیل اللہ","خلیل الرحمٰن","ولی اللہ","ولی محمد","پیر محمد","پیر بخش","میاں محمد","میاں احمد","حاجی محمد","حاجی احمد","چوہدری محمد","ملک محمد","سردار محمد","سید محمد","شیخ محمد","قاضی محمد","حافظ محمد","قاری محمد",
+    "محمد عبداللہ","محمد احمد","محمد علی","محمد حسین","محمد حسن","محمد رمضان","محمد شریف","محمد صدیق","محمد فاروق","محمد عثمان","محمد بلال","محمد عمر","محمد عرفان","محمد عمران","محمد اسلم","محمد اکرم","محمد اشرف","محمد انور","محمد اظہر","محمد افضل","محمد اقبال","محمد ارشد","محمد اسحاق","محمد اسماعیل","محمد ابراہیم","محمد یوسف","محمد یعقوب","محمد سلیمان","محمد داؤد","محمد ایوب","محمد شعیب","محمد صالح","محمد طاہر","محمد طیب","محمد قاسم","محمد حنیف","محمد لطیف","محمد رفیق","محمد شفیق","محمد حفیظ","محمد سعید","محمد وحید","محمد جاوید","محمد نواز","محمد شہباز","محمد فیاض","محمد ریاض","محمد امتیاز","محمد اشفاق","محمد مشتاق","محمد اخلاق","محمد آصف","محمد عارف","محمد عابد","محمد زاہد","محمد ساجد","محمد راشد","محمد ناصر","محمد منصور","محمد مسعود","محمد محمود","محمد مقصود","محمد منظور","محمد سرور","محمد اکبر","محمد اصغر","محمد بشیر","محمد نذیر","محمد منیر","محمد ظہیر","محمد ظفر","محمد شاہد","محمد خالد","محمد ولید","محمد حمزہ","محمد عباس","محمد جعفر",
+    "احمد علی","احمد رضا","احمد حسن","احمد حسین","احمد خان","احمد بخش","احمد دین","احمد یار","علی احمد","علی رضا","علی حسن","علی حسین","علی محمد","علی خان","علی بخش","علی شیر","علی اصغر","علی اکبر","حسن علی","حسین علی","حسن رضا","حسین رضا","حسن محمد","حسین محمد",
+    "کنیز فاطمہ","کنیز زہرا","کنیز سکینہ","کنیز رقیہ","کنیز بتول","کنیز زینب","کنیز مریم","کنیز خدیجہ","کنیز عائشہ","کنیز حفصہ","کنیز آمنہ","کنیز حلیمہ","کنیز رابعہ","کنیز بلقیس","کنیز آسیہ","کنیز ہاجرہ","کنیز سارہ",
+    "نور فاطمہ","نور جہاں","نور بانو","گلزار بی بی","گل بہار","گل رخ","گل ناز","گل اندام","گل افشاں","گل چین","گل دستہ","گل رعنا","گل سیما","گل چہرہ","گل بدن","گل برگ","گل پری","گل بانو","گل جہاں",
+    "فاطمہ زہرا","فاطمہ بتول","خدیجہ کبریٰ","عائشہ صدیقہ","زینب بنت علی","رقیہ بنت محمد","سکینہ بنت حسین","حفصہ بنت عمر"
+  ];
+  var BUILTIN_CASTES = [
+    "راجپوت","جٹ","گجر","آرائیں","اعوان","ملک","شیخ","سید","قریشی","صدیقی","فاروقی","عثمانی","علوی","عباسی","ہاشمی","انصاری","مغل","پٹھان","خان","بلوچ","سندھی","بروہی","لغاری","مزاری","دریشک","کھوسہ","لنڈ","گوپانگ","چانڈیو","سومرو","میمن","کھتری","لوہانہ","بھٹی","کھوکھر","وڑائچ","چیمہ","چٹھہ","گوندل","تارڑ","باجوہ","گل","ورک","سدھو","ڈھلوں","مان","بھلر","ہیر","سیکھوں","گریوال","اٹھوال","جنجوعہ","منہاس","راٹھور","چوہان","پنوار","سولنکی",
+    "کمہار","لوہار","ترکھان","نائی","موچی","جولاہا","تیلی","قصائی","دھوبی","درزی","ماچھی","ملاح","فقیر","مراسی","حجام","میراثی","بھٹی","وٹو","کھرل","سیال","نیازی","خٹک","یوسفزئی","آفریدی","وزیر","محسود","بنگش","اورکزئی","شنواری","مروت","گنڈاپور","کاکڑ","اچکزئی","ترین","درانی","سدوزئی","پوپلزئی","بارکزئی","نورزئی","علیزئی","اسحاقزئی","محمدزئی","ہوت","رند","لاشاری","مری","بگٹی","مینگل","زہری","رئیسانی","جاموٹ","ابڑو","جتوئی","شر","بھٹو","زرداری","گبول","مستوئی",
+    "سما","کھوڑو","کلہوڑو","تالپور","مہر","دایو","چاچڑ","انڑ","سولنگی","کھوسو","جلبانی","بلیدی","چاچڑ","کھوکھر","کھرل","وٹو","سیال","ہرل","ہراج","ہرل","کلیار","کلیانہ","کلیان","کلیار","کلیانہ",
+    "چوہدری","رانا","راؤ","میاں","سردار","نواب","میر","پیر","شاہ","گیلانی","قادری","چشتی","نقشبندی","سہروردی","نظامی","فریدی","صابری","کلیمی","نظامی","فریدی",
+    "بھٹی","کھوکھر","وڑائچ","چیمہ","چٹھہ","گوندل","تارڑ","باجوہ","گل","ورک","سدھو","ڈھلوں","مان","بھلر","ہیر","سیکھوں","گریوال","اٹھوال","جنجوعہ","منہاس","راٹھور","چوہان","پنوار","سولنکی","بھٹی","کھوکھر",
+    "آرائیں","اعوان","ملک","شیخ","سید","قریشی","صدیقی","فاروقی","عثمانی","علوی","عباسی","ہاشمی","انصاری","مغل","پٹھان","خان","بلوچ","سندھی","بروہی",
+    "مسلمان","مسیحی","ہندو","سکھ","شیعہ","سنی","اہل حدیث","دیوبندی","بریلوی"
+  ];
+  var AC_STORE_KEY = "baya-autocomplete-v1";
+  var acRemembered = { names: [], castes: [] };
+  try {
+    var acSavedRaw = window.localStorage.getItem(AC_STORE_KEY);
+    if (acSavedRaw){
+      var acSaved = JSON.parse(acSavedRaw);
+      if (acSaved && Array.isArray(acSaved.names)) acRemembered.names = acSaved.names.filter(function(v){ return typeof v === "string" && v.trim(); }).slice(0, 300);
+      if (acSaved && Array.isArray(acSaved.castes)) acRemembered.castes = acSaved.castes.filter(function(v){ return typeof v === "string" && v.trim(); }).slice(0, 300);
+    }
+  } catch (e) {}
+  function acNormalize(s){
+    return String(s || "")
+      .replace(/[ً-ٰٟ]/g, "")
+      .replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/ة/g, "ہ")
+      .replace(/ھ/g, "ہ").replace(/‌/g, "").replace(/ٰ/g, "ا")
+      .replace(/\s+/g, " ").trim();
+  }
+  function acRemember(kind, value){
+    var v = String(value || "").replace(/\s+/g, " ").trim();
+    if (v.length < 2) return;
+    var list = kind === "caste" ? acRemembered.castes : acRemembered.names;
+    var nv = acNormalize(v);
+    for (var i = list.length - 1; i >= 0; i--){
+      if (acNormalize(list[i]) === nv) list.splice(i, 1);
+    }
+    list.unshift(v);
+    if (list.length > 300) list.length = 300;
+    try { window.localStorage.setItem(AC_STORE_KEY, JSON.stringify(acRemembered)); } catch (e) {}
+  }
+  function acSuggestions(kind, query){
+    var q = acNormalize(query);
+    if (!q) return [];
+    var parts = q.split(" ");
+    var last = parts[parts.length - 1];
+    var prefix = parts.slice(0, -1).join(" ");
+    var pool = [];
+    var seen = {};
+    function addPool(values, remembered){
+      values.forEach(function(v){
+        var nv = acNormalize(v);
+        if (!nv || seen[nv]) return;
+        seen[nv] = true;
+        pool.push({ value: v, norm: nv, remembered: remembered });
+      });
+    }
+    if (kind === "caste"){
+      addPool(acRemembered.castes, true);
+      addPool(BUILTIN_CASTES, false);
+    } else {
+      addPool(acRemembered.names, true);
+      addPool(BUILTIN_FULL_NAMES, false);
+      addPool(BUILTIN_NAMES, false);
+    }
+    var out = [];
+    pool.forEach(function(item){
+      var score = -1, value = item.value;
+      if (item.norm === q) return;
+      if (item.norm.indexOf(q) === 0) score = 0;
+      else if (prefix && item.norm.indexOf(last) === 0 && item.norm !== last){
+        score = 1; value = prefix + " " + item.value;
+      } else if (item.norm.split(" ").some(function(w){ return w.indexOf(last) === 0 && w !== last; })) score = 2;
+      else if (item.norm.indexOf(q) !== -1) score = 3;
+      if (score === -1) return;
+      out.push({ value: value, score: score, remembered: item.remembered, len: value.length });
+    });
+    out.sort(function(a, b){
+      if (a.score !== b.score) return a.score - b.score;
+      if (a.remembered !== b.remembered) return a.remembered ? -1 : 1;
+      return a.len - b.len;
+    });
+    /* ایک ہی تجویز دو بار نہ آئے */
+    var uniq = {}, result = [];
+    out.forEach(function(o){
+      var k = acNormalize(o.value);
+      if (uniq[k] || result.length >= 10) return;
+      uniq[k] = true; result.push(o);
+    });
+    return result;
+  }
+  function acCloseAll(except){
+    sectionsEl.querySelectorAll(".ac-list").forEach(function(list){
+      if (list === except) return;
+      list.hidden = true;
+      var input = list.parentElement ? list.parentElement.querySelector("input[data-autocomplete]") : null;
+      if (input) input.setAttribute("aria-expanded", "false");
+    });
+  }
+  function acShow(input){
+    var kind = input.getAttribute("data-autocomplete");
+    if (!kind) return;
+    var field = input.closest(".field");
+    if (!field) return;
+    var list = field.querySelector(".ac-list");
+    if (!list){
+      list = document.createElement("div");
+      list.className = "ac-list";
+      list.setAttribute("role", "listbox");
+      list.setAttribute("aria-label", kind === "caste" ? "قوم کی تجاویز" : "نام کی تجاویز");
+      field.appendChild(list);
+    }
+    var suggestions = acSuggestions(kind, input.value);
+    if (!suggestions.length){
+      list.hidden = true;
+      input.setAttribute("aria-expanded", "false");
+      return;
+    }
+    acCloseAll(list);
+    closeRelationDropdowns(null);
+    list.innerHTML = suggestions.map(function(s, i){
+      return '<button type="button" role="option" data-ac-value="'+esc(s.value)+'" aria-selected="false">' +
+        '<span>'+esc(s.value)+'</span>' +
+        (s.remembered ? '<span class="ac-saved">محفوظ</span>' : '') +
+      '</button>';
+    }).join("");
+    list.hidden = false;
+    input.setAttribute("aria-expanded", "true");
+  }
+  function acPick(input, value){
+    input.value = value;
+    input.classList.remove("bad");
+    input.removeAttribute("aria-invalid");
+    var card = input.closest(".person");
+    if (card){
+      var secKey = card.getAttribute("data-sec");
+      var person = state[current][secKey][+card.getAttribute("data-idx")];
+      if (person){
+        person[input.getAttribute("data-field")] = value;
+        /* خالی خانوں کی اطلاع آئی ہوئی ہو تو تجویز بھرنے پر بھی تازہ ہو جائے */
+        var saveHint = card.querySelector("[data-save-hint]");
+        if (saveHint && saveHint.textContent && isSavableSection(secKey)){
+          var stillEmpty = markEmptyFields(card, person);
+          if (stillEmpty.length){
+            var secDef = TABS[current].sections.filter(function(s){ return s.key === secKey; })[0];
+            saveHint.textContent = (secDef ? secDef.person + " کے " : "") + emptyFieldsMessage(stillEmpty);
+          } else if (!(person.cnic.trim() && cnicHintState(person).bad)){
+            saveHint.textContent = "";
+          }
+        }
+      }
+    }
+    acRemember(input.getAttribute("data-autocomplete"), value);
+    acCloseAll(null);
+    renderPreview();
+    input.focus();
+    try { input.setSelectionRange(input.value.length, input.value.length); } catch (e) {}
+  }
+
+  function cnicHintState(person){
+    var d = person.cnic.replace(/\D/g,"");
+    if (d.length === 0 || d.length === 13) return { bad:false, cls:"", html:"" };
+    return { bad:true, cls:"", html:"شناختی کارڈ نمبر ۱۳ ہندسوں کا ہونا چاہیے" };
+  }
+  function syncCardCnic(card, person){
+    var hintState = cnicHintState(person);
+    var input = card.querySelector('input[data-field="cnic"]');
+    if (input) input.classList.toggle("bad", hintState.bad);
+    var hint = card.querySelector("[data-hint]");
+    if (hint){ hint.className = "hint" + hintState.cls; hint.innerHTML = hintState.html; }
+    syncCardRelation(card, person);
+  }
+
+  function blankLand(){ return { place:"", tehsil:"", zila:"", saal:"", khewat:"", khatoni:"", murabba:"", khasra:"", salim:"", kanal:"", marla:"", sqft:"", maliyat:"", faisla:"", maqsad:"" }; }
+  var state = {};
+  Object.keys(TABS).forEach(function(t){
+    state[t] = { land: blankLand() };
+    TABS[t].sections.forEach(function(s){ state[t][s.key] = [blank()]; });
+  });
+
+  var current = "bay";
+  var sectionsEl = document.getElementById("sections");
+  var landWrap = document.getElementById("landWrap");
+  var previewTitle = document.getElementById("previewTitle");
+  var previewBody = document.getElementById("previewBody");
+  var warnEl = document.getElementById("warn");
+  var clearBtn = document.getElementById("clearBtn");
+  var clearArmed = false, clearTimer = null;
+
+  var urduNum = ["۰","۱","۲","۳","۴","۵","۶","۷","۸","۹"];
+  function toUrdu(n){ return String(n).replace(/[0-9]/g, function(d){ return urduNum[+d]; }); }
+
+  function esc(s){
+    return String(s).replace(/[&<>"']/g, function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+
+  function formatCnic(digits){
+    digits = digits.replace(/\D/g,"").slice(0,13);
+    if (digits.length > 12) return digits.slice(0,5)+"-"+digits.slice(5,12)+"-"+digits.slice(12);
+    if (digits.length > 5)  return digits.slice(0,5)+"-"+digits.slice(5);
+    return digits;
+  }
+
+  var plusSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var trashSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2m3 0-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>';
+  var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+  var pencilSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+
+  function rakbaFieldHtml(sec, person, idx, idBase){
+    /* دائیں سے بائیں: کنال، بیچ میں مرلہ، مربع فٹ — ہر خانے کے اوپر اس کی ہیڈنگ */
+    return '<div class="field field-rakba">'+(isSavableSection(sec.key) ? "" : '<label>رقبے کی تفصیل — '+esc(sec.person)+'</label>') +
+      '<div class="rakba-grid">' +
+        '<div class="rakba-cell"><label for="'+idBase+'-kanal">کنال</label>' +
+          '<input id="'+idBase+'-kanal" data-field="kanal" class="num" type="text" inputmode="numeric" placeholder="کنال" aria-label="رقبہ کنال — '+esc(sec.person)+' نمبر '+toUrdu(idx+1)+'" value="'+esc(person.kanal)+'" autocomplete="off"></div>' +
+        '<div class="rakba-cell"><label for="'+idBase+'-marla">مرلہ</label>' +
+          '<input id="'+idBase+'-marla" data-field="marla" class="num" type="text" inputmode="numeric" placeholder="مرلہ" aria-label="رقبہ مرلہ — '+esc(sec.person)+' نمبر '+toUrdu(idx+1)+'" value="'+esc(person.marla)+'" autocomplete="off"></div>' +
+        '<div class="rakba-cell"><label for="'+idBase+'-sqft">مربع فٹ</label>' +
+          '<input id="'+idBase+'-sqft" data-field="sqft" class="num" type="text" inputmode="numeric" placeholder="مربع فٹ" aria-label="رقبہ مربع فٹ — '+esc(sec.person)+' نمبر '+toUrdu(idx+1)+'" value="'+esc(person.sqft || "")+'" autocomplete="off"></div>' +
+      '</div></div>';
+  }
+
+  function personHtml(sec, person, idx, total){
+    var idBase = sec.key + "-" + idx;
+    var hintState = cnicHintState(person);
+    var nameHtml = '<div class="field field-name"><label for="'+idBase+'-name">نام '+esc(sec.person)+'</label>' +
+      '<input id="'+idBase+'-name" data-field="name" data-autocomplete="name" type="text" placeholder="نام لکھیں" value="'+esc(person.name)+'" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"></div>';
+    var relationHtml = '<div class="field field-relation"><label>رشتہ</label>' +
+      relationDropdownHtml(person) + '</div>';
+    var parentageHtml = '<div class="field field-parentage"><label for="'+idBase+'-parentage" data-parentage-label>'+esc(relationParentageLabel(person))+'</label>' +
+      '<input id="'+idBase+'-parentage" data-field="parentage" data-autocomplete="name" type="text" aria-label="'+esc(fixRelation(person))+'" placeholder="'+esc(relationPlaceholder(person))+'" value="'+esc(person.parentage)+'" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"></div>';
+    var casteHtml = '<div class="field field-caste"><label for="'+idBase+'-caste">قوم</label>' +
+      '<input id="'+idBase+'-caste" data-field="caste" data-autocomplete="caste" type="text" placeholder="قوم لکھیں" value="'+esc(person.caste)+'" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false"></div>';
+    var cnicHtml = '<div class="field field-cnic"><label for="'+idBase+'-cnic">شناختی کارڈ نمبر</label>' +
+      '<input id="'+idBase+'-cnic" data-field="cnic" class="cnic'+(hintState.bad?" bad":"")+'" type="text" inputmode="numeric" placeholder="00000-0000000-0" value="'+esc(person.cnic)+'" autocomplete="off">' +
+      '<span class="hint'+hintState.cls+'" data-hint>'+hintState.html+'</span></div>';
+    var rakbaHtml = rakbaFieldHtml(sec, person, idx, idBase);
+    /* ایک ہی لائن، دائیں سے بائیں: ۱ نام، ۲ سکرولنگ رشتہ ٹیب، ۳ والد کا نام،
+       ۴ قوم، ۵ شناختی کارڈ نمبر — اس کے نیچے رقبہ (کنال، مرلہ، مربع فٹ)۔
+       ٹیب کی ترتیب بھی یہی چلتی ہے۔ */
+    var fieldsHtml = nameHtml + relationHtml + parentageHtml + casteHtml + cnicHtml + rakbaHtml;
+    return '' +
+    '<div class="person" data-sec="'+sec.key+'" data-idx="'+idx+'">' +
+      '<div class="person-top">' +
+        '<span class="person-title">'+esc(sec.person)+' نمبر '+toUrdu(idx+1)+'</span>' +
+        '<button type="button" class="remove" data-remove="'+sec.key+':'+idx+'" '+(total<=1?"disabled":"")+' aria-label="'+esc(sec.person)+' نمبر '+toUrdu(idx+1)+' حذف کریں">'+trashSvg+'حذف کریں</button>' +
+      '</div>' +
+      '<div class="fields">' + fieldsHtml + '</div>' +
+      (isSavableSection(sec.key) ?
+      '<div class="person-actions">' +
+        '<button type="button" class="save-btn" data-save-person="'+sec.key+':'+idx+'">'+checkSvg+esc(sec.person)+' محفوظ کریں</button>' +
+        '<span class="save-hint" data-save-hint role="alert"></span>' +
+      '</div>' : '') +
+    '</div>';
+  }
+
+  /* محفوظ فریق کی سلائیڈ — شجرہ نسب کے محفوظ وارثان والا ہی ڈیزائن:
+     لمبی گول پٹی، دائیں طرف نام، ساتھ سبز گولی (فریق)، پھر تفصیل،
+     بائیں سرے پر پنسل (ترمیم) اور کچرا دان (حذف) کے آئیکن بٹن */
+  /* محفوظ سلائیڈ میں رقبہ سارا انگریزی میں اسی طرح لکھا آئے گا:
+     کنال کے ہندسے + K، ڈیش، مرلے کے ہندسے + M، ڈیش، مربع فٹ کے ہندسے + SQFT
+     مثال: 4K-4M-52SQFT */
+  function rakbaCodeText(person){
+    var sqft = person.sqft || "";
+    if (!person.kanal && !person.marla && !sqft) return "";
+    return (person.kanal || "0") + "K-" + (person.marla || "0") + "M-" + (sqft || "0") + "SQFT";
+  }
+  /* کل رقبہ خود جمع: اس سیکشن کے سارے فریقوں (محفوظ + ابھی لکھا جا رہا) کا رقبہ اکٹھا۔
+     رول: ۲۷۲ مربع فٹ = ۱ مرلہ، ۲۰ مرلہ = ۱ کنال — جمع اسی حساب سے کنال/مرلہ/مربع فٹ میں بدل جاتا ہے۔
+     اوپر والا کل رقبہ بھی نیچے محفوظ سلائیڈ والے رقبے کی طرح انگریزی کوڈ میں لکھا آئے گا:
+     کنال کے ہندسے + K، ڈیش، مرلے کے ہندسے + M، ڈیش، مربع فٹ کے ہندسے + SQFT
+     مثال: کل رقبہ: 4K-4M-52SQFT */
+  function sectionRakbaTotalCode(people){
+    var entered = false, totalSqft = 0;
+    people.forEach(function(p){
+      if (p.kanal !== "" || p.marla !== "" || (p.sqft || "") !== "") entered = true;
+      totalSqft += ((parseInt(p.kanal, 10) || 0) * 20 + (parseInt(p.marla, 10) || 0)) * 272 +
+                   (parseInt(p.sqft, 10) || 0);
+    });
+    if (!entered) return "";
+    var kanal = Math.floor(totalSqft / (20 * 272));
+    var rest = totalSqft % (20 * 272);
+    var marla = Math.floor(rest / 272);
+    var sqft = rest % 272;
+    return "کل رقبہ: " + kanal + "K-" + marla + "M-" + sqft + "SQFT";
+  }
+  /* کل رقبے کا کوڈ بائیں سے دائیں ہی نظر آئے، اردو عبارت کے بیچ میں الٹا نہ ہو */
+  function rakbaSumHtml(text){
+    return esc(text).replace(/(\d+K-\d+M-\d+SQFT)/g, '<span class="rakba-code">$1</span>');
+  }
+  /* رقبہ لکھتے ہی اوپر محفوظ فریقوں کے آگے والا کل رقبہ اسی وقت تازہ ہو جائے، فارم دوبارہ نہ بنے */
+  function syncRakbaSum(secKey){
+    var wrap = sectionsEl.querySelector('[data-saved-wrap="'+secKey+'"]');
+    if (!wrap) return;
+    var sumEl = wrap.querySelector("[data-rakba-sum]");
+    var text = sectionRakbaTotalCode(state[current][secKey]);
+    if (sumEl){ sumEl.innerHTML = rakbaSumHtml(text); sumEl.hidden = !text; }
+    wrap.hidden = !(wrap.querySelector(".saved-slide") || text);
+  }
+  /* ---------- بائع کا کل رقبہ = مشتری کا کل رقبہ، تب ہی آگے ----------
+     بیع میں دونوں طرف رقبہ لکھا ہو اور کل برابر نہ ہو تو جس اکائی
+     (کنال، مرلہ یا مربع فٹ) میں فرق ہے، اسی اکائی کے ٹیب بائع اور مشتری
+     خانوں پر سرخ رنگ نہیں لگتا، صرف تحریری تنبیہ آتی ہے،
+     اور عبارت نقل کرنا / فیصلہ صفحہ ڈاؤن لوڈ کرنا آگے نہیں بڑھتا۔
+     کل برابر ہوتے ہی دونوں بٹن دوبارہ چل پڑتے ہیں۔
+     ایک طرف رقبہ ابھی لکھا ہی نہ ہو تو کوئی تنبیہ نہیں آتی۔ */
+  function sectionRakbaSqft(people){
+    var entered = false, totalSqft = 0;
+    people.forEach(function(p){
+      if (p.kanal !== "" || p.marla !== "" || (p.sqft || "") !== "") entered = true;
+      totalSqft += ((parseInt(p.kanal, 10) || 0) * 20 + (parseInt(p.marla, 10) || 0)) * 272 +
+                   (parseInt(p.sqft, 10) || 0);
+    });
+    return { entered: entered, totalSqft: totalSqft };
+  }
+  function rakbaParts(totalSqft){
+    var kanal = Math.floor(totalSqft / (20 * 272));
+    var rest = totalSqft % (20 * 272);
+    return { kanal: kanal, marla: Math.floor(rest / 272), sqft: rest % 272 };
+  }
+  function rakbaCodeFromSqft(totalSqft){
+    var p = rakbaParts(totalSqft);
+    return p.kanal + "K-" + p.marla + "M-" + p.sqft + "SQFT";
+  }
+  function bayRakbaCheck(){
+    if (current !== "bay") return null;
+    var baya = sectionRakbaSqft(state.bay.baya);
+    var mushtari = sectionRakbaSqft(state.bay.mushtari);
+    if (!baya.entered || !mushtari.entered) return { mismatch: false };
+    var bp = rakbaParts(baya.totalSqft), mp = rakbaParts(mushtari.totalSqft);
+    var diffUnits = ["kanal", "marla", "sqft"].filter(function(u){ return bp[u] !== mp[u]; });
+    return {
+      mismatch: baya.totalSqft !== mushtari.totalSqft,
+      bayaCode: rakbaCodeFromSqft(baya.totalSqft),
+      mushtariCode: rakbaCodeFromSqft(mushtari.totalSqft),
+      diffCode: rakbaCodeFromSqft(Math.abs(baya.totalSqft - mushtari.totalSqft)),
+      diffUnits: diffUnits
+    };
+  }
+  /* ---------- کھیوٹ نمبر اور مالیت مکمل، تب ہی آگے ----------
+     کھیوٹ نمبر یا مالیت خالی/نامکمل ہو تو عبارت نقل کرنا اور فیصلہ صفحہ
+     ڈاؤن لوڈ کرنا آگے نہیں بڑھتا؛ نامکمل خانے پر سرخ رنگ نہیں لگتا۔
+     رجسٹری کا فیصلہ اس جانچ میں شامل نہیں: وہ خالی ہو تو بھی آگے جائے گا
+     اور فیصلے میں لکھا ہوا نہیں آئے گا۔ */
+  function requiredLandMissing(){
+    var land = state[current].land, missing = [];
+    if (!land.khewat.trim()) missing.push({ key:"khewat", label:"کھیوٹ نمبر" });
+    var maliyatDigits = land.maliyat.replace(/[^0-9]/g, "");
+    if (!maliyatDigits || Number(maliyatDigits) <= 0) missing.push({ key:"maliyat", label:"مالیت" });
+    return missing;
+  }
+  function applyBayRakbaCheck(){
+    var check = bayRakbaCheck() || { mismatch:false };
+    check.missing = requiredLandMissing();
+    /* پرانے نشان پہلے صاف کریں */
+    sectionsEl.querySelectorAll(".rakba-mismatch").forEach(function(el){
+      el.classList.remove("rakba-mismatch");
+      if (el.getAttribute && el.getAttribute("data-rakba-mismatch")){
+        el.removeAttribute("data-rakba-mismatch");
+        el.removeAttribute("aria-invalid");
+      }
+    });
+    landWrap.querySelectorAll(".required-missing").forEach(function(el){
+      el.classList.remove("required-missing");
+      el.removeAttribute("aria-invalid");
+    });
+    landWrap.querySelectorAll(".required-missing-field").forEach(function(el){
+      el.classList.remove("required-missing-field");
+    });
+    check.missing.forEach(function(item){
+      var input = landWrap.querySelector('[data-land="'+item.key+'"]');
+      if (!input) return;
+      input.classList.add("required-missing");
+      input.setAttribute("aria-invalid", "true");
+      var field = input.closest(".field");
+      if (field) field.classList.add("required-missing-field");
+    });
+    var copyBtn = document.getElementById("copyBtn");
+    var downloadBtn = document.getElementById("faislaDownload");
+    var faislaCopy = document.getElementById("faislaCopyBtn");
+    /* عبارت نقل، تحریر کاپی اور فیصلہ صفحہ ڈاؤن لوڈ ہمیشہ کام کریں گے —
+       کھیوٹ/مالیت نامکمل ہو یا رقبے میں فرق ہو تو صرف تنبیہ آئے گی، بٹن بند نہیں ہوں گے */
+    if (copyBtn) copyBtn.disabled = false;
+    if (downloadBtn) downloadBtn.disabled = false;
+    if (faislaCopy) faislaCopy.disabled = false;
+    if (!check.mismatch) return check;
+    ["baya", "mushtari"].forEach(function(secKey){
+      var section = sectionsEl.querySelector('[data-section="'+secKey+'"]');
+      if (!section) return;
+      var sumEl = section.querySelector("[data-rakba-sum]");
+      if (sumEl) sumEl.classList.add("rakba-mismatch");
+      state.bay[secKey].forEach(function(p, idx){
+        if (p.saved){
+          var slide = section.querySelector('[data-saved-person="'+secKey+':'+idx+'"]');
+          if (slide) slide.classList.add("rakba-mismatch");
+          return;
+        }
+        /* خالی نیا فارم نشان زد نہیں ہوتا — صرف جس میں رقبہ لکھا ہے */
+        if (p.kanal === "" && p.marla === "" && (p.sqft || "") === "") return;
+        var card = section.querySelector('[data-sec="'+secKey+'"][data-idx="'+idx+'"]');
+        if (!card) return;
+        check.diffUnits.forEach(function(unit){
+          var input = card.querySelector('input[data-field="'+unit+'"]');
+          if (!input) return;
+          input.classList.add("rakba-mismatch");
+          input.setAttribute("data-rakba-mismatch", "1");
+          input.setAttribute("aria-invalid", "true");
+          var cell = input.closest(".rakba-cell");
+          if (cell) cell.classList.add("rakba-mismatch");
+        });
+      });
+    });
+    return check;
+  }
+  function savedPersonSlideHtml(sec, person, idx){
+    var parts = [];
+    if (person.parentage.trim()) parts.push(relationWord(person) + " " + person.parentage.trim());
+    if (person.caste.trim())     parts.push("قوم " + person.caste.trim());
+    if (person.cnic.trim())      parts.push("شناختی کارڈ نمبر " + person.cnic.trim());
+    var rk = rakbaCodeText(person);
+    if (rk) parts.push("رقبہ " + rk);
+    var detail = esc(parts.join(" · "))
+      .replace(/(\d{5}-\d{7}-\d|\d{5}-\d{1,7})/g, '<span class="cnic-num">$1</span>')
+      .replace(/(\d+K-\d+M-\d+SQFT)/g, '<span class="rakba-code">$1</span>');
+    return '' +
+    '<div class="saved-slide" data-saved-person="'+sec.key+':'+idx+'">' +
+      '<div class="saved-slide-main">' +
+        '<span class="saved-slide-name">'+esc(person.name.trim())+'</span>' +
+        '<span class="saved-slide-pill">'+esc(sec.person)+' نمبر '+toUrdu(idx+1)+'</span>' +
+        (detail ? '<span class="saved-slide-detail">'+detail+'</span>' : '') +
+      '</div>' +
+      '<div class="saved-slide-actions">' +
+        '<button type="button" class="slide-edit" data-edit-person="'+sec.key+':'+idx+'" title="ترمیم کریں" aria-label="'+esc(sec.person)+' نمبر '+toUrdu(idx+1)+' کی ترمیم کریں">'+pencilSvg+'</button>' +
+        '<button type="button" class="slide-delete" data-delete-person="'+sec.key+':'+idx+'" title="حذف کریں" aria-label="'+esc(sec.person)+' نمبر '+toUrdu(idx+1)+' حذف کریں">'+trashSvg+'</button>' +
+      '</div>' +
+    '</div>';
+  }
+
+  function render(focusKey){
+    var tab = TABS[current];
+    sectionsEl.className = "sections";
+    sectionsEl.innerHTML = tab.sections.map(function(sec){
+      var people = state[current][sec.key];
+      var formsHtml, savedHtml = "", count = people.length;
+      if (isSavableSection(sec.key)){
+        /* غیر محفوظ فریق کا فارم اوپر، محفوظ فریقوں کی چھوٹی سلائیڈیں اسی سیکشن میں نیچے */
+        formsHtml = people.map(function(p,i){
+          return p.saved ? "" : personHtml(sec,p,i,people.length);
+        }).join("");
+        var slides = people.map(function(p,i){
+          return p.saved ? savedPersonSlideHtml(sec,p,i) : "";
+        }).join("");
+        /* محفوظ فریقوں کے اوپر، محفوظ فریق کے آگے کل رقبہ اسی انگریزی کوڈ میں
+           جیسے نیچے سلائیڈ میں لکھا آتا ہے (مثلاً 4K-4M-52SQFT) —
+           رقبہ لکھتے ہی ساتھ ساتھ خود جمع ہوتا رہے گا، محفوظ ہونے سے پہلے بھی */
+        var totalCode = sectionRakbaTotalCode(people);
+        savedHtml = '<div class="saved-slides" data-saved-wrap="'+sec.key+'" aria-label="محفوظ '+esc(sec.person)+'"' +
+            ((slides || totalCode) ? '' : ' hidden') + '>' +
+          '<div class="saved-slides-head">' +
+            '<span class="saved-slides-title"'+(slides ? '' : ' hidden')+'>محفوظ '+esc(sec.person)+'</span>' +
+            '<span class="rakba-sum" data-rakba-sum="'+sec.key+'" aria-live="polite"'+(totalCode ? '' : ' hidden')+'>'+rakbaSumHtml(totalCode)+'</span>' +
+          '</div>' + slides + '</div>';
+        count = Math.max(1, people.filter(function(p){ return p.saved || personHasData(p); }).length);
+      } else {
+        formsHtml = people.map(function(p,i){ return personHtml(sec,p,i,people.length); }).join("");
+      }
+      return '' +
+      /* چاروں ٹیبوں کے تمام فریقوں کو compact-party کلاس: سائز، الائنمنٹ، ترتیب اور سارے اصول بالکل ایک جیسے */
+      '<section class="section'+(isSavableSection(sec.key) ? ' compact-party' : '')+'" data-section="'+sec.key+'" aria-label="'+esc(sec.title)+'">' +
+        '<div class="section-head"><h2>'+esc(sec.title)+'</h2>' +
+          '<span class="count" data-count="'+sec.key+'">کل: '+toUrdu(count)+'</span></div>' +
+        (formsHtml ? '<div class="people">' + formsHtml + '</div>' : '') +
+        savedHtml +
+        '<button type="button" class="add-btn" data-add="'+sec.key+'">'+plusSvg+esc(sec.add)+'</button>' +
+      '</section>';
+    }).join("");
+
+    renderLand();
+    /* بیع میں مشتری بائع کے بالکل نیچے آئے گا، زمین و رقبہ کی تفصیل اس کے بعد */
+    if (current === "bay") {
+      sectionsEl.appendChild(landWrap);
+    } else if (sectionsEl.children.length > 1) {
+      /* باقی ٹیبوں میں رقبے کی تفصیل دینے والے کے بالکل نیچے، لینے والے سے پہلے */
+      sectionsEl.insertBefore(landWrap, sectionsEl.children[1]);
+    } else {
+      sectionsEl.appendChild(landWrap);
+    }
+    previewTitle.textContent = "تیار شدہ عبارت — " + tab.label;
+    renderPreview();
+
+    if (focusKey){
+      var el = sectionsEl.querySelector('[data-sec="'+focusKey+'"] input[data-field="name"]');
+      var cards = sectionsEl.querySelectorAll('[data-sec="'+focusKey+'"]');
+      if (cards.length) el = cards[cards.length-1].querySelector('input[data-field="name"]');
+      if (el){ el.focus(); el.scrollIntoView({block:"center", behavior:"smooth"}); }
+    }
+  }
+
+
+  function rakbaText(land){
+    var sqft = land.sqft || "";
+    if (!land.kanal && !land.marla && !sqft) return "";
+    /* رقبے کی تفصیل ہمیشہ کنال، مرلہ اور مربع فٹ — تینوں اکائیوں میں */
+    return toUrdu(land.kanal || "0") + " کنال " +
+           toUrdu(land.marla || "0") + " مرلہ " +
+           toUrdu(sqft || "0") + " مربع فٹ";
+  }
+  function rakbaTotalText(land){
+    var sqft = land.sqft || "";
+    if (land.kanal === "" && land.marla === "" && sqft === "") return "";
+    var totalMarla = (parseInt(land.kanal || "0", 10) * 20) + parseInt(land.marla || "0", 10);
+    /* ۱ مرلہ = 272.25 مربع فٹ */
+    var totalSqft = (totalMarla * 272.25) + parseInt(sqft || "0", 10);
+    var sqftTxt = (Math.round(totalSqft * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 });
+    return "کل رقبہ: " + rakbaText(land) + "  (کل " + toUrdu(totalMarla) + " مرلہ، " + toUrdu(sqftTxt) + " مربع فٹ)";
+  }
+
+  function renderLand(){
+    var land = state[current].land;
+    var isBay = current === "bay";
+    landWrap.innerHTML = '' +
+    '<section class="section" aria-label="زمین اور رقبہ کی تفصیل">' +
+      '<div class="section-head"><h2>زمین و رقبہ کی تفصیل</h2></div>' +
+      '<div class="people"><div class="person">' +
+      '<div class="fields">' +
+        '<div class="field"><label for="land-place">بمقام / واقع (موضع یا جگہ کا نام)</label>' +
+          '<input id="land-place" data-land="place" type="text" placeholder="موضع یا جگہ کا نام لکھیں" value="'+esc(land.place)+'" autocomplete="off"></div>' +
+        '<div class="field"><label for="land-tehsil">تحصیل</label>' +
+          '<input id="land-tehsil" data-land="tehsil" type="text" placeholder="تحصیل کا نام لکھیں" value="'+esc(land.tehsil)+'" autocomplete="off"></div>' +
+        '<div class="field"><label for="land-zila">ضلع</label>' +
+          '<input id="land-zila" data-land="zila" type="text" placeholder="ضلع کا نام لکھیں" value="'+esc(land.zila)+'" autocomplete="off"></div>' +
+        '<div class="field"><label for="land-saal">نقل رجسٹر حقدارانِ زمین — سال</label>' +
+          '<input id="land-saal" data-land="saal" class="num" type="text" placeholder="مثال: 2000-2001" value="'+esc(land.saal)+'" autocomplete="off"></div>' +
+        '<div class="field"><label for="land-khewat">کھیوٹ نمبر</label>' +
+          '<input id="land-khewat" data-land="khewat" class="num" type="text" inputmode="numeric" placeholder="کھیوٹ نمبر لکھیں (لازمی)" aria-required="true" value="'+esc(land.khewat)+'" autocomplete="off"></div>' +
+        '<div class="field"><label for="land-khatoni">کھتونی نمبر</label>' +
+          /* کھتونی نمبر میں اردو لکھنے کی اجازت ہے، جیسے: ۱۴۱ تا ۱۵۰ — کوئی الگ ٹیب نہیں */
+          '<input id="land-khatoni" data-land="khatoni" type="text" dir="rtl" lang="ur" placeholder="مثال: ۱۴۱ تا ۱۵۰" value="'+esc(land.khatoni)+'" autocomplete="off"></div>' +
+        /* سالم کھاتہ اور رقبے کی تفصیل اوپر، مربع نمبر اور خسرہ نمبر نیچے — سالم کھاتہ right طرف، رقبے والی ٹیبل (کنال، مرلہ، مربع فٹ) left طرف */
+        '<div class="field"><label for="land-salim">سالم کھاتہ</label>' +
+          '<select id="land-salim" data-land="salim">' +
+            '<option value=""'+(land.salim===""?" selected":"")+'>منتخب کریں</option>' +
+            '<option value="سالم کھاتہ"'+(land.salim==="سالم کھاتہ"?" selected":"")+'>سالم کھاتہ</option>' +
+            '<option value="غیر سالم (جزوی) کھاتہ"'+(land.salim==="غیر سالم (جزوی) کھاتہ"?" selected":"")+'>غیر سالم (جزوی) کھاتہ</option>' +
+          '</select></div>' +
+        '<div class="field field-land-rakba">' +
+          /* تینوں ٹیب سینٹر میں، دائیں سے بائیں: پہلے مربع فٹ، پھر مرلہ، پھر کنال — ہر خانے کے اوپر اس کی ہیڈنگ */
+          '<div class="rakba-grid">' +
+            '<div class="rakba-cell"><label for="land-kanal">کنال</label>' +
+              '<input id="land-kanal" data-land="kanal" class="num" type="text" inputmode="numeric" placeholder="کنال" aria-label="رقبہ کنال" value="'+esc(land.kanal)+'" autocomplete="off"></div>' +
+            '<div class="rakba-cell"><label for="land-marla">مرلہ</label>' +
+              '<input id="land-marla" data-land="marla" class="num" type="text" inputmode="numeric" placeholder="مرلہ" aria-label="رقبہ مرلہ" value="'+esc(land.marla)+'" autocomplete="off"></div>' +
+            '<div class="rakba-cell"><label for="land-sqft">مربع فٹ</label>' +
+              '<input id="land-sqft" data-land="sqft" class="num" type="text" inputmode="numeric" placeholder="مربع فٹ" aria-label="رقبہ مربع فٹ" value="'+esc(land.sqft)+'" autocomplete="off"></div>' +
+          '</div></div>' +
+        /* مربع نمبر اور خسرہ نمبر مالیت والی لائن میں، مالیت کے دائیں طرف */
+        '<div class="land-row-break" aria-hidden="true"></div>' +
+        '<div class="field"><label for="land-murabba">مربع نمبر</label>' +
+          '<input id="land-murabba" data-land="murabba" class="num" type="text" placeholder="مربع نمبر لکھیں" value="'+esc(land.murabba)+'" autocomplete="off"></div>' +
+        '<div class="field"><label for="land-khasra">خسرہ نمبر</label>' +
+          '<input id="land-khasra" data-land="khasra" class="num" type="text" placeholder="خسرہ نمبر لکھیں" value="'+esc(land.khasra)+'" autocomplete="off"></div>' +
+        '<div class="field field-maliyat"><label for="land-maliyat">مالیت (روپے)</label>' +
+          '<input id="land-maliyat" data-land="maliyat" class="num" type="text" inputmode="numeric" placeholder="مالیت لکھیں (لازمی)" aria-required="true" value="'+esc(land.maliyat)+'" autocomplete="off"></div>' +
+        (isBay ?
+        '<div class="field field-faisla"><label for="land-faisla">رجسٹری کا فیصلہ (روپے)</label>' +
+          '<input id="land-faisla" data-land="faisla" class="num" type="text" inputmode="numeric" placeholder="خالی چھوڑ سکتے ہیں" value="'+esc(land.faisla)+'" autocomplete="off"></div>'
+        : '') +
+        (current === "waqf" ?
+        '<div class="field"><label for="land-maqsad">وقف کا مقصد</label>' +
+          '<input id="land-maqsad" data-land="maqsad" type="text" placeholder="مثال: مسجد، مدرسہ، قبرستان، فلاحی کام" value="'+esc(land.maqsad)+'" autocomplete="off"></div>'
+        : '') +
+      '</div>' +
+      '<span class="rakba-total" id="rakbaTotal">'+esc(rakbaTotalText(land))+'</span>' +
+      '</div></div>' +
+    '</section>';
+  }
+
+  function landLine(){
+    var land = state[current].land, parts = [];
+    if (land.place.trim()) parts.push("بمقام / واقع " + land.place.trim());
+    if (land.tehsil.trim()) parts.push("تحصیل " + land.tehsil.trim());
+    if (land.zila.trim()) parts.push("ضلع " + land.zila.trim());
+    if (land.saal.trim()) parts.push("رجسٹر حقدارانِ زمین سال " + land.saal.trim());
+    if (land.khewat.trim())  parts.push("کھیوٹ نمبر " + land.khewat.trim());
+    if (land.khatoni.trim()) parts.push("کھتونی نمبر " + land.khatoni.trim());
+    if (land.murabba.trim()) parts.push("مربع نمبر " + land.murabba.trim());
+    if (land.khasra.trim())  parts.push("خسرہ نمبر " + land.khasra.trim());
+    var rakba = rakbaText(land);
+    if (rakba) parts.push("رقبہ " + rakba);
+    if (land.salim)          parts.push(land.salim);
+    if (land.maliyat.trim()) parts.push("مالیت " + land.maliyat.trim() + " روپے");
+    if (current === "bay" && land.faisla.trim()) parts.push("رجسٹری کا فیصلہ " + land.faisla.trim() + " روپے");
+    if (current === "waqf" && land.maqsad.trim()) parts.push("وقف کا مقصد: " + land.maqsad.trim());
+    return parts.join("، ");
+  }
+
+  function personLine(secKey, p){
+    var parts = [];
+    if (p.name.trim())      parts.push(p.name.trim());
+    if (secKey === "waqif"){ var wrk = rakbaText(p); if (wrk) parts.push("رقبہ " + wrk); }
+    if (p.parentage.trim()) parts.push(relationWord(p) + " " + p.parentage.trim());
+    if (p.caste.trim())     parts.push("قوم " + p.caste.trim());
+    if (p.cnic.trim())      parts.push("شناختی کارڈ نمبر " + p.cnic.trim());
+    if (secKey !== "waqif"){ var rk = rakbaText(p); if (rk) parts.push("رقبہ " + rk); }
+    return parts.join("، ");
+  }
+
+  function previewLines(){
+    var tab = TABS[current], lines = [];
+    tab.sections.forEach(function(sec, secIdx){
+      state[current][sec.key].forEach(function(p,i){
+        if (isBlankUnsavedPerson(sec.key, p)) return;
+        var line = personLine(sec.key, p);
+        lines.push({ who: sec.person + (state[current][sec.key].length > 1 ? " نمبر " + toUrdu(i+1) : ""), text: line });
+      });
+      /* عبارت میں بھی وہی ترتیب: بیع میں مشتری بائع کے بالکل نیچے، زمین و رقبہ اس کے بعد */
+      if (current === "bay" ? secIdx === tab.sections.length - 1 : secIdx === 0){
+        var ll = landLine();
+        if (ll) lines.push({ who: "زمین و رقبہ", text: ll });
+      }
+    });
+    return lines;
+  }
+
+  function renderPreview(){
+    var lines = previewLines();
+    var any = lines.some(function(l){ return l.text; });
+    if (!any){
+      previewBody.innerHTML = '<p class="row empty">اوپر نام، ولدیت/دختر/زوجہ/بیوہ، قوم اور شناختی کارڈ نمبر لکھیں — عبارت یہاں خود بخود تیار ہوتی جائے گی۔</p>';
+    } else {
+      previewBody.innerHTML = lines.map(function(l){
+        if (!l.text) return '<p class="row"><span class="who">'+esc(l.who)+':</span> <span class="empty">—</span></p>';
+        var safe = esc(l.text).replace(/(\d{5}-\d{7}-\d|\d{5}-\d{1,7})/g, '<span class="cnic-num">$1</span>');
+        return '<p class="row"><span class="who">'+esc(l.who)+':</span> '+safe+'</p>';
+      }).join("");
+    }
+    // duplicate CNIC warning across the whole tab
+    var seen = {}, dup = false;
+    TABS[current].sections.forEach(function(sec){
+      state[current][sec.key].forEach(function(p){
+        var d = p.cnic.replace(/\D/g,"");
+        if (d.length === 13){
+          if (seen[d]) dup = true; seen[d] = true;
+        }
+      });
+    });
+    renderFaisla();
+    /* بائع و مشتری کے کل رقبے کی جانچ: فرق ہو تو آگے بڑھنا بند (خانوں پر سرخ نہیں) */
+    var rakbaCheck = applyBayRakbaCheck();
+    var warnings = [];
+    if (rakbaCheck && rakbaCheck.missing && rakbaCheck.missing.length){
+      warnings.push("تنبیہ: " + rakbaCheck.missing.map(function(item){ return item.label; }).join(" اور ") +
+        " مکمل لکھیں۔" +
+        (current === "bay" ? " رجسٹری کا فیصلہ خالی چھوڑ سکتے ہیں؛ خالی ہو تو فیصلے میں نہیں آئے گا۔" : ""));
+    }
+    if (rakbaCheck && rakbaCheck.mismatch){
+      warnings.push("تنبیہ: بائع کا کل رقبہ " + rakbaCheck.bayaCode +
+        " اور مشتری کا کل رقبہ " + rakbaCheck.mushtariCode +
+        " برابر نہیں — فرق " + rakbaCheck.diffCode +
+        " ہے۔ دونوں کل رقبے برابر کر لیں۔");
+    }
+    if (dup) warnings.push("تنبیہ: ایک ہی شناختی کارڈ نمبر دو جگہ لکھا گیا ہے — براہ کرم چیک کر لیں۔");
+    warnEl.textContent = warnings.join(" ");
+    warnEl.className = "warn" + (warnings.length ? " show" : "");
+  }
+
+
+  var faislaSheet = document.getElementById("faislaSheet");
+  var faislaHead = document.getElementById("faislaHead");
+  /* تحریر ایڈٹ/سیو: سیو کی ہوئی تحریر ہر ٹیب کے لیے الگ محفوظ رہتی ہے،
+     اوپر خانے بدلنے سے سیو شدہ تحریر نہیں مٹتی؛ ایڈٹ کے دوران بھی تحریر دوبارہ نہیں بنتی */
+  var editedFaisla = {};
+  var faislaEditing = false;
+  var faislaEditBtn = document.getElementById("faislaEditBtn");
+  var faislaSaveBtn = document.getElementById("faislaSaveBtn");
+  var faislaCopyBtn = document.getElementById("faislaCopyBtn");
+  var faislaResetBtn = document.getElementById("faislaResetBtn");
+  /* بٹن دبانے پر کوئی رہنمائی/پیغام نہیں آتا — بٹن اپنی جگہ صرف آن/آف رنگ بدلتا ہے */
+  /* بٹن آن/آف: دبانے پر رنگ بدلتا ہے اور بٹن اپنی جگہ دبا ہوا رہتا ہے؛
+     دوبارہ دبانے پر پہلا رنگ واپس آ جاتا ہے */
+  function setBtnOn(btn, on){
+    if (!btn) return;
+    btn.classList.toggle("btn-on", !!on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  }
+  function toggleBtn(btn){
+    var on = !(btn && btn.classList.contains("btn-on"));
+    setBtnOn(btn, on);
+    return on;
+  }
+  function setFaislaEditing(on){
+    faislaEditing = on;
+    faislaSheet.contentEditable = on ? "true" : "false";
+    faislaSheet.classList.toggle("editing", on);
+    faislaSheet.setAttribute("aria-label", on ? "تحریر — ایڈٹ موڈ، یہاں لکھ کر بدل سکتے ہیں" : "تحریر");
+    /* ایڈٹ آن ہو تو ایڈٹ بٹن کا رنگ بدلا ہوا رہے؛ بند ہو تو پہلا رنگ واپس */
+    setBtnOn(faislaEditBtn, on);
+    if (on) setBtnOn(faislaSaveBtn, false);
+  }
+  function saveFaislaEdit(){
+    editedFaisla[current] = faislaSheet.innerHTML;
+    setFaislaEditing(false);
+  }
+
+  function valOrBlank(v){ return v && v.trim() ? esc(v.trim()) : '<span class="blank">۔۔۔۔۔۔</span>'; }
+  function namesOf(secKey){
+    var names = state[current][secKey]
+      .filter(function(p){ return !isBlankUnsavedPerson(secKey, p); })
+      .map(function(p){ return p.name.trim() || "۔۔۔۔۔۔"; });
+    return names.length ? names.join("، ") : "۔۔۔۔۔۔";
+  }
+  function personDeedLine(p, secKey){
+    var rk = rakbaText(p);
+    var rakbaPart = "، رقبہ <strong>" + (rk ? esc(rk) : '<span class="blank">۔۔۔۔۔۔</span>') + "</strong>";
+    return "<strong>" + valOrBlank(p.name) + "</strong>" +
+      (secKey === "waqif" ? rakbaPart : "") +
+      " " + relationWord(p) + " " + valOrBlank(p.parentage) +
+      "، قوم " + valOrBlank(p.caste) +
+      "، شناختی کارڈ نمبر " + (p.cnic.trim() ? '<span class="cnic-num">'+esc(p.cnic.trim())+'</span>' : '<span class="blank">۔۔۔۔۔۔</span>') +
+      (secKey === "waqif" ? "" : rakbaPart);
+  }
+
+  function renderFaisla(){
+    var tab = TABS[current], land = state[current].land;
+    var titles = { bay:"فیصلہ — بیع رجسٹری", hiba:"فیصلہ — ہبہ", tamleek:"فیصلہ — تملیک", waqf:"فیصلہ — وقف" };
+    faislaHead.textContent = "فیصلہ صفحہ — پیش منظر (" + tab.label + ")";
+    /* ایڈٹ چل رہا ہو یا اس ٹیب کی تحریر سیو ہو چکی ہو تو تحریر خود نہ بدلے */
+    if (faislaEditing) return;
+    if (editedFaisla[current]){ faislaSheet.innerHTML = editedFaisla[current]; return; }
+    var html = '<div class="f-top"><div class="f-bismillah">بسم اللہ الرحمٰن الرحیم</div>' +
+      '<h3>' + titles[current] + '</h3>' +
+      '<div class="f-sub">آج بمقام <strong>' + valOrBlank(land.place) + '</strong> — تاریخ: <span class="blank">۔۔۔۔۔۔۔۔۔۔</span></div></div>' +
+      '<p>آج بمقام <strong>' + valOrBlank(land.place) + '</strong>، فریقین حاضر آ کر، بلا جبر و اکراہ، بہوش و حواسِ خمسہ اور اپنی کامل رضامندی سے درج ذیل بیان و اقرار کرتے ہیں:</p>';
+
+    tab.sections.forEach(function(sec){
+      var listed = state[current][sec.key].filter(function(p){ return !isBlankUnsavedPerson(sec.key, p); });
+      if (!listed.length) listed = state[current][sec.key].slice(0, 1);
+      html += "<h4>" + esc(sec.title) + "</h4><ol>" +
+        listed.map(function(p){ return "<li>" + personDeedLine(p, sec.key) + "</li>"; }).join("") +
+        "</ol>";
+    });
+
+    var rakba = rakbaText(land);
+    html += "<h4>زمین و رقبہ کی تفصیل</h4><p>" +
+      "کھیوٹ نمبر: " + valOrBlank(land.khewat) +
+      "، کھتونی نمبر: " + valOrBlank(land.khatoni) +
+      /* مربع نمبر / خسرہ نمبر اوپر خانے میں خالی ہوں تو تحریر میں بالکل نہیں آئیں گے؛ بھریں تو آئیں گے */
+      (land.murabba.trim() ? "، مربع نمبر: " + esc(land.murabba.trim()) : "") +
+      (land.khasra.trim() ? "، خسرہ نمبر: " + esc(land.khasra.trim()) : "") +
+      "، رقبہ: <strong>" + (rakba ? esc(rakba) : '<span class="blank">۔۔۔۔۔۔</span>') + "</strong>" +
+      "، سالم کھاتہ: " + (land.salim ? esc(land.salim) : '<span class="blank">۔۔۔۔۔۔</span>') +
+      "</p><p>مالیت: <strong>" + valOrBlank(land.maliyat) + " روپے</strong>" +
+      /* رجسٹری کا فیصلہ خالی ہو تو فیصلے میں بالکل نہیں آئے گا؛ بھریں تو آئے گا */
+      (current === "bay" && land.faisla.trim() ? "، رجسٹری کا فیصلہ: <strong>" + esc(land.faisla.trim()) + " روپے</strong>" : "") +
+      (current === "waqf" ? "، وقف کا مقصد: <strong>" + valOrBlank(land.maqsad) + "</strong>" : "") +
+      "</p>";
+
+    var landRef = "رقبہ " + (rakba ? esc(rakba) : "۔۔۔۔۔۔") +
+      "، کھیوٹ نمبر " + (land.khewat.trim() ? esc(land.khewat.trim()) : "۔۔۔۔۔۔") +
+      "، کھتونی نمبر " + (land.khatoni.trim() ? esc(land.khatoni.trim()) : "۔۔۔۔۔۔") +
+      "، سالم کھاتہ " + (land.salim ? esc(land.salim) : "۔۔۔۔۔۔");
+    var placeTxt = land.place.trim() ? esc(land.place.trim()) : "۔۔۔۔۔۔";
+    var malTxt = land.maliyat.trim() ? esc(land.maliyat.trim()) : "۔۔۔۔۔۔";
+    var saalTxt = land.saal.trim() ? esc(land.saal.trim()) : "۔۔۔۔۔۔";
+    var tehsilTxt = land.tehsil.trim() ? esc(land.tehsil.trim()) : "۔۔۔۔۔۔";
+    var zilaTxt = land.zila.trim() ? esc(land.zila.trim()) : "۔۔۔۔۔۔";
+    var khewatTxt = land.khewat.trim() ? esc(land.khewat.trim()) : "۔۔۔";
+    var khatoniTxt = land.khatoni.trim() ? esc(land.khatoni.trim()) : "۔۔";
+    /* مربع نمبر / خسرہ نمبر اوپر خانے میں خالی ہوں تو تحریر میں غائب رہیں گے؛ بھریں تو لکھے آئیں گے */
+    var murabbaPart = land.murabba.trim() ? "، مربع نمبر <strong>" + esc(land.murabba.trim()) + "</strong>" : "";
+    var khasraPart = land.khasra.trim() ? "، خسرہ نمبر <strong>" + esc(land.khasra.trim()) + "</strong>" : "";
+    var salimTxt = land.salim ? esc(land.salim) : "سالم کھاتہ";
+    var hissaTxt = rakba ? esc(rakba) : "۔۔۔۔۔۔";
+    function deedHead(names){
+      return "بمطابق نقل رجسٹر حقدارانِ زمین سال <strong>" + saalTxt + "</strong>، واقع <strong>" + placeTxt +
+        "</strong> تحصیل <strong>" + tehsilTxt + "</strong> ضلع <strong>" + zilaTxt +
+        "</strong>، من مقران <strong>" + esc(names) + "</strong>، کھیوٹ نمبر <strong>" + khewatTxt +
+        "</strong>، کھتونی نمبر <strong>" + khatoniTxt + "</strong>" + murabbaPart + khasraPart +
+        "، <strong>" + salimTxt +
+        "</strong>، حصہ منتقلہ <strong>" + hissaTxt + "</strong>۔ " +
+        "جوکہ ہمہ قسم بارِ کفالت سے پاک ہے۔ کوئی حکمِ امتناعی نہ ہے۔ ";
+    }
+    function deedClose(transfer, beneficiary, doc){
+      return "انتقالِ " + transfer + " درجِ مال کروا کر بحق " + beneficiary + " تصدیق و منظور کروا دوں گا۔ " +
+        "تاہم " + beneficiary + " کو میری عدم موجودگی میں انتقال بحق خود تصدیق و منظور کرانے کا حق و اختیار ہوگا " +
+        "اور جناب ریونیو آفیسر حلقہ بھی میری عدم موجودگی میں انتقالِ " + transfer + " بحق " + beneficiary + " تصدیق و منظور کرنے کے مجاز ہوں گے۔ " +
+        "میرا کوئی عذر و اعتراض نہ ہوگا۔ لہٰذا " + doc + " ہٰذا تحریر و تکمیل کروا دیا ہے تاکہ سند رہے اور بوقت ضرورت کام آوے۔";
+    }
+    var decision, docTitle;
+    if (current === "bay"){
+      docTitle = "بیعنامہ";
+      decision = deedHead(namesOf("baya")) +
+        "مشتری <strong>" + esc(namesOf("mushtari")) + "</strong> کو بہ عوض مالیت <strong>" + malTxt + " روپے</strong>" +
+        (land.faisla.trim() ? "، رجسٹری کا فیصلہ <strong>" + esc(land.faisla.trim()) + " روپے</strong>" : "") +
+        " بیع قطعی کر دیا ہے۔ کل رقم وصول کر لی ہے۔ قبضہ حوالے کر دیا ہے۔ اب زرِ ثمن کوئی بقایا نہ ہے۔ " +
+        "جملہ اخراجات بیعنامہ ہٰذا مشتری نے برداشت کیے ہیں۔ جوکہ بمثل من بائع، مالکِ کامل و قابض تسلیم ہو گیا ہے۔ " +
+        deedClose("بیع", "مشتری", "بیعنامہ");
+    } else if (current === "hiba"){
+      docTitle = "ہبہ نامہ";
+      decision = deedHead(namesOf("wahib")) +
+        "میں نے اپنی کامل رضامندی، بلا جبر و اکراہ اور بہوش و حواسِ خمسہ، مذکورہ رقبہ مالیت <strong>" + malTxt + " روپے</strong>، " +
+        "بلا عوض، بغیر کسی زرِ بدل اور محض محبت و شفقت کی بنا پر موہوب الیہ <strong>" + esc(namesOf("mauhub")) + "</strong> کو ہبہ کر دیا ہے۔ " +
+        "موہوب الیہ نے ہبہ ہٰذا قبول کر لیا ہے اور قبضہ بھی حوالے کر دیا ہے۔ " +
+        "اب موہوب الیہ بمثل من واھب، مالکِ کامل و قابض تسلیم ہو گیا ہے اور ہبہ ہٰذا قطعی و مکمل ہے۔ " +
+        "جملہ اخراجات ہبہ نامہ ہٰذا موہوب الیہ نے برداشت کیے ہیں۔ " +
+        deedClose("ہبہ", "موہوب الیہ", "ہبہ نامہ");
+    } else if (current === "tamleek"){
+      docTitle = "تملیک نامہ";
+      decision = deedHead(namesOf("waris")) +
+        "ہم وارثان <strong>" + esc(namesOf("waris")) + "</strong> اقرار کرتے ہیں کہ مذکورہ رقبہ مالیت <strong>" + malTxt + " روپے</strong> " +
+        "بطور تملیک ہمارے نام منتقل کر دیا گیا ہے، قبضہ ہمارے حوالے کر دیا گیا ہے " +
+        "اور ہم مالکِ کامل و قابض تسلیم ہو گئے ہیں۔ ہمارے درمیان اس بابت کوئی تنازعہ باقی نہ ہے۔ " +
+        "انتقالِ تملیک درجِ مال کروا کر بحق وارثان تصدیق و منظور کروا دیں گے۔ " +
+        "تاہم وارثان میں سے ہر ایک کو دیگر کی عدم موجودگی میں انتقال بحق خود تصدیق و منظور کرانے کا حق و اختیار ہوگا " +
+        "اور جناب ریونیو آفیسر حلقہ بھی ہماری عدم موجودگی میں انتقالِ تملیک بحق وارثان تصدیق و منظور کرنے کے مجاز ہوں گے۔ " +
+        "ہمارا کوئی عذر و اعتراض نہ ہوگا۔ لہٰذا تملیک نامہ ہٰذا تحریر و تکمیل کروا دیا ہے تاکہ سند رہے اور بوقت ضرورت کام آوے۔";
+    } else {
+      docTitle = "وقف نامہ";
+      var maqsadTxt = land.maqsad.trim() ? esc(land.maqsad.trim()) : "۔۔۔۔۔۔";
+      decision = deedHead(namesOf("waqif")) +
+        "من واقف نے اپنی کامل رضامندی، بلا جبر و اکراہ اور بہوش و حواسِ خمسہ، مذکورہ رقبہ مالیت <strong>" + malTxt + " روپے</strong> " +
+        "اللہ تعالیٰ کی رضا کے لیے ہمیشہ کے لیے دائمی وقف کر دیا ہے۔ جائیدادِ موقوفہ اب میری ملکیت سے نکل کر وقف کی ملکیت ہو گئی ہے۔ " +
+        "وقف کا مقصد: <strong>" + maqsadTxt + "</strong>، موقوف علیہ: <strong>" + esc(namesOf("mauquf")) + "</strong>۔ " +
+        "متولی <strong>" + esc(namesOf("mutawalli")) + "</strong> ہوگا، جو جائیدادِ موقوفہ کا انتظام و نگرانی کرے گا " +
+        "اور اس کی آمدنی صرف مقصدِ وقف اور موقوف علیہ کے فائدے پر خرچ کرے گا۔ " +
+        "جائیدادِ موقوفہ نہ فروخت ہوگی، نہ ہبہ ہوگی، نہ وراثت میں منتقل ہوگی اور نہ رہن رکھی جائے گی — وقف دائمی اور ناقابلِ تنسیخ ہے۔ " +
+        "قبضہ متولی کے حوالے کر دیا ہے۔ جملہ اخراجات وقف نامہ ہٰذا متولی نے برداشت کیے ہیں۔ " +
+        deedClose("وقف", "متولی", "وقف نامہ");
+    }
+    html += '<div class="f-decision"><h4 style="margin-top:0">' + docTitle + '</h4><p>' + decision + "</p></div>";
+
+    var signs = [];
+    tab.sections.forEach(function(sec){ signs.push("دستخط / انگوٹھا — " + sec.title); });
+    signs.push("دستخط — گواہ نمبر ۱", "دستخط — گواہ نمبر ۲");
+    html += '<div class="f-signs">' + signs.map(function(t){
+      return '<div class="f-sign">' + esc(t) + "</div>";
+    }).join("") + "</div>";
+
+    faislaSheet.innerHTML = html;
+  }
+
+  document.getElementById("faislaDownload").addEventListener("click", function(){
+    /* فیصلہ بٹن دبانے پر پانچوں بٹن (ایڈٹ، سیو، کاپی، ری سیٹ، فیصلہ) اپنا رنگ بدلتے ہیں:
+       سب آن ہو جاتے ہیں، دوبارہ دبانے پر سب آف ہو کر پہلے رنگ میں آ جاتے ہیں */
+    var faislaBtns = [faislaEditBtn, faislaSaveBtn, faislaCopyBtn, faislaResetBtn, this];
+    var allOn = faislaBtns.every(function(b){ return b.classList.contains("btn-on"); });
+    faislaBtns.forEach(function(b){ setBtnOn(b, !allOn); });
+    /* فیصلہ صفحہ ڈاؤن لوڈ ہمیشہ کام کرے گا */
+    var titles = { bay:"faisla-bay", hiba:"faisla-hiba", tamleek:"faisla-tamleek", waqf:"faisla-waqf" };
+    var doc = '<!doctype html><html lang="ur" dir="rtl"><head><meta charset="utf-8">' +
+      "<title>" + esc(faislaHead.textContent) + "</title>" +
+      "<style>@font-face{font-family:'Jameel Noori Nastaleeq';src:url('https://cdn.jsdelivr.net/gh/tariq-abdullah/urdu-web-font-CDN/JameelNooriNastaleeq.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/jameel-noori/fonts/jameel-noori-nastaleeq4.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}" +
+      "@page{size:A4;margin:14mm}*{font-family:'Jameel Noori Nastaleeq';font-weight:400;font-style:normal;font-synthesis:none}" +
+      "body{font-family:'Jameel Noori Nastaleeq';font-weight:400;background:#fff;color:#1c2a23;line-height:2.35;font-size:20px}strong,b,h1,h2,h3,h4,h5,h6{font-family:'Jameel Noori Nastaleeq';font-weight:400;font-style:normal}" +
+      ".faisla-sheet{border:3px double #9a7b14;padding:40px 46px;max-width:760px;margin:0 auto}" +
+      ".f-top{text-align:center;border-bottom:2px solid #c9a227;padding-bottom:10px;margin-bottom:14px}" +
+      ".f-bismillah{font-family:'Jameel Noori Nastaleeq';font-weight:400;color:#0e4a36}" +
+      "h3{font-family:'Jameel Noori Nastaleeq';font-weight:400;font-size:32px;line-height:2;color:#0a3527;margin:2px 0}" +
+      "h4{font-family:'Jameel Noori Nastaleeq';font-weight:400;font-size:21px;line-height:2;color:#0e4a36;margin:18px 0 2px}" +
+      ".f-sub{color:#5c6b61;font-size:15px}.blank{color:#9a8c5f;letter-spacing:2px}" +
+      ".f-decision{margin-top:18px;padding:14px 20px;border:1.5px solid #c9a227;border-radius:10px;background:rgba(201,162,39,.08)}" +
+      ".f-signs{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;margin-top:44px}" +
+      ".f-sign{border-top:1.5px solid #8a7a4a;padding-top:6px;color:#3d4a41;font-size:16px}" +
+      ".cnic-num{direction:ltr;unicode-bidi:embed}</style></head><body>" +
+      '<div class="faisla-sheet">' + faislaSheet.innerHTML + "</div></body></html>";
+    var blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = titles[current] + ".html";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  });
+
+  /* تحریر: ایڈٹ آن/آف — پہلی بار دبائیں تو رنگ بدل کر ایڈٹ موڈ کھلتا ہے،
+     دوبارہ دبائیں تو رنگ واپس آ کر تحریر سیو ہو جاتی ہے اور ایڈٹ بند ہو جاتا ہے */
+  faislaEditBtn.addEventListener("click", function(){
+    if (faislaEditing){
+      saveFaislaEdit();
+      setBtnOn(faislaSaveBtn, true);
+      return;
+    }
+    setFaislaEditing(true);
+    faislaSheet.focus();
+    faislaSheet.scrollIntoView({block:"start", behavior:"smooth"});
+  });
+  /* تحریر: سیو آن/آف — دبانے پر رنگ بدلتا ہے اور تحریر اسی ٹیب میں محفوظ ہو جاتی ہے،
+     دوبارہ دبانے پر رنگ پہلے والا ہو جاتا ہے */
+  faislaSaveBtn.addEventListener("click", function(){
+    if (faislaEditing){
+      saveFaislaEdit();
+      setBtnOn(faislaSaveBtn, true);
+      return;
+    }
+    var on = toggleBtn(faislaSaveBtn);
+    if (on){
+      editedFaisla[current] = faislaSheet.innerHTML;
+    }
+  });
+  /* کاپی کا ایک ہی اصول — چاروں ٹیبوں (بیع، ہبہ، تملیک، وقف) پر اور دونوں کاپی بٹنوں پر:
+     صرف نامے والی تحریر کا خانہ (.f-decision) کاپی ہوتا ہے — بیع میں بیعنامہ،
+     ہبہ میں ہبہ نامہ، تملیک میں تملیک نامہ اور وقف میں وقف نامہ (سرخی + عبارت)۔
+     اوپر کی تفصیل (بسم اللہ، فریقین، زمین و رقبہ) اور نیچے دستخط کاپی میں شامل نہیں۔
+     تحریر سکرین پر موجود خانے سے لی جاتی ہے، اس لیے ایڈٹ کر کے سیو کرنے کے بعد
+     کاپی کریں تو اپڈیٹ شدہ تحریر ہی کاپی ہوتی ہے؛ ہر ٹیب کی سیو شدہ تحریر الگ رہتی ہے۔
+     خانہ موجود نہ ہو تو پورا صفحہ کاپی نہیں ہوتا۔ */
+  function copyDeedOnly(){
+    var deedBox = faislaSheet.querySelector(".f-decision");
+    if (!deedBox) return;
+    var text = (deedBox.innerText || deedBox.textContent || "").replace(/\n{3,}/g, "\n\n").trim();
+    if (!text) return;
+    function done(){}
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); } catch(err){}
+      document.body.removeChild(ta); done();
+    }
+  }
+  faislaCopyBtn.addEventListener("click", function(){
+    toggleBtn(faislaCopyBtn);
+    copyDeedOnly();
+  });
+
+  /* ری سیٹ آن/آف: دبانے پر رنگ بدلتا ہے، تحریر اصل (ڈیٹا سے بنی ہوئی) حالت میں
+     واپس آ جاتی ہے اور باقی بٹن آف ہو جاتے ہیں؛ دوبارہ دبانے پر رنگ واپس آ جاتا ہے۔
+     کوئی سیو/رہنمائی والا متن نہیں آتا */
+  faislaResetBtn.addEventListener("click", function(){
+    delete editedFaisla[current];
+    setFaislaEditing(false);
+    [faislaSaveBtn, faislaCopyBtn, document.getElementById("faislaDownload"),
+     document.getElementById("copyBtn")].forEach(function(b){ setBtnOn(b, false); });
+    toggleBtn(faislaResetBtn);
+    renderFaisla();
+  });
+
+  /* tabs */
+  document.querySelectorAll(".tab").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      /* ایڈٹ چل رہا ہو تو ٹیب بدلنے سے پہلے تحریر خود سیو ہو جائے، ضائع نہ ہو */
+      if (faislaEditing) saveFaislaEdit();
+      current = btn.getAttribute("data-tab");
+      document.querySelectorAll(".tab").forEach(function(b){
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      disarmClear();
+      render();
+    });
+  });
+
+  /* typing (no re-render, so focus/caret stay put) */
+  sectionsEl.addEventListener("input", function(e){
+    var input = e.target;
+    if (!input.matches("input[data-field]")) return;
+    var card = input.closest(".person");
+    var secKey = card.getAttribute("data-sec");
+    var idx = +card.getAttribute("data-idx");
+    var field = input.getAttribute("data-field");
+    if (field === "kanal" || field === "marla"){
+      input.value = input.value.replace(/[^0-9]/g, "").slice(0, 6);
+    }
+    if (field === "sqft"){
+      input.value = input.value.replace(/[^0-9]/g, "").slice(0, 9);
+    }
+    if (field === "cnic") input.value = formatCnic(input.value);
+    var person = state[current][secKey][idx];
+    person[field] = input.value;
+    var saveHint = card.querySelector("[data-save-hint]");
+    if (saveHint && saveHint.textContent && isSavableSection(secKey)){
+      /* خالی خانوں کی اطلاع آ چکی ہو تو لکھتے ہی تازہ ہوتی رہے:
+         جو خانہ بھر جائے اس کا نام اطلاع سے ہٹ جائے،
+         سارے بھر جائیں تو اطلاع ختم — شناختی کارڈ خالی ہونے پر اطلاع نہیں آتی */
+      var stillEmpty = markEmptyFields(card, person);
+      if (stillEmpty.length){
+        var secDef = TABS[current].sections.filter(function(s){ return s.key === secKey; })[0];
+        saveHint.textContent = (secDef ? secDef.person + " کے " : "") + emptyFieldsMessage(stillEmpty);
+      } else if (!(person.cnic.trim() && cnicHintState(person).bad)){
+        saveHint.textContent = "";
+      }
+    } else if (saveHint){
+      saveHint.textContent = "";
+      if (field !== "cnic" && input.value.trim()){
+        input.classList.remove("bad");
+        input.removeAttribute("aria-invalid");
+      }
+    }
+    if (field === "cnic"){
+      syncCardCnic(card, person);
+    }
+    if ((field === "kanal" || field === "marla" || field === "sqft") && isSavableSection(secKey)){
+      syncRakbaSum(secKey);
+    }
+    renderPreview();
+    /* نام، والد کا نام، قوم لکھتے ہی تجاویز کی لسٹ نیچے کھل جائے */
+    if (input.hasAttribute("data-autocomplete")) acShow(input);
+  });
+
+  /* آٹو کمپلیٹ: خانے میں آئیں تو لکھے ہوئے حروف کی تجاویز دکھیں،
+     باہر جائیں تو لکھا ہوا نام/قوم محفوظ ہو جائے تاکہ اگلی بار خود آ جائے */
+  sectionsEl.addEventListener("focusin", function(e){
+    if (e.target.matches && e.target.matches("input[data-autocomplete]") && e.target.value.trim()){
+      acShow(e.target);
+    }
+  });
+  sectionsEl.addEventListener("focusout", function(e){
+    if (!e.target.matches || !e.target.matches("input[data-autocomplete]")) return;
+    acRemember(e.target.getAttribute("data-autocomplete"), e.target.value);
+    var field = e.target.closest(".field");
+    var list = field ? field.querySelector(".ac-list") : null;
+    /* تجویز پر کلک/ٹچ پہلے ہو جائے، پھر لسٹ بند ہو */
+    setTimeout(function(){
+      if (list && document.activeElement !== e.target){
+        list.hidden = true;
+        e.target.setAttribute("aria-expanded", "false");
+      }
+    }, 180);
+  });
+  /* تجویز پر کلک/ٹچ: خانہ بھر جائے، کرسر اسی خانے میں رہے */
+  sectionsEl.addEventListener("mousedown", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-ac-value]") : null;
+    if (!btn) return;
+    e.preventDefault();
+    var field = btn.closest(".field");
+    var input = field ? field.querySelector("input[data-autocomplete]") : null;
+    if (input) acPick(input, btn.getAttribute("data-ac-value"));
+  });
+  /* کی بورڈ: نیچے/اوپر تیر سے تجویز منتخب کریں، Enter سے بھر دیں، Escape سے بند کریں */
+  sectionsEl.addEventListener("keydown", function(e){
+    var input = e.target;
+    if (!input.matches || !input.matches("input[data-autocomplete]")) return;
+    var field = input.closest(".field");
+    var list = field ? field.querySelector(".ac-list") : null;
+    if (e.key === "Escape"){
+      if (list && !list.hidden){
+        e.preventDefault();
+        list.hidden = true;
+        input.setAttribute("aria-expanded", "false");
+      }
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp" && e.key !== "Enter") return;
+    if (!list || list.hidden){
+      if (e.key === "ArrowDown"){ e.preventDefault(); acShow(input); }
+      return;
+    }
+    var opts = Array.prototype.slice.call(list.querySelectorAll("[data-ac-value]"));
+    if (!opts.length) return;
+    var activeIdx = -1;
+    opts.forEach(function(o, i){ if (o.classList.contains("ac-active")) activeIdx = i; });
+    if (e.key === "Enter"){
+      if (activeIdx !== -1){
+        e.preventDefault();
+        acPick(input, opts[activeIdx].getAttribute("data-ac-value"));
+      }
+      return;
+    }
+    e.preventDefault();
+    var next = activeIdx === -1
+      ? (e.key === "ArrowDown" ? 0 : opts.length - 1)
+      : (activeIdx + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length;
+    opts.forEach(function(o, i){
+      o.classList.toggle("ac-active", i === next);
+      o.setAttribute("aria-selected", i === next ? "true" : "false");
+    });
+    opts[next].scrollIntoView({ block: "nearest" });
+  });
+
+  /* Enter دبائیں تو فریق خود محفوظ ہو کر نیچے سلائیڈ میں چلا جائے —
+     کسی بھی فریق کے کسی بھی خانے (نام، والد کا نام، قوم، شناختی کارڈ، کنال، مرلہ، مربع فٹ)
+     میں Enter دبانا بالکل ”محفوظ کریں“ بٹن دبانے جیسا ہے: کوئی بھی خانہ خالی ہو
+     (شناختی کارڈ خالی ہو تو کوئی حرج نہیں) یا شناختی کارڈ غلط لکھا ہو تو
+     وہی اطلاع آئے گی اور محفوظ نہیں ہوگا۔
+     تجویزوں کی لسٹ میں Enter سے تجویز چنی گئی ہو تو وہ پہلے ہو چکا ہوتا ہے
+     (defaultPrevented)، اس صورت میں محفوظ نہیں ہوتا۔ */
+  sectionsEl.addEventListener("keydown", function(e){
+    if (e.key !== "Enter" || e.defaultPrevented || e.isComposing) return;
+    var input = e.target;
+    if (!input.matches || !input.matches("input[data-field]")) return;
+    var card = input.closest(".person");
+    if (!card) return;
+    var secKey = card.getAttribute("data-sec");
+    var idx = +card.getAttribute("data-idx");
+    if (!isSavableSection(secKey)) return;
+    var saveBtn = card.querySelector("[data-save-person]");
+    if (!saveBtn) return;
+    e.preventDefault();
+    saveBtn.click();
+    /* محفوظ ہو گیا ہو تو کرسر اگلے خالی فارم کے نام والے خانے میں آ جائے،
+       تاکہ اگلا فریق فوراً لکھا جا سکے */
+    var person = state[current][secKey][idx];
+    if (person && person.saved){
+      var cards = sectionsEl.querySelectorAll('[data-sec="'+secKey+'"].person');
+      var nextCard = null;
+      for (var i = 0; i < cards.length; i++){
+        if (+cards[i].getAttribute("data-idx") > idx){ nextCard = cards[i]; break; }
+      }
+      if (!nextCard && cards.length) nextCard = cards[0];
+      var nextName = nextCard ? nextCard.querySelector('input[data-field="name"]') : null;
+      if (nextName) nextName.focus({ preventScroll: true });
+    }
+  });
+
+  /* land fields typing */
+  landWrap.addEventListener("input", function(e){
+    var el = e.target;
+    if (!el.matches("[data-land]")) return;
+    var key = el.getAttribute("data-land");
+    /* کھتونی نمبر اس فلٹر سے باہر ہے: اس میں اردو متن لکھا جا سکتا ہے، جیسے ۱۴۱ تا ۱۵۰ */
+    if (key === "kanal" || key === "marla" || key === "khewat"){
+      el.value = el.value.replace(/[^0-9]/g, "").slice(0, 6);
+    }
+    if (key === "sqft"){
+      el.value = el.value.replace(/[^0-9]/g, "").slice(0, 9);
+    }
+    if (key === "maliyat" || key === "faisla"){
+      var digits = el.value.replace(/[^0-9]/g, "").slice(0, 12);
+      el.value = digits ? Number(digits).toLocaleString("en-US") : "";
+    }
+    state[current].land[key] = el.value;
+    var totalEl = document.getElementById("rakbaTotal");
+    if (totalEl) totalEl.textContent = rakbaTotalText(state[current].land);
+    renderPreview();
+  });
+  landWrap.addEventListener("change", function(e){
+    var el = e.target;
+    if (!el.matches("select[data-land]")) return;
+    state[current].land[el.getAttribute("data-land")] = el.value;
+    renderPreview();
+  });
+
+
+  /* add / remove */
+  sectionsEl.addEventListener("click", function(e){
+    /* فریق محفوظ کریں: ڈیٹا نیچے چھوٹی سلائیڈ میں چلا جائے، الگ ٹیب نہ کھلے */
+    function personLabel(secKey){
+      var found = TABS[current].sections.filter(function(s){ return s.key === secKey; })[0];
+      return found ? found.person : "";
+    }
+    var saveBtn = e.target.closest("[data-save-person]");
+    if (saveBtn){
+      var sParts = saveBtn.getAttribute("data-save-person").split(":");
+      var sSec = sParts[0], sIdx = +sParts[1];
+      var sPerson = state[current][sSec][sIdx];
+      var sCard = saveBtn.closest(".person");
+      var sHint = sCard ? sCard.querySelector("[data-save-hint]") : null;
+      /* کوئی بھی خانہ خالی ہو تو اطلاع آئے گی اور محفوظ نہیں ہوگا —
+         صرف شناختی کارڈ نمبر خالی ہو تو کوئی مسئلہ نہیں */
+      var emptyFields = markEmptyFields(sCard, sPerson);
+      if (emptyFields.length){
+        if (sHint) sHint.textContent = personLabel(sSec) + " کے " + emptyFieldsMessage(emptyFields);
+        var firstEmpty = sCard ? sCard.querySelector('input[data-field="'+emptyFields[0].field+'"]') : null;
+        if (firstEmpty){
+          firstEmpty.focus();
+          firstEmpty.scrollIntoView({block:"center", behavior:"smooth"});
+        }
+        return;
+      }
+      if (sPerson.cnic.trim() && cnicHintState(sPerson).bad){
+        if (sHint) sHint.textContent = "شناختی کارڈ نمبر درست کریں، پھر محفوظ کریں۔";
+        var cnicInput = sCard ? sCard.querySelector('input[data-field="cnic"]') : null;
+        if (cnicInput) cnicInput.focus();
+        return;
+      }
+      /* محفوظ کرتے وقت نام، والد کا نام اور قوم آٹو کمپلیٹ میں بھی محفوظ ہو جائیں */
+      acRemember("name", sPerson.name);
+      acRemember("name", sPerson.parentage);
+      acRemember("caste", sPerson.caste);
+      sPerson.saved = true;
+      /* اگلے فریق کے لیے اوپر نیا خالی فارم آ جائے — ایک ہو یا زیادہ، یہی ترتیب */
+      if (!state[current][sSec].some(function(p){ return !p.saved; })){
+        state[current][sSec].push(blank());
+      }
+      render();
+      var slide = sectionsEl.querySelector('[data-saved-person="'+sSec+':'+sIdx+'"]');
+      if (slide){
+        slide.classList.add("just-saved");
+        slide.scrollIntoView({block:"center", behavior:"smooth"});
+      }
+      return;
+    }
+    /* سلائیڈ کے اندر ترمیم: وہی ڈیٹا فارم میں واپس کھل جائے */
+    var editBtn = e.target.closest("[data-edit-person]");
+    if (editBtn){
+      var eParts = editBtn.getAttribute("data-edit-person").split(":");
+      var eSec = eParts[0], eIdx = +eParts[1];
+      var ePerson = state[current][eSec][eIdx];
+      ePerson.saved = false;
+      /* ساتھ پڑا بالکل خالی نیا فارم ہٹا دیں تاکہ دو فارم نہ لگیں */
+      state[current][eSec] = state[current][eSec].filter(function(p){
+        return p === ePerson || p.saved || personHasData(p);
+      });
+      eIdx = state[current][eSec].indexOf(ePerson);
+      render();
+      var eCard = sectionsEl.querySelector('[data-sec="'+eSec+'"][data-idx="'+eIdx+'"]');
+      var eName = eCard ? eCard.querySelector('input[data-field="name"]') : null;
+      if (eName){
+        eName.focus();
+        eName.scrollIntoView({block:"center", behavior:"smooth"});
+        try { eName.select(); } catch (err) {}
+      }
+      return;
+    }
+    /* سلائیڈ کے اندر حذف: محفوظ فریق اسی جگہ سے حذف ہو جائے */
+    var deleteBtn = e.target.closest("[data-delete-person]");
+    if (deleteBtn){
+      var dParts = deleteBtn.getAttribute("data-delete-person").split(":");
+      var dSec = dParts[0], dIdx = +dParts[1];
+      state[current][dSec].splice(dIdx, 1);
+      if (!state[current][dSec].length) state[current][dSec].push(blank());
+      render();
+      return;
+    }
+    /* سکرولنگ بٹن: دبانے پر چاروں ناموں کی لسٹ کھلے/بند ہو */
+    var relationToggle = e.target.closest("[data-relation-toggle]");
+    if (relationToggle){
+      var dd = relationToggle.closest("[data-relation-dropdown]");
+      var list = dd.querySelector("[data-relation-list]");
+      var willOpen = list.hidden;
+      closeRelationDropdowns(dd);
+      list.hidden = !willOpen;
+      relationToggle.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      return;
+    }
+    var relationBtn = e.target.closest("[data-relation]");
+    if (relationBtn){
+      var rCard = relationBtn.closest(".person");
+      var rPerson = state[current][rCard.getAttribute("data-sec")][+rCard.getAttribute("data-idx")];
+      rPerson.relation = relationBtn.getAttribute("data-relation");
+      syncCardRelation(rCard, rPerson);
+      /* خالی خانوں کی اطلاع میں والد/خاوند کے نام والا لفظ نئے رشتے کے مطابق ہو جائے */
+      var rHint = rCard.querySelector("[data-save-hint]");
+      var rSec = rCard.getAttribute("data-sec");
+      if (rHint && rHint.textContent && isSavableSection(rSec)){
+        var rEmpty = markEmptyFields(rCard, rPerson);
+        if (rEmpty.length) rHint.textContent = personLabel(rSec) + " کے " + emptyFieldsMessage(rEmpty);
+      }
+      renderPreview();
+      var rInput = rCard.querySelector('input[data-field="parentage"]');
+      if (rInput) rInput.focus();
+      return;
+    }
+    var addBtn = e.target.closest("[data-add]");
+    if (addBtn){
+      var key = addBtn.getAttribute("data-add");
+      state[current][key].push(blank());
+      render(key);
+      return;
+    }
+    var rmBtn = e.target.closest("[data-remove]");
+    if (rmBtn && !rmBtn.disabled){
+      var parts = rmBtn.getAttribute("data-remove").split(":");
+      var arr = state[current][parts[0]];
+      if (arr.length > 1) arr.splice(+parts[1], 1);
+      render();
+    }
+  });
+
+  /* لسٹ کے باہر کلک کریں تو سکرولنگ لسٹ بند ہو جائے */
+  document.addEventListener("click", function(e){
+    if (!e.target.closest("[data-relation-dropdown]")) closeRelationDropdowns(null);
+    if (!e.target.closest(".field-name,.field-parentage,.field-caste")) acCloseAll(null);
+  });
+  /* کی بورڈ: Escape سے لسٹ بند، اوپر/نیچے تیر سے ناموں میں حرکت */
+  sectionsEl.addEventListener("keydown", function(e){
+    var dd = e.target.closest ? e.target.closest("[data-relation-dropdown]") : null;
+    if (!dd) return;
+    var toggle = dd.querySelector("[data-relation-toggle]");
+    var list = dd.querySelector("[data-relation-list]");
+    if (e.key === "Escape" && !list.hidden){
+      list.hidden = true;
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.focus();
+      return;
+    }
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    if (list.hidden){
+      closeRelationDropdowns(dd);
+      list.hidden = false;
+      toggle.setAttribute("aria-expanded", "true");
+    }
+    var opts = Array.prototype.slice.call(list.querySelectorAll("[data-relation]"));
+    var idx = opts.indexOf(document.activeElement);
+    var next = idx === -1
+      ? (e.key === "ArrowDown" ? opts[0] : opts[opts.length - 1])
+      : opts[(idx + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length];
+    if (next) next.focus();
+  });
+
+  /* عبارت نقل کریں — اس پر بھی وہی کاپی والا اصول ہے جو اوپر کاپی کریں پر ہے:
+     چاروں ٹیبوں (بیع، ہبہ، تملیک، وقف) میں صرف نامے والی تحریر کا خانہ کاپی ہوتا ہے،
+     ایڈٹ کر کے سیو کی ہوئی ہو تو اپڈیٹ شدہ تحریر ہی کاپی ہوتی ہے */
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    toggleBtn(this);
+    copyDeedOnly();
+  });
+
+  /* clear current tab (two-tap confirm, no dialogs) */
+  function disarmClear(){
+    clearArmed = false;
+    clearBtn.textContent = "اس ٹیب کا ڈیٹا صاف کریں";
+    clearBtn.classList.remove("confirm");
+    if (clearTimer) clearTimeout(clearTimer);
+  }
+  clearBtn.addEventListener("click", function(){
+    if (!clearArmed){
+      clearArmed = true;
+      clearBtn.textContent = "یقینی طور پر صاف کریں؟ دوبارہ دبائیں";
+      clearBtn.classList.add("confirm");
+      clearTimer = setTimeout(disarmClear, 3500);
+      return;
+    }
+    TABS[current].sections.forEach(function(sec){ state[current][sec.key] = [blank()]; });
+    state[current].land = blankLand();
+    delete editedFaisla[current];
+    setFaislaEditing(false);
+    [faislaSaveBtn, faislaCopyBtn, faislaResetBtn, document.getElementById("faislaDownload"),
+     document.getElementById("copyBtn")].forEach(function(b){ setBtnOn(b, false); });
+    disarmClear();
+    render();
+  });
+
+  /* Tab دبانے پر کرسر صرف اگلے خانے میں جائے — کسی بٹن (ٹیب، رشتہ، حذف، شامل کریں وغیرہ) پر نہ رکے۔
+     Shift+Tab سے پچھلے خانے میں جائے گا۔ آخری خانے کے بعد کرسر پہلے خانے پر واپس آ جائے گا۔ */
+  document.addEventListener("keydown", function(e){
+    if (e.key !== "Tab") return;
+    var fields = Array.prototype.slice.call(
+      document.querySelectorAll(".wrap input, .wrap select, .wrap textarea")
+    ).filter(function(el){ return !el.disabled && el.offsetParent !== null; });
+    if (!fields.length) return;
+    /* ہر فریق کی مقررہ ترتیب: نام ← ولدیت/والد ← قوم ← شناختی کارڈ ← کنال ← مرلہ ← مربع فٹ،
+       پھر اگلا فریق/سیکشن اسی ترتیب سے (وقف کنندہ کا رقبہ خانہ اوپر لگا ہے، مگر Tab اسی ترتیب سے چلے گا) */
+    var personRank = { name:0, parentage:1, caste:2, cnic:3, kanal:4, marla:5, sqft:6 };
+    var groups = [], domIndex = new Map();
+    fields.forEach(function(el, i){
+      domIndex.set(el, i);
+      var group = el.closest(".person") || el;
+      if (groups.indexOf(group) === -1) groups.push(group);
+    });
+    function fieldRank(el){
+      var f = el.getAttribute("data-field");
+      return (f && personRank.hasOwnProperty(f)) ? personRank[f] : domIndex.get(el);
+    }
+    fields.sort(function(a, b){
+      var ga = groups.indexOf(a.closest(".person") || a);
+      var gb = groups.indexOf(b.closest(".person") || b);
+      if (ga !== gb) return ga - gb;
+      var r = fieldRank(a) - fieldRank(b);
+      return r !== 0 ? r : domIndex.get(a) - domIndex.get(b);
+    });
+    e.preventDefault();
+    var active = document.activeElement;
+    var idx = fields.indexOf(active);
+    var next = null;
+    if (idx !== -1){
+      next = fields[(idx + (e.shiftKey ? -1 : 1) + fields.length) % fields.length];
+    } else if (active && active !== document.body){
+      /* کرسر کسی بٹن پر ہو تو اس کے بعد والا (Shift+Tab پر پہلے والا) خانہ ملے */
+      var ordered = e.shiftKey ? fields.slice().reverse() : fields;
+      var flag = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+      for (var i = 0; i < ordered.length; i++){
+        if (active.compareDocumentPosition(ordered[i]) & flag){ next = ordered[i]; break; }
+      }
+      if (!next) next = e.shiftKey ? fields[fields.length - 1] : fields[0];
+    } else {
+      next = e.shiftKey ? fields[fields.length - 1] : fields[0];
+    }
+    next.focus();
+    if (next.tagName === "INPUT" && next.select){
+      try { next.select(); } catch (err) {}
+    }
+  });
+
+  render();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  function refreshNow(){
+    if (window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "sn-registry-refresh" }, "*");
+    }
+  }
+  var refreshBtn = document.getElementById("refreshBtn");
+  if (refreshBtn) refreshBtn.addEventListener("click", refreshNow);
+  var updateBtn = document.getElementById("updateRefreshBtn");
+  if (updateBtn) updateBtn.addEventListener("click", refreshNow);
+})();
+</script>
+</body>
+</html>
