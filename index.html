@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: https://fonts.gstatic.com https://cdn.jsdelivr.net; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
 <title>شجرہ نسب سافٹ ویئر — Shajra Nasab Software</title>
 <meta name="description" content="شجرہ نسب، سہام اور شرعی تقسیمِ وراثت — درخواست، پرنٹ شیٹ اور بیانِ حلفی سمیت۔">
 <link rel="preload" href="assets/JameelNooriNastaleeq-core.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,30 +13,7 @@
 <script src="assets/app.js" defer></script>
 </head>
 <body>
-
-
-<header class="toolbar">
-  <div class="toolbar-in">
-    <div>
-      <p class="case-sub" id="caseSub">شجرہ نسب، سہام اور انتقالِ وراثت کی تقسیم، سب ایک ہی جگہ</p>
-    </div>
-    <div class="toolbar-actions">
-      <button class="tbtn solid" id="btnNew" type="button">نیا کیس</button>
-      <button class="tbtn tbtn-icon" id="btnSave" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="svGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="svCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#d9d0b6"/></linearGradient><linearGradient id="svGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145c40"/><stop offset="1" stop-color="#06301f"/></linearGradient></defs><path d="M10.5 4.5 H31 L41.5 15 V39.5 a4 4 0 0 1-4 4 h-27 a4 4 0 0 1-4-4 v-31 a4 4 0 0 1 4-4 Z" fill="url(#svGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 7.5 H29.8 L38.5 16.2 V39.5 a1 1 0 0 1-1 1 h-27 a1 1 0 0 1-1-1 v-31 a1 1 0 0 1 1-1 Z" fill="none" stroke="rgba(255,248,220,.65)" stroke-width="1.1"/><rect x="13.5" y="4.5" width="18" height="11.5" rx="1.6" fill="url(#svCream)" stroke="#7d5a10" stroke-width="1.4"/><rect x="24.5" y="7" width="4.6" height="6.6" rx="1" fill="#0a4631"/><rect x="16.4" y="7" width="2" height="6.6" rx="1" fill="rgba(125,90,16,.35)"/><rect x="12" y="20.5" width="24" height="19" rx="2.4" fill="url(#svGreen)" stroke="#04241a" stroke-width="1.3"/><rect x="14.2" y="22.7" width="19.6" height="14.6" rx="1.6" fill="none" stroke="#e6c87a" stroke-width="1"/><g fill="none" stroke="#ecd28d" stroke-width="1.15"><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8"/><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8" transform="rotate(45 24 30)"/></g><circle cx="24" cy="30" r="1.7" fill="#f2dc9e"/></svg><span class="lbl-full">کیس اس ٹیب میں محفوظ کریں</span><span class="lbl-short">محفوظ</span></button>
-      <button class="tbtn tbtn-icon" id="btnOpen" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="opGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="opGoldBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ae5a"/><stop offset="1" stop-color="#a67c22"/></linearGradient><linearGradient id="opCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#efe4c6"/></linearGradient></defs><path d="M6 13.5 a3.5 3.5 0 0 1 3.5-3.5 h8.6 l4.4 4.6 H38.5 A3.5 3.5 0 0 1 42 18.1 V40 H6 Z" fill="url(#opGoldBack)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 30 V8.5 a2.5 2.5 0 0 1 2.5-2.5 h11.5 l7 7 V30 Z" fill="url(#opCream)" stroke="#a98c4c" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.5 6 v5 a2 2 0 0 0 2 2 h5 Z" fill="#e2d3a8" stroke="#a98c4c" stroke-width="1.1" stroke-linejoin="round"/><g stroke="#145c40" stroke-width="1.7" stroke-linecap="round"><path d="M17.5 11.5 h6.5"/><path d="M17.5 16 h13"/><path d="M17.5 20.5 h9.5"/></g><path d="M3.8 21.5 h40.4 l-3.4 18.6 a4 4 0 0 1-3.9 3.4 H11.1 a4 4 0 0 1-3.9-3.4 Z" fill="url(#opGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 24.5 h35.2" fill="none" stroke="rgba(255,248,220,.7)" stroke-width="1.2" stroke-linecap="round"/><g fill="none" stroke="#8a6318" stroke-width="1.15" opacity=".85"><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8"/><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8" transform="rotate(45 24 33)"/></g><circle cx="24" cy="33" r="1.6" fill="#0a4631"/></svg><span class="lbl-full">کیس کھولیں</span><span class="lbl-short">کھولیں</span></button>
-      <button class="tbtn tbtn-reset" id="btnReset" type="button" lang="en" dir="ltr">RESET</button>
-      <button class="tbtn tbtn-sub tbtn-en" id="btnSubscription" type="button" lang="en" dir="ltr">Subscription</button>
-      <button class="tbtn tbtn-en" id="btnRenewal" type="button" lang="en" dir="ltr" style="border-color:rgba(230,200,122,.85);color:#f2dc9e">Redeem Code</button>
-      <button class="tbtn tbtn-tutorial" id="btnExample" type="button" lang="en" dir="ltr">Tutorial</button>
-      
-    </div>
-  </div>
-  <div class="free-meter" id="freeMeter" role="status"></div>
-</header>
-
-<div class="wrap">
-  <div class="app-update-banner no-print" id="appUpdateBanner" role="status" hidden></div>
-  <div class="sn-bar no-print" id="snBar" role="status"></div>
+<div class="wrap" style="padding-bottom:10px">
   <section class="maker" id="makerBanner" aria-label="تیار کردہ">
     <div class="maker-pattern" aria-hidden="true"></div>
     <svg class="corner c-tr" viewBox="0 0 40 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg>
@@ -71,7 +48,7 @@
       </div>
 
       <div class="arch arch-quran">
-        <img src="assets/quran.webp" loading="lazy" alt="رحل پر کھلا قرآن مجید، سنہری روشنی اور محراب کے ساتھ تھری ڈی آرٹ ورک" width="512" height="384" decoding="async">
+        <img src="assets/quran.webp" alt="رحل پر کھلا قرآن مجید، سنہری روشنی اور محراب کے ساتھ تھری ڈی آرٹ ورک" width="512" height="384" decoding="async" fetchpriority="low">
         <span class="medal" aria-hidden="true"><svg viewBox="0 0 40 40"><g fill="none" stroke="currentColor" stroke-width="1.4"><rect x="9" y="9" width="22" height="22"/><rect x="9" y="9" width="22" height="22" transform="rotate(45 20 20)"/></g><circle cx="20" cy="20" r="3" fill="currentColor"/></svg></span>
       </div>
       <div class="maker-contacts">
@@ -86,9 +63,32 @@
       <p class="ayat-ur">اللہ تعالیٰ تمہیں تمہاری اولاد کے بارے میں حکم کرتا ہے کہ ایک لڑکے کا حصہ دو لڑکیوں کے برابر ہے۔ <b>(سورۃ النساء، آیت ۱۱)</b></p>
     </div>
   </section>
+  <div class="sn-online-banner no-print" id="snOnlineBanner" role="status" hidden></div>
+  <div class="sn-bar no-print" id="snBar" role="status"></div>
+</div>
 
+<header class="toolbar">
+  <div class="toolbar-in">
+    <div>
+      <p class="case-sub" id="caseSub">شجرہ نسب، سہام اور انتقالِ وراثت کی تقسیم، سب ایک ہی جگہ</p>
+    </div>
+    <div class="toolbar-actions">
+      <button class="tbtn solid" id="btnNew" type="button">نیا کیس</button>
+      <button class="tbtn tbtn-icon" id="btnSave" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="svGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="svCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#d9d0b6"/></linearGradient><linearGradient id="svGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#145c40"/><stop offset="1" stop-color="#06301f"/></linearGradient></defs><path d="M10.5 4.5 H31 L41.5 15 V39.5 a4 4 0 0 1-4 4 h-27 a4 4 0 0 1-4-4 v-31 a4 4 0 0 1 4-4 Z" fill="url(#svGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.5 7.5 H29.8 L38.5 16.2 V39.5 a1 1 0 0 1-1 1 h-27 a1 1 0 0 1-1-1 v-31 a1 1 0 0 1 1-1 Z" fill="none" stroke="rgba(255,248,220,.65)" stroke-width="1.1"/><rect x="13.5" y="4.5" width="18" height="11.5" rx="1.6" fill="url(#svCream)" stroke="#7d5a10" stroke-width="1.4"/><rect x="24.5" y="7" width="4.6" height="6.6" rx="1" fill="#0a4631"/><rect x="16.4" y="7" width="2" height="6.6" rx="1" fill="rgba(125,90,16,.35)"/><rect x="12" y="20.5" width="24" height="19" rx="2.4" fill="url(#svGreen)" stroke="#04241a" stroke-width="1.3"/><rect x="14.2" y="22.7" width="19.6" height="14.6" rx="1.6" fill="none" stroke="#e6c87a" stroke-width="1"/><g fill="none" stroke="#ecd28d" stroke-width="1.15"><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8"/><rect x="19.6" y="25.6" width="8.8" height="8.8" rx=".8" transform="rotate(45 24 30)"/></g><circle cx="24" cy="30" r="1.7" fill="#f2dc9e"/></svg><span class="lbl-full">کیس سرور پر محفوظ کریں</span><span class="lbl-short">محفوظ</span></button>
+      <button class="tbtn tbtn-icon" id="btnOpen" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="opGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7e3a1"/><stop offset=".45" stop-color="#e3c276"/><stop offset="1" stop-color="#bf9336"/></linearGradient><linearGradient id="opGoldBack" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ae5a"/><stop offset="1" stop-color="#a67c22"/></linearGradient><linearGradient id="opCream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#efe4c6"/></linearGradient></defs><path d="M6 13.5 a3.5 3.5 0 0 1 3.5-3.5 h8.6 l4.4 4.6 H38.5 A3.5 3.5 0 0 1 42 18.1 V40 H6 Z" fill="url(#opGoldBack)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 30 V8.5 a2.5 2.5 0 0 1 2.5-2.5 h11.5 l7 7 V30 Z" fill="url(#opCream)" stroke="#a98c4c" stroke-width="1.3" stroke-linejoin="round"/><path d="M27.5 6 v5 a2 2 0 0 0 2 2 h5 Z" fill="#e2d3a8" stroke="#a98c4c" stroke-width="1.1" stroke-linejoin="round"/><g stroke="#145c40" stroke-width="1.7" stroke-linecap="round"><path d="M17.5 11.5 h6.5"/><path d="M17.5 16 h13"/><path d="M17.5 20.5 h9.5"/></g><path d="M3.8 21.5 h40.4 l-3.4 18.6 a4 4 0 0 1-3.9 3.4 H11.1 a4 4 0 0 1-3.9-3.4 Z" fill="url(#opGold)" stroke="#7d5a10" stroke-width="1.6" stroke-linejoin="round"/><path d="M6.4 24.5 h35.2" fill="none" stroke="rgba(255,248,220,.7)" stroke-width="1.2" stroke-linecap="round"/><g fill="none" stroke="#8a6318" stroke-width="1.15" opacity=".85"><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8"/><rect x="19.8" y="28.8" width="8.4" height="8.4" rx=".8" transform="rotate(45 24 33)"/></g><circle cx="24" cy="33" r="1.6" fill="#0a4631"/></svg><span class="lbl-full">کیس کھولیں</span><span class="lbl-short">کھولیں</span></button>
+      <button class="tbtn tbtn-reset" id="btnReset" type="button" lang="en" dir="ltr">RESET</button>
+      <button class="tbtn tbtn-sub tbtn-en" id="btnSubscription" type="button" lang="en" dir="ltr">Subscription</button>
+      <button class="tbtn tbtn-en" id="btnRenewal" type="button" lang="en" dir="ltr" style="border-color:rgba(230,200,122,.85);color:#f2dc9e">Redeem Code</button>
+      <button class="tbtn tbtn-tutorial" id="btnExample" type="button" lang="en" dir="ltr">Tutorial</button>
+      <button class="tbtn tbtn-en tbtn-admin" id="btnAdminLoginTop" type="button" lang="en" dir="ltr">Admin Login</button>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    </div>
+  </div>
+  <div class="free-meter" id="freeMeter" role="status" hidden></div>
+</header>
 
-
+<div class="wrap">
+  <div class="app-update-banner no-print" id="appUpdateBanner" role="status" hidden></div>
   <nav class="tabs" aria-label="مراحل">
     <div class="tabs-in" role="tablist">
       <button class="tab" role="tab" data-tab="search" aria-selected="false"><span class="n">1</span><span class="lbl-full">شجرہ تلاش کریں</span><span class="lbl-short">تلاش</span></button>
@@ -99,6 +99,7 @@
       <button class="tab" role="tab" data-tab="print" aria-selected="false"><span class="n">6</span><span class="lbl-full">پرنٹ شیٹ</span><span class="lbl-short">پرنٹ</span></button>
       <button class="tab" role="tab" data-tab="refs" aria-selected="false"><span class="n">7</span><span class="lbl-full">محمدن لا حوالہ جات</span><span class="lbl-short">حوالہ</span></button>
       <button class="tab" role="tab" data-tab="update" aria-selected="false"><span class="n">8</span><span class="lbl-full">اپڈیٹ</span><span class="lbl-short">اپڈیٹ</span></button>
+      <button class="tab" role="tab" data-tab="registry" aria-selected="false"><span class="n">9</span><span class="lbl-full">رجسٹری</span><span class="lbl-short">رجسٹری</span></button>
     </div>
   </nav>
 
@@ -106,7 +107,7 @@
   <section data-pane="search" hidden>
     <div class="panel">
       <h2>شجرہ تلاش کریں</h2>
-      <p class="hint">کسی کا شجرہ دوبارہ چاہیے تو نیا فارم بھرنے کی ضرورت نہیں۔ متوفی کا نام لکھیں، یا کسی بیٹے، بیٹی یا کسی بھی وارث کا نام، یا کسی وارث کا شناختی کارڈ نمبر، یا وہ انتقال نمبر جو پٹواری نے کیس محفوظ کرتے وقت درج کیا تھا — ڈیٹا بیس میں سے اس خاندان کا سابقہ شجرہ نکل آئے گا، ساتھ پچھلے انتقال کا حوالہ بھی، کہ انتقال کس نمبر، کس کھیوٹ اور کس موضع سے ہوا تھا۔ نتیجے پر ”پورا شجرہ کھولیں“ دبائیں تو سارا شجرہ اسی طرح واپس آ جائے گا جیسے محفوظ ہوا تھا، اور ”اسی سے نیا شجرہ بنائیں“ اس کی نقل کھولتا ہے، تاکہ اسی متوفی کا کوئی بیٹا یا بیٹی بعد میں فوت ہو اور نیا شجرہ بنانا پڑے تو پرانا ریکارڈ مٹے بغیر کام آسان ہو جائے۔ اوپر والے ٹیب سے چن لیں کہ تلاش نام سے کرنی ہے یا شناختی کارڈ سے، کارڈ والے خانے میں ڈیش خود لگتے جائیں گے، آپ صرف ہندسے لکھیں۔ نتیجے کے ساتھ ”بند کر دیں“ بھی ہے، اسے دبائیں تو شجرہ بند ہو کر وہی خالی RESET والی اسکرین سامنے آ جائے گی۔ اس ڈیمو میں تلاش صرف Tutorial مثال اور اس ٹیب میں محفوظ کیسوں تک ہے۔</p>
+      <p class="hint">کسی کا شجرہ دوبارہ چاہیے تو نیا فارم بھرنے کی ضرورت نہیں۔ متوفی کا نام لکھیں، یا کسی بیٹے، بیٹی یا کسی بھی وارث کا نام، یا کسی وارث کا شناختی کارڈ نمبر، یا وہ انتقال نمبر جو پٹواری نے کیس محفوظ کرتے وقت درج کیا تھا — ڈیٹا بیس میں سے اس خاندان کا سابقہ شجرہ نکل آئے گا، ساتھ پچھلے انتقال کا حوالہ بھی، کہ انتقال کس نمبر، کس کھیوٹ اور کس موضع سے ہوا تھا۔ نتیجے پر ”پورا شجرہ کھولیں“ دبائیں تو سارا شجرہ اسی طرح واپس آ جائے گا جیسے محفوظ ہوا تھا، اور ”اسی سے نیا شجرہ بنائیں“ اس کی نقل کھولتا ہے، تاکہ اسی متوفی کا کوئی بیٹا یا بیٹی بعد میں فوت ہو اور نیا شجرہ بنانا پڑے تو پرانا ریکارڈ مٹے بغیر کام آسان ہو جائے۔ اوپر والے ٹیب سے چن لیں کہ تلاش نام سے کرنی ہے یا شناختی کارڈ سے، کارڈ والے خانے میں ڈیش خود لگتے جائیں گے، آپ صرف ہندسے لکھیں۔ نتیجے کے ساتھ ”بند کر دیں“ بھی ہے، اسے دبائیں تو شجرہ بند ہو کر وہی خالی RESET والی اسکرین سامنے آ جائے گی۔ گاہک کو صرف اپنے محفوظ کیے ہوئے کیس ملتے ہیں، ایڈمن پورا ڈیٹا بیس دیکھتا ہے۔</p>
       <div class="search-modes" role="group" aria-label="تلاش کا طریقہ چنیں">
         <span class="search-modes-label">تلاش کس سے کرنی ہے؟</span>
         <button type="button" data-search-mode-tab="name" aria-pressed="true">نام سے تلاش کریں</button>
@@ -153,8 +154,42 @@
               <button type="button" data-maslak="hanafi" aria-pressed="false">حنفی</button>
               <button type="button" data-maslak="jafaria" aria-pressed="false">اہلِ تشیع جعفریہ</button>
               <button type="button" data-maslak="christian" aria-pressed="false">عیسائی <span dir="ltr" lang="en">(Succession Act 1925)</span></button>
+              <button type="button" data-maslak="hindu" aria-pressed="false">ہندو <span class="maslak-tab-sub">(صرف ہدایات)</span></button>
             </div>
             <p class="maslak-note" id="maslakNote" role="status"></p>
+          </div>
+          <div class="hindu-law" id="hinduPanel" hidden>
+            <h2>ہندو وراثت — صرف ہدایات اور قانون</h2>
+            <h3>پاکستان میں ہندو وراثت کا کوئی مکمل تحریری قانون نہیں</h3>
+            <p>مسلمانوں یا عیسائیوں جیسا کوئی مکمل قانون ہندوؤں کے لیے موجود نہیں۔ <span dir="ltr" lang="en">Succession Act 1925</span> کی دفعہ 29 اس ایکٹ کے بلا وصیت وراثت والے حصے کو ہندوؤں پر لاگو نہیں کرتی، اس لیے ان کی وراثت عام طور پر ہندو پرسنل لا اور خاندانی رواج سے طے ہوتی ہے۔ یہی وجہ ہے کہ عیسائی والی جدول، یا کوئی بھی تیار جدول، ہندو کیس پر لگانا درست نہیں۔</p>
+
+            <h3>ہر کیس میں حصے ایک جیسے نہیں ہوتے</h3>
+            <p>حصہ طے کرنے سے پہلے یہ باتیں واضح ہونا ضروری ہیں، اور ان میں سے ایک بھی بدل جائے تو وارث اور حصے دونوں بدل سکتے ہیں:</p>
+            <ul class="hindu-list">
+              <li><b>خاندان کا مکتب:</b> خاندان <span dir="ltr" lang="en">Mitakshara</span> مکتب سے ہے یا <span dir="ltr" lang="en">Dayabhaga</span> سے، دونوں کے اصول ایک نہیں۔</li>
+              <li><b>جائیداد کی نوعیت:</b> زمین یا جائیداد آبائی ہے، مشترکہ خاندانی ہے، یا متوفی کی اپنی حاصل کردہ۔ آبائی جائیداد میں حق پیدائش سے بھی بن سکتا ہے، اس لیے یہ سوال سب سے پہلے طے کریں۔</li>
+              <li><b>خاندانی رواج:</b> اس خاندان اور اس علاقے میں تقسیم کا رواج کیا رہا ہے، اور کیا وہ رواج ریکارڈ یا گواہی سے ثابت ہو سکتا ہے۔</li>
+            </ul>
+            <p>صرف رشتے گن کر حصے لکھ دینا اسی لیے خطرناک ہے، کیونکہ رشتوں کی فہرست اکیلی یہ نہیں بتاتی کہ قانون کون سا لگے گا۔</p>
+
+            <h3>وصیت ہو تو معاملہ الگ ہے</h3>
+            <p>وصیت کے معاملے میں <span dir="ltr" lang="en">Succession Act 1925</span> کی کچھ دفعات لاگو ہوتی ہیں، اور مسلمانوں والی ایک تہائی کی حد ہندوؤں پر نہیں لگتی۔ وصیت موجود ہو تو پہلے اس کی اصل نقل حاصل کریں اور اس کی قانونی حیثیت مستند وکیل سے جانچیں، پھر ہی انتقال کی طرف بڑھیں۔ وصیت کی موجودگی میں رواج والی تقسیم خود سے فرض نہ کریں۔</p>
+
+            <h3>شادی کا ثبوت بنیادی کاغذ ہے</h3>
+            <p>بیوہ یا خاوند کا حق ثابت کرنے کے لیے شادی کا ثبوت چاہیے ہوگا۔ اس کے لیے وفاقی <span dir="ltr" lang="en">Hindu Marriage Act 2017</span> اور سندھ کا 2016 کا ہندو شادی ایکٹ اہم ہیں۔ شادی کی رجسٹریشن یا سرٹیفکیٹ موجود ہو تو وہ فائل میں ضرور لگائیں، اور نہ ہو تو دفتر جانے سے پہلے وکیل سے پوچھ لیں کہ ثبوت کس صورت میں قبول ہوگا۔</p>
+
+            <h3>سندھ اور پنجاب کو ایک نہ سمجھیں</h3>
+            <p>سندھ میں برابر وراثت کا مسودہ زیرِ بحث ہے، مگر مسودہ قانون نہیں ہوتا۔ اسے پنجاب کا موجودہ قانون سمجھ کر کسی کیس پر لاگو نہ کریں، اور سندھ کے کیس میں بھی پہلے یہ تصدیق کریں کہ اس وقت نافذ قانون کیا ہے۔ زمین جس صوبے میں ہے، قانون اور رواج بھی وہیں کے دیکھیں۔</p>
+
+            <h3>انتقال سے پہلے یہ کاغذات اور باتیں طے کریں</h3>
+            <ol class="steps hindu-steps">
+              <li><span><b>وفات کا ثبوت۔</b> وفات سرٹیفکیٹ اور متوفی کا شناختی کارڈ، ساتھ خاندان کی مکمل فہرست۔ نادرا کی فیملی رجسٹریشن سرٹیفکیٹ <span dir="ltr" lang="en">(FRC)</span> ہو تو وہ بھی لے لیں۔</span></li>
+              <li><span><b>شادی کا ثبوت۔</b> شادی کی رجسٹریشن یا سرٹیفکیٹ، تاکہ بیوہ یا خاوند کا رشتہ کاغذ سے ثابت ہو۔</span></li>
+              <li><span><b>جائیداد کا ریکارڈ۔</b> فردِ ملکیت اور ریکارڈِ مال سے یہ واضح کریں کہ جائیداد آبائی ہے، مشترکہ خاندانی ہے یا متوفی کی اپنی حاصل کردہ، اور کھیوٹ میں اس کا حق کتنا درج ہے۔</span></li>
+              <li><span><b>وصیت کی صورت۔</b> وصیت ہے یا نہیں، اور ہے تو اس کی اصل نقل کہاں ہے۔ یہ بات تحریری طور پر طے کریں، زبانی دعوے پر نہ رہیں۔</span></li>
+              <li><span><b>مکتب اور رواج۔</b> خاندان کا مکتب اور تقسیم کا رواج لکھ کر طے کریں، کیونکہ حصوں کی بنیاد یہی بنے گی۔</span></li>
+              <li><span><b>مستند وکیل کی تحریری رائے۔</b> ان سب باتوں کے بعد وکیل سے حصوں کی تحریری رائے لیں، اور پٹواری اور تحصیل دار سے ریکارڈ کی تصدیق کر کے پھر انتقال درج کروائیں۔</span></li>
+            </ol>
           </div>
           <div class="deceased-fields">
             <div class="f name-field">
@@ -359,7 +394,7 @@
 
         <div class="panel">
           <h2>گواہان</h2>
-          <p class="hint">انتقال کے بیان پر گواہوں کے دستخط ہوتے ہیں۔ پہلے دستخط کرنے والا جو بھی ہو، نیچے سے اسی پر کلک کر دیں، <b>نمبردار، گواہ، کونسلر یا چیئرمین</b>، پی ڈی ایف پر دستخط کے اوپر وہی نام لکھا آئے گا۔ نام ابھی لکھ دیں یا پرنٹ کے بعد ہاتھ سے بھر لیں۔ <b>پہلے سے محفوظ کیس کا گواہ، نمبردار، کونسلر یا چیئرمین دوبارہ لکھنا نہیں پڑے گا:</b> اس کا پورا شناختی کارڈ نمبر ڈالیں تو نام ولدیت اور حیثیت اس ٹیب کے محفوظ کیسوں سے خود آ جائیں گے، اور نام لکھیں تو محفوظ کیسوں میں ملتے جلتے نام نیچے آ جائیں گے، ایک ہی نام ملے تو اس کا سارا ڈیٹا خود بھر جائے گا اور زیادہ ہوں تو جس پر کلک کریں گے وہی بھر جائے گا۔ ڈیٹا اسی ٹیب کے محفوظ کیسوں میں سے آتا ہے؛ نیا آدمی ہو تو ایک بار لکھ کر Save کر دیں، آئندہ وہ بھی خود آ جائے گا۔</p>
+          <p class="hint">انتقال کے بیان پر گواہوں کے دستخط ہوتے ہیں۔ پہلے دستخط کرنے والا جو بھی ہو، نیچے سے اسی پر کلک کر دیں، <b>نمبردار، گواہ، کونسلر یا چیئرمین</b>، پی ڈی ایف پر دستخط کے اوپر وہی نام لکھا آئے گا۔ نام ابھی لکھ دیں یا پرنٹ کے بعد ہاتھ سے بھر لیں۔ <b>پہلے سے محفوظ کیس کا گواہ، نمبردار، کونسلر یا چیئرمین دوبارہ لکھنا نہیں پڑے گا:</b> اس کا پورا شناختی کارڈ نمبر ڈالیں تو نام ولدیت اور حیثیت سرور سے خود آ جائیں گے، اور نام لکھیں تو سرور پر ملتے جلتے نام نیچے آ جائیں گے، ایک ہی نام ملے تو اس کا سارا ڈیٹا خود بھر جائے گا اور زیادہ ہوں تو جس پر کلک کریں گے وہی بھر جائے گا۔ سرور سے ڈیٹا لاگ اِن کے بعد آپ کے اپنے محفوظ کیسوں میں سے آتا ہے، ایڈمن کو سارے کیس نظر آتے ہیں؛ نیا آدمی ہو تو ایک بار لکھ کر Save کر دیں، آئندہ وہ بھی خود آ جائے گا۔</p>
           <span class="f-label">پہلا دستخط کرنے والا کون ہے؟</span>
           <div class="witness-role-options" id="w1RoleOptions" role="group" aria-label="پہلے گواہ کی حیثیت">
             <button type="button" data-w1-role="numberdar" aria-pressed="false">نمبردار</button>
@@ -393,7 +428,7 @@
 
         <div class="panel" id="presentHeirPanel">
           <h2>حاضر وارث</h2>
-          <p class="hint">شجرہ بنوانے والا سب سے آخر میں آتا ہے، گواہان کے بعد، کیونکہ اس کا نام انہی وارثان میں سے چننا ہوتا ہے جو اوپر درج ہو چکے ہوں۔ نام لکھتے ہی درج شدہ وارثان سامنے آ جائیں گے، جسے چنیں گے اس کا شناختی کارڈ نمبر بھی شجرے سے خود آ جائے گا، اور نمبر ہاتھ سے بدلنا ہو تو وہ بھی ہو سکتا ہے۔ اس کا موبائل نمبر بھی ساتھ ہی لکھ دیں، پورے گیارہ ہندسے، اس سے زیادہ کوئی نمبر اس خانے میں نہیں آئے گا اور وقفہ خود لگ جائے گا، وہ کیس کے ساتھ اس ٹیب میں رہے گا اور درخواست میں حاضر وارث کی تفصیل کے ساتھ خود آ جائے گا، تاکہ دفتر کو رابطے کے لیے نمبر الگ سے نہ ڈھونڈنا پڑے؛ بیانِ حلفی کی تحریر میں موبائل نمبر نہیں آئے گا۔ حاضر وارث درخواست میں العارض اور بیانِ حلفی میں حلف دہندہ ہوگا، اس لیے یہ خانے بھرنا نہ بھولیں۔ آخر میں <b>Save</b> دبا دیں، متوفی، موضع، رقبہ، سارے وارثان، شاخیں، گواہان اور حاضر وارث سمیت کیس کا سارا ڈیٹا ایک ساتھ اس ڈیمو ٹیب میں محفوظ ہو جائے گا، ریفریش پر نہیں رہے گا۔</p>
+          <p class="hint">شجرہ بنوانے والا سب سے آخر میں آتا ہے، گواہان کے بعد، کیونکہ اس کا نام انہی وارثان میں سے چننا ہوتا ہے جو اوپر درج ہو چکے ہوں۔ نام لکھتے ہی درج شدہ وارثان سامنے آ جائیں گے، جسے چنیں گے اس کا شناختی کارڈ نمبر بھی شجرے سے خود آ جائے گا، اور نمبر ہاتھ سے بدلنا ہو تو وہ بھی ہو سکتا ہے۔ اس کا موبائل نمبر بھی ساتھ ہی لکھ دیں، پورے گیارہ ہندسے، اس سے زیادہ کوئی نمبر اس خانے میں نہیں آئے گا اور وقفہ خود لگ جائے گا، وہ کیس کے ساتھ سرور پر محفوظ رہے گا اور درخواست میں حاضر وارث کی تفصیل کے ساتھ خود آ جائے گا، تاکہ دفتر کو رابطے کے لیے نمبر الگ سے نہ ڈھونڈنا پڑے؛ بیانِ حلفی کی تحریر میں موبائل نمبر نہیں آئے گا۔ حاضر وارث درخواست میں العارض اور بیانِ حلفی میں حلف دہندہ ہوگا، اس لیے یہ خانے بھرنا نہ بھولیں۔ آخر میں <b>Save</b> دبا دیں، متوفی، موضع، رقبہ، سارے وارثان، شاخیں، گواہان اور حاضر وارث سمیت کیس کا سارا ڈیٹا ایک ساتھ سرور پر محفوظ ہو جائے گا۔</p>
           <div class="fields two present-heir-fields">
             <label class="f"><span>حاضر وارث کا نام (شجرہ بنوانے والا)</span><input type="text" id="c_presentHeir" list="presentHeirList" autocomplete="off"><datalist id="presentHeirList"></datalist></label>
             <div class="f cnic-field" data-cnic-key="presentHeirCnic">
@@ -407,7 +442,7 @@
             <label class="f"><span>حاضر وارث کا موبائل نمبر</span><input type="tel" id="c_presentHeirMobile" inputmode="tel" autocomplete="off" dir="ltr" maxlength="12" title="گیارہ ہندسے، جیسے 0300 1234567"></label>
           </div>
           <div class="row-actions present-heir-save">
-            <button class="btn" id="btnSaveCaseEnd" type="button"><span dir="ltr" lang="en">Save</span> — سارا ڈیٹا اس ڈیمو ٹیب میں محفوظ کریں</button>
+            <button class="btn" id="btnSaveCaseEnd" type="button"><span dir="ltr" lang="en">Save</span> — سارا ڈیٹا سرور پر محفوظ کریں</button>
             <span class="fine present-heir-save-msg" id="presentHeirSaveMsg" role="status"></span>
           </div>
         </div>
@@ -421,6 +456,11 @@
 
   <!-- ============ 2 : TREE ============ -->
   <section data-pane="tree" hidden>
+    <div class="panel hindu-only">
+      <h2>شجرہ نسب — ہندو ٹیب میں صرف ہدایات ہیں</h2>
+      <p>ہندو ٹیب چنا ہوا ہے، اس لیے یہاں شجرہ نہیں بنے گا۔ پاکستان میں ہندو وراثت کی کوئی ایک طے شدہ جدول نہیں، حصے ہندو پرسنل لا، خاندان کے مکتب، آبائی جائیداد کی نوعیت اور رواج سے طے ہوتے ہیں، اس لیے سافٹ ویئر یہاں کوئی شجرہ نہیں کھینچتا۔ ہدایات پڑھ لیں، اور حساب والا کیس چاہیے ہو تو کیس والے خانے میں اوپر سے حنفی، اہلِ تشیع جعفریہ یا عیسائی چن لیں۔</p>
+      <div class="row-actions no-print"><button class="btn" type="button" data-hindu-go>ہندو ہدایات اور قانون پڑھیں</button></div>
+    </div>
     <div class="panel">
       <h2>شجرہ نسب</h2>
       <p class="hint">مرحوم کے خانے میں صرف ان کا اپنا نام آتا ہے، ولدیت ساتھ نہیں لکھی جاتی، کیونکہ والد اوپر اپنے خانے میں مرحوم کے بالکل اوپر کھڑے ہوتے ہیں اور والدہ ان کے دائیں طرف، بالکل بیوہ کی طرح۔ والد یا والدہ وارثوں میں شامل ہوں تو ان کا حصہ اور حیثیت بھی اسی جگہ آ جاتے ہیں، اور شامل نہ بھی ہوں تو دونوں شجرے اور پی ڈی ایف میں نظر آتے ہیں۔ اس کے نیچے درمیان میں مرحوم اور نیچے اولاد، دائیں سے بائیں پہلے بیٹے، بڑا بیٹا سب سے پہلے، اور ان کے بعد بیٹیاں۔ ہر وارث کے خانے میں اس کا حصہ بھی لکھا ہے، جہاں بھی بیوی یا بیوہ اپنے خاوند کے ساتھ آئے، وہ اس کے ساتھ ہی رہتی ہے تاکہ جوڑا ایک نظر میں پہچانا جائے۔ پہلی بیوی مرحوم کی دائیں طرف آتی ہے، پہلے فوت شدہ بیٹے کی بیوہ بھی اپنے خاوند کی دائیں طرف ہی کھڑی ہوتی ہے اور اس کی اولاد ان کے نیچے، اور دوسری بیوی ہو تو وہ اسی طرح مرحوم کی بائیں طرف آتی ہے، تیسری اور چوتھی بیوی اسی بائیں طرف آگے بڑھتی جاتی ہیں۔ بیٹی اپنے نشان میں آتی ہے، اوپر چھوٹی ڈنڈی اور نیچے دو ڈھلوان لکیریں، اور اس کا نام اسی نشان کے اندر لکھا ہوتا ہے۔ بیٹے کا خانہ اور بیٹی کا نشان ایک ہی چوڑائی اور ایک ہی اونچائی کے ہیں، دونوں ایک ہی لائننگ میں کھڑے ہوتے ہیں، اوپر سے بھی اور نیچے سے بھی، اور نام بھی ایک ہی سیدھ میں آتے ہیں، کوئی بیٹی بیٹوں سے نیچے نہیں جاتی۔</p>
@@ -442,13 +482,18 @@
 
   <!-- ============ 3 : SHARES ============ -->
   <section data-pane="shares" hidden>
+    <div class="panel hindu-only">
+      <h2>حصوں کی تقسیم — ہندو ٹیب میں صرف ہدایات ہیں</h2>
+      <p>ہندو ٹیب چنا ہوا ہے، اس لیے یہاں حصے اور سہام نہیں نکلیں گے۔ <span dir="ltr" lang="en">Succession Act 1925</span> کی دفعہ 29 بلا وصیت وراثت والا حصہ ہندوؤں پر لاگو نہیں کرتی، اور <span dir="ltr" lang="en">Mitakshara</span> یا <span dir="ltr" lang="en">Dayabhaga</span> مکتب، آبائی جائیداد اور رواج بدلتے ہی حصے بدل جاتے ہیں۔ بغیر تصدیق کے جدول لگا دینا انتقال میں نقصان ہو سکتا ہے، اس لیے حساب اگلی اپڈیٹ میں بنیاد طے ہونے کے بعد ہی آئے گا۔</p>
+      <div class="row-actions no-print"><button class="btn" type="button" data-hindu-go>ہندو ہدایات اور قانون پڑھیں</button></div>
+    </div>
     <div class="panel" id="sharesPanel"></div>
     <div class="panel">
       <h3>حساب کن اصولوں پر ہوا ہے</h3>
       <ul class="rules fine">
         <li>تقسیم اسی مسلک کے قانون سے ہوتی ہے جو کیس میں چنا جائے، اور بیان میں اسی مسلک کا نوٹ پرنٹ شیٹ پر چھپتا ہے؛ حوالہ جات کا خانہ پی ڈی ایف پر نہیں چھپتا۔ نیچے والے حنفی اصول صرف اس وقت لاگو ہیں جب مسلک حنفی چنا ہو۔</li>
         <li>حنفی حساب کی بنیاد ملا کی محمدن لا <span dir="ltr">(D. F. Mulla, Principles of Mahomedan Law, Chapter 6)</span> کا چھٹا باب (باب نمبر 6) (وراثت کے عمومی اصول) ہے، اور اسی تسلسل میں حنفی تقسیم کے پیرا 61 وارثوں کی قسمیں، 63 ذوی الفروض کی جدول، 64 عول، 65 عصبہ، 66 ردّ۔ تفصیل اوپر والے "محمدن لا حوالہ جات" ٹیب میں ہے۔</li>
-        <li>مسلک اہلِ تشیع جعفریہ چنا جائے تو تقسیم طبقوں سے ہوتی ہے: والدین یا اولاد ہوں تو دادا دادی اور بھائی بہن وارث نہیں بنتے، عول نہیں ہوتا اور کمی بیٹیوں یا بہنوں پر پڑتی ہے۔ مسلک عیسائی چنا جائے تو <span dir="ltr" lang="en">Succession Act 1925</span> کی دفعہ 33 سے 48 چلتی ہیں، اولاد کو بیٹا بیٹی برابر۔ تینوں کی تفصیل حوالہ جات والے ٹیب میں الگ الگ لکھی ہے۔</li>
+        <li>مسلک اہلِ تشیع جعفریہ چنا جائے تو تقسیم طبقوں سے ہوتی ہے: والدین یا اولاد ہوں تو دادا دادی اور بھائی بہن وارث نہیں بنتے، عول نہیں ہوتا اور کمی بیٹیوں یا بہنوں پر پڑتی ہے۔ مسلک عیسائی چنا جائے تو <span dir="ltr" lang="en">Succession Act 1925</span> کی دفعہ 33 سے 48 چلتی ہیں، اولاد کو بیٹا بیٹی برابر۔ تینوں کی تفصیل حوالہ جات والے ٹیب میں الگ الگ لکھی ہے۔ چوتھا ٹیب ہندو کا ہے، مگر اس میں صرف ہدایات اور قانون ہے، حساب نہیں، کیونکہ پاکستان میں ہندو وراثت کی کوئی ایک طے شدہ جدول نہیں؛ حساب کی بنیاد اگلی اپڈیٹ میں طے ہوگی۔</li>
         <li>حنفی میں دادا کی موجودگی میں بھائی بہن محجوب مانے گئے ہیں، یہ امام ابو حنیفہ رحمہ اللہ کا قول ہے اور برصغیر میں اسی پر عمل ہے۔</li>
         <li>حنفی میں حصے ترکہ سے بڑھ جائیں تو عول ہوتا ہے، یعنی سب مقررہ حصے اسی نسبت سے کم ہو جاتے ہیں۔ حصے کم رہ جائیں اور عصبہ کوئی نہ ہو تو ردّ ہوتا ہے، بقایا میاں بیوی کے سوا باقی وارثوں کو واپس مل جاتا ہے۔</li>
         <li>مسلمان کیس میں فوت شدہ بیٹے یا بیٹی کی اولاد کو مسلم عائلی قوانین 1961 کی دفعہ 4 کے تحت اپنے والد یا والدہ کا حصہ دیا گیا ہے، ان کے درمیان بیٹے کو بیٹی سے دگنا؛ عیسائی کیس میں یہی شاخ <span dir="ltr" lang="en">Succession Act 1925</span> کی دفعہ 40 سے آتی ہے اور شاخ کے اندر سب برابر ہوتے ہیں۔</li>
@@ -461,6 +506,11 @@
 
   <!-- ============ 4 : QUICK ============ -->
   <section data-pane="quick" hidden>
+    <div class="panel hindu-only">
+      <h2>تیز کیلکولیٹر — ہندو ٹیب میں صرف ہدایات ہیں</h2>
+      <p>ہندو ٹیب چنا ہوا ہے، اس لیے تیز کیلکولیٹر بھی کوئی حصہ نہیں نکالے گا۔ صرف رشتے گن کر ہندو وراثت کا حصہ لکھ دینا درست نہیں، کیونکہ پہلے مکتب، آبائی جائیداد کی نوعیت، وصیت اور خاندانی رواج طے کرنا پڑتا ہے۔ ہدایات میں یہ سب ترتیب سے لکھا ہے۔</p>
+      <div class="row-actions no-print"><button class="btn" type="button" data-hindu-go>ہندو ہدایات اور قانون پڑھیں</button></div>
+    </div>
     <div class="grid-main">
       <div class="panel">
         <h2>تیز کیلکولیٹر</h2>
@@ -469,6 +519,7 @@
           <button type="button" data-quick-maslak="hanafi" aria-pressed="true">حنفی</button>
           <button type="button" data-quick-maslak="jafaria" aria-pressed="false">اہلِ تشیع جعفریہ</button>
           <button type="button" data-quick-maslak="christian" aria-pressed="false">عیسائی <span dir="ltr" lang="en">(Succession Act 1925)</span></button>
+          <button type="button" data-quick-maslak="hindu" aria-pressed="false">ہندو <span class="maslak-tab-sub">(صرف ہدایات)</span></button>
         </div>
         <div class="seg" id="quickGender" style="margin-bottom:14px">
           <button type="button" data-g="male" aria-pressed="true">مرحوم مرد تھے</button>
@@ -485,6 +536,11 @@
 
   <!-- ============ 5 : PRINT ============ -->
   <section data-pane="print" hidden>
+    <div class="panel hindu-only">
+      <h2>پرنٹ شیٹ — ہندو ٹیب میں صرف ہدایات ہیں</h2>
+      <p>ہندو ٹیب چنا ہوا ہے، اس لیے پرنٹ شیٹ، درخواست، بیانِ حلفی اور <span dir="ltr" lang="en">PDF</span>، کچھ بھی نہیں نکلے گا۔ جب تک ہندو حساب کی بنیاد — پنجاب کا رواج، <span dir="ltr" lang="en">Mitakshara</span> کے اصول، سندھ کی صورت یا مستند وکیل کا فیصلہ — طے نہیں ہو جاتی، سافٹ ویئر کاغذ پر کوئی غیر مصدقہ حصہ نہیں لکھے گا۔</p>
+      <div class="row-actions no-print"><button class="btn" type="button" data-hindu-go>ہندو ہدایات اور قانون پڑھیں</button></div>
+    </div>
     <div class="panel no-print">
       <h2 class="print-title">پرنٹ شیٹ، مکمل شیٹ بھی یہیں ہے</h2>
       <div class="doc-tabs" role="tablist" aria-label="کاغذ چنیں">
@@ -694,7 +750,7 @@
       <div class="update-top" style="grid-template-columns:150px minmax(0,1fr)">
         <div class="version-box">
           <span class="k">موجودہ ورژن</span>
-          <span class="v" id="appVersion">1.0</span>
+          <span class="v" id="appVersion">4.1</span>
         </div>
         <div>
           <h3>ورژن کی ترتیب</h3>
@@ -703,23 +759,124 @@
         </div>
       </div>
       <div class="ok-box" id="userUpdateBox" style="margin-top:14px"></div>
-      <p class="fine">یہ اسٹیٹک ڈیمو ہے، اس میں خودکار اپڈیٹ نہیں آتی۔ نیا ورژن GitHub Pages پر شائع ہونے سے اسی لنک پر نظر آئے گا۔</p>
+      <p class="fine">ایپ کھلتے ہی اور کھلی رہنے کے دوران بھی سرور سے خود پوچھتی رہتی ہے کہ نیا ورژن آیا ہے یا نہیں۔ اپڈیٹ آئے تو اسکرین کے نیچے سبز پٹی آ جائے گی، ”اپڈیٹ آ گئی ہے، اپڈیٹ کر لیں“، اور اس کے بٹن پر ایک کلک سے سارا کام خود ہو جائے گا: پہلے کھلا کیس سرور پر Save ہوگا، پھر نیا ورژن سرور سے ڈاؤن لوڈ ہوگا اور ایپلیکیشن اپڈیٹ ہو کر اسی میں کھل جائے گی۔ الگ سے کچھ انسٹال نہیں کرنا پڑے گا، اور آپ کے کیس، سبسکرپشن اور درج ڈیوائسیں ویسے ہی رہیں گی۔</p>
     </div>
 
     <div class="panel" id="adminLoginTeaser">
       <h3>ایڈمن لاگ اِن</h3>
-      <p class="hint">اندر کی ساری چیزیں، ادائیگیوں کا ریکارڈ، گاہک، ڈیوائسیں اور Redeem Code بنانا، صرف ایڈمن کو نظر آتی ہیں۔ لاگ اِن اس کی اپنی واضح اسکرین پر ہے، اور <span dir="ltr" lang="en">Admin Login</span> کا بٹن صفحے کے بالکل آخر میں نیچے ہے، گاہکوں کے راستے سے الگ۔</p>
+      <p class="hint">اندر کی ساری چیزیں، ادائیگیوں کا ریکارڈ، گاہک، ڈیوائسیں اور Redeem Code بنانا، صرف ایڈمن کو نظر آتی ہیں۔ لاگ اِن اس کی اپنی واضح اسکرین پر ہے، اور <span dir="ltr" lang="en">Admin Login</span> کا بٹن اوپر والے ٹول بار میں ہے۔</p>
       <div class="row-actions"><button class="btn" id="btnAdminLoginGo" type="button">ایڈمن کا محفوظ لاگ اِن کھولیں</button></div>
     </div>
 
-    </section>
+    <div id="adminArea" hidden>
+      <div class="admin-bar">
+        <span><b>ایڈمن پینل</b> · راؤ عتیق احمد خان · <span class="admin-email">Talhaattique@gmail.com</span></span>
+        <button class="btn ghost small" id="btnAdminLogout" type="button">ایڈمن پینل بند کریں</button>
+      </div>
+
+      <div class="panel">
+        <h3>Redeem Code بنائیں — ایک بندہ، ایک کوڈ، ایک مہینہ</h3>
+        <p class="hint">جس نے 1000 روپے بھیج کر ثبوت دے دیا، اس کی تفصیل یہاں لکھ کر کوڈ بنائیں۔ ہر بار نیا منفرد کوڈ بنے گا، کبھی پرانا دہرایا نہیں جائے گا۔ پھر ”واٹس ایپ پر بھیجیں“ دبائیں، کوڈ اسی بندے کے واٹس ایپ پر لکھا ہوا کھل جائے گا۔ وہ اوپر والے ”Redeem Code“ سے کوڈ Redeem کرے گا تو اسی لمحے سے اس کا پورا ایک مہینہ، 30 دن، شروع ہو جائے گا۔ کوڈ اسی کی ای میل سے جڑا ہوتا ہے، ایک ہی بار چلتا ہے، اور آگے کسی کو بھیجنے سے کام نہیں کرتا، اس لیے سیکیورٹی مضبوط رہتی ہے اور ہر بندے کا مہینہ اسی کا رہتا ہے۔</p>
+        <div class="fields">
+          <label class="f"><span>گاہک کا نام</span><input type="text" id="rcName"></label>
+          <label class="f"><span>گاہک کی ای میل</span><input type="email" id="rcEmail"></label>
+          <label class="f"><span>گاہک کا واٹس ایپ نمبر</span><input type="tel" id="rcMobile"></label>
+        </div>
+        <div class="row-actions">
+          <button class="btn" id="btnGenCode" type="button">نیا Redeem Code بنائیں</button>
+          <span class="fine" id="rcMsg" role="status"></span>
+        </div>
+        <div id="rcIssued"></div>
+        <h3 style="margin-top:16px">سرور پر درج سارے کوڈ</h3>
+        <p class="hint" style="margin-bottom:4px">ہر کوڈ سرور پر مستقل محفوظ ہے: کس کے لیے بنا، کب بنا، لگا یا نہیں، اور مہینہ کب ختم ہوگا۔ صفحہ بند کر کے دوبارہ کھولیں تو بھی یہی فہرست ملے گی۔ ضرورت پڑے تو کسی جاری شدہ کوڈ کو یہیں سے بند بھی کر سکتے ہیں۔</p>
+        <div id="rcList"><div class="empty">ابھی کوئی کوڈ نہیں بنایا۔ اوپر گاہک کی تفصیل لکھ کر پہلا کوڈ بنائیں۔</div></div>
+      </div>
+
+      <div class="panel">
+        <h3>ادائیگیاں اور ریکارڈ</h3>
+        <p class="hint" style="margin-bottom:2px">ایڈمن Gmail <span class="admin-email">Talhaattique@gmail.com</span> لگا دی گئی ہے۔ ادائیگی کا سارا ڈیٹا اسی پر جائے گا: کس نے، کس ای میل اور واٹس ایپ نمبر سے، کس اکاؤنٹ میں 1000 روپے بھیجے، ٹرانزیکشن آئی ڈی اور اسکرین شاٹ۔ Subscription میں ”Gmail پر ثبوت بھیجیں“ والا بٹن یہی تفصیل لکھ کر اسی Gmail پر ای میل تیار کر دیتا ہے، اور واٹس ایپ والا بٹن وہی بات آپ کے واٹس ایپ پر لے آتا ہے۔ مفت 3 شجرے ای میل، ڈیوائس اور انٹرنیٹ پتے (IP) تینوں سے گنے جائیں گے، اس لیے ایک بندہ نئی ای میل بنا کر بار بار مفت نہیں لے سکے گا۔</p>
+        <div class="ok-box"><b>ادائیگی کے اکاؤنٹ سرور والے ورژن میں لگ چکے ہیں:</b> جاز کیش <span dir="ltr">03006376316</span>، میزان بینک تلمبہ برانچ، عتیق احمد خان، اکاؤنٹ <span dir="ltr">12710105309116</span>، IBAN <span dir="ltr">PK39MEZN0012710105309116</span>، اور سادہ پے <span dir="ltr">03006376316</span>۔ <b>عسکری بینک کی تفصیل ابھی باقی ہے</b>، اس لیے وہاں صاف لکھا ہے کہ تفصیل آنے تک اس راستے سے ادائیگی نہ کریں، کوئی نمبر گھڑا نہیں گیا۔ گاہک کو Subscription میں قیمت اور Redeem Code ڈالنے کا خانہ نظر آتا ہے، یہ تفصیل صرف آپ ایڈمن کو دکھائی دیتی ہے۔</div>
+      </div>
+
+      <div class="panel">
+        <h3>ڈیٹا صرف ایڈمن کے پاس — راؤ صاحب کا طے شدہ فیصلہ</h3>
+        <p class="hint" style="margin-bottom:2px"><b>فیصلہ ہو چکا ہے، یہ اب کھلا سوال نہیں ہے:</b> لائیو نظام میں سارا ڈیٹا صرف راؤ ایڈمن کے کلاؤڈ میں محفوظ ہوگا۔ صارف کے پاس اپنے ڈیٹا کی کوئی کاپی محفوظ نہیں ہوگی، نہ اس کی Gmail میں، نہ اس کے Google Drive میں، اور نہ ہی اسے بیک اپ ڈاؤن لوڈ کرنے کی راہ ملے گی۔ جس کو بیک اپ یا بحالی (restore) چاہیے ہوگی، وہ راؤ صاحب سے ہی ملے گی۔</p>
+        <ol class="steps">
+          <li><span><b>سب کا ڈیٹا ایک ہی جگہ، ایڈمن کے پاس۔</b> ہر صارف کے کیس سرور پر راؤ صاحب کے اکاؤنٹ کے تحت محفوظ ہوں گے اور ہر کیس اس صارف کی ای میل سے جڑا ہوگا، تاکہ ایڈمن پینل سے کسی بھی صارف کا ڈیٹا نکالا اور بحال کیا جا سکے۔ صارف صرف اپنا کام کرے گا، ڈیٹا کی ملکیت اور اختیار ایڈمن کے پاس رہے گا۔</span></li>
+          <li><span><b>ڈیٹا کی ترتیب ڈیجیٹل اور ہلکی ہوگی، تاکہ جگہ زیادہ نہ گھرے۔</b> ہر کیس صرف اصل انٹریوں کی صورت میں محفوظ ہوگا، یعنی نام، رشتے، رقبہ اور تاریخیں، جبکہ شجرے کی تصویر، حصے اور پرنٹ شیٹ ضرورت پڑنے پر انہی انٹریوں سے دوبارہ بن جائیں گے۔ بھاری تصویریں اور تیار شدہ صفحے ہر کیس کے ساتھ محفوظ نہیں ہوں گے، اس لیے ہزاروں کیس بھی تھوڑی سی جگہ لیں گے۔</span></li>
+          <li><span><b>اس کے لیے سرور والا لائیو نظام چاہیے۔</b> سرور، ڈیٹا بیس، صارف لاگ اِن اور اصل ایڈمن تالا، وہی چیزیں جو Redeem Code کے مستقل ریکارڈ کے لیے بھی درکار ہیں۔ اصل تالا آتے ہی یہ بھی نافذ ہو سکے گا کہ صارف کو اپنے ڈیٹا کی فائل نہ ملے، کیونکہ بغیر سرور کے صفحے میں ایسی پابندی صرف دکھاوا ہوگی، اصل روک نہیں۔</span></li>
+        </ol>
+        <div class="ok-box"><b>اس ورژن میں یہ نافذ ہو چکا ہے:</b> کیس اب سیدھا سرور پر آپ کے کلاؤڈ میں جاتا ہے، گاہک کو اپنے ڈیٹا کی کوئی فائل نہیں ملتی، اور بیک اپ یا بحالی صرف اسی ایڈمن پینل سے ملتی ہے۔ اوپر ”ایڈمن کے کلاؤڈ میں سارا ڈیٹا“ میں ہر کیس، اس کا مالک اور اس کا حجم نظر آئے گا، حذف شدہ کیس بھی وہیں رہے گا۔ یہ ابھی Muse کے اندر کا آزمائشی ورژن ہے، عوامی لنک نہیں بنا اور کچھ شائع نہیں ہوا۔</div>
+      </div>
+
+      <div class="panel" id="securityPanel">
+        <h3>سیکیورٹی اور رسائی — ایک Redeem Code، دو رسائیاں</h3>
+        <p class="hint" style="margin-bottom:2px"><b>راؤ صاحب کا طے شدہ اصول:</b> ہر Redeem Code پر صرف دو رسائیاں ملیں گی، ایک گاہک کے اپنے کمپیوٹر کی اور ایک اس کے اپنے موبائل کی، اس سے زیادہ نہیں۔ لائیو نظام میں جب کوئی پہلی بار کوڈ لگائے گا تو سرور اس ڈیوائس کی شناخت اپنے پاس درج کر لے گا اور وہ جگہ اسی ڈیوائس سے بندھ جائے گی۔ اس کے بعد دوسرے کمپیوٹر پر سافٹ ویئر نہیں چلے گا، اور دوسرے موبائل پر بھی نہیں چلے گا۔ <b>دوسری ڈیوائس میں اس کی اپنی Gmail لاگ اِن ہو تب بھی نہیں چلے گا،</b> کیونکہ Gmail صرف بندے کو پہچانتی ہے، چلنے کی اجازت سرور درج شدہ ڈیوائس کو دیکھ کر دے گا۔ ڈیوائس بدلنی ہو، کمپیوٹر خراب ہو جائے یا موبائل نیا آ جائے، تو جگہ خالی کرنا صرف آپ ایڈمن کے ہاتھ میں ہوگا، گاہک خود اپنی جگہ نہیں چھڑوا سکے گا۔</p>
+        <ol class="steps">
+          <li><span><b>دو جگہیں، بس۔</b> ایک کمپیوٹر کی اور ایک موبائل کی۔ تیسری ڈیوائس سرور سے انکار پا کر واپس آ جائے گی، چاہے کوڈ بھی درست ہو اور Gmail بھی اسی بندے کی ہو۔</span></li>
+          <li><span><b>فیصلہ سرور کرے گا، ڈیوائس خود نہیں۔</b> کوڈ، مدت اور درج شدہ ڈیوائسیں سرور کے ریکارڈ میں رہیں گی، اس لیے ڈیوائس کی گھڑی بدلنے، براؤزر صاف کرنے یا فائل کاپی کر کے دوسری جگہ لے جانے سے مہینہ نہیں بڑھے گا اور نہ نئی ڈیوائس کھلے گی۔</span></li>
+          <li><span><b>ڈیٹا صرف آپ کے پاس رہے گا۔</b> ہر گاہک کو صرف اپنا ڈیٹا نظر آئے گا، کسی اور کا نہیں، اور سارا ڈیٹا آپ ایڈمن کے کلاؤڈ میں محفوظ ہوگا جیسا پہلے طے ہو چکا ہے۔ آمد و رفت خفیہ (encrypted) راستے سے ہوگی، سرور پر باقاعدہ بیک اپ رہے گا، اور کس نے کب لاگ اِن یا ڈیوائس درج کرانے کی کوشش کی، اس کا ریکارڈ بھی رہے گا تاکہ غلط کوشش پکڑی جا سکے۔</span></li>
+          <li><span><b>غلط کوششوں پر روک لگے گی۔</b> بار بار غلط کوڈ یا غلط لاگ اِن آزمانے والے کو سرور کچھ دیر کے لیے روک دے گا، اور ایڈمن پینل صرف آپ کی Gmail پر بھیجے گئے کوڈ سے کھلے گا، صرف Gmail لکھ دینے سے نہیں۔</span></li>
+          <li><span><b>ہر ڈیوائس کو اسی کا ورژن ملے گا۔</b> درج شدہ موبائل پر موبائل ورژن کھلے گا، جو چھوٹی سکرین کے ناپ کا ہوگا، اور درج شدہ لیپ ٹاپ یا کمپیوٹر پر پورا لیپ ٹاپ ورژن، بڑی سکرین کے ساتھ پھیلا ہوا۔ یہ حصہ ڈیمو میں ابھی بھی اصل میں کام کر رہا ہے، کیونکہ صفحہ سکرین کا سائز دیکھ کر خود اسی ناپ میں ڈھل جاتا ہے، موبائل پر بھی اور لیپ ٹاپ پر بھی۔</span></li>
+        </ol>
+        <div class="note-box"><b>سچی بات، وعدے سے پہلے:</b> دنیا کا کوئی سافٹ ویئر ایسا نہیں بن سکتا جسے کوئی کبھی کاپی یا تبدیل نہ کر سکے، اس لیے یہاں یہ دعویٰ نہیں کیا جائے گا۔ اصل حفاظت اسی میں ہے کہ قیمتی چیز، یعنی ڈیٹا، کوڈ اور چلنے کی اجازت، سرور پر رہے اور ہر بار وہیں چیک ہو۔ <b>اس ورژن میں فیصلے واقعی سرور کرتا ہے:</b> مفت گنتی، کوڈ کا ایک ہی بار چلنا اور دوسری ڈیوائس کا رکنا، یہ سب صفحے کا کوڈ بدل کر نہیں توڑا جا سکتا۔ ڈیوائس کی شناخت براؤزر کی خصوصیات کے ہیش سے بنتی ہے، یہ موبائل کا IMEI نہیں ہوتا، اس لیے نیا براؤزر یا بڑی تبدیلی کبھی کبھی نئی ڈیوائس لگ سکتی ہے؛ اسی لیے جگہ خالی کرنا آپ ایڈمن کے ہاتھ میں رکھا ہے۔ انٹرنیٹ پتا (IP) Muse کے اندر دستیاب نہیں، عوامی ہوسٹنگ پر وہ بھی ریکارڈ میں آ جائے گا۔</div>
+        <h3 style="margin-top:16px">اصل آزمائش کیسے کریں</h3>
+        <p class="hint" style="margin-bottom:0">فرضی ماڈل اب نہیں رہا، کیونکہ سرور اصل میں روکتا ہے۔ ایک گاہک کا اکاؤنٹ بنا کر اسی ڈیوائس سے لاگ اِن کریں، پھر وہی Gmail اور درست پاس ورڈ دوسرے موبائل یا دوسرے براؤزر میں آزمائیں، سرور انکار کر دے گا اور وہ کوشش اوپر والے حالیہ ریکارڈ میں ”دوسری ڈیوائس روکی گئی“ لکھ کر آ جائے گی۔ جگہ خالی کرنی ہو تو اوپر گاہک کے نام کے ساتھ وہی بٹن ہے۔</p>
+      </div>
+
+      <div class="panel">
+        <h3>اپڈیٹ کی اندرونی تفصیل</h3>
+        <p class="hint">اپڈیٹ کا نظام اب چالو ہے۔ سرور اپنے ورژن کا نمبر اپنے پاس رکھتا ہے، اور ہر کھلا موبائل یا کمپیوٹر اس سے پوچھتا رہتا ہے کہ نیا ورژن آیا ہے یا نہیں، کھلتے وقت بھی اور کھلا رہنے کے دوران بھی۔ جیسے ہی آپ نئی اپڈیٹ سرور پر لگائیں گے، پرانے ورژن پر بیٹھے ہر صارف کو خود نظر آ جائے گا کہ ”اپڈیٹ آ گئی ہے، اپڈیٹ کر لیں“، اور ایک کلک پر اس کا کھلا کیس پہلے Save ہو کر نیا ورژن سرور سے ڈاؤن لوڈ ہو جائے گا اور ایپلیکیشن اپڈیٹ ہو جائے گی۔ یہ ابھی Muse کے اندر کا آزمائشی ورژن ہے اور آپ کی منظوری کے بغیر عوامی لنک نہیں بنا؛ ہوسٹنگ پر جانے کے بعد بھی یہی نظام وہاں اسی طرح چلے گا۔</p>
+        <div class="update-facts">
+          <div class="stat"><div class="v"><span class="en" id="updateDate">23/12/2026</span></div><div class="k">آخری اپڈیٹ کی تاریخ</div></div>
+          <div class="stat"><div class="v"><span class="en" id="updateTime">12:15 AM</span></div><div class="k">آخری اپڈیٹ کا وقت، پاکستان</div></div>
+          <div class="stat"><div class="v"><span class="en" id="nextVersion">4.5</span></div><div class="k">اگلی اپڈیٹ کا ورژن</div></div>
+          <div class="stat"><div class="v" style="font-family:'Jameel Noori Nastaleeq',serif">سرور سے چالو</div><div class="k">خودکار اپڈیٹ کی حالت</div></div>
+        </div>
+        <p class="fine" style="margin-top:8px">ورژن کی ترتیب یہی رہے گی: 4.9 کے بعد 5.0، پھر 5.1، 5.5 اور 5.9، اور اس کے بعد 6.0۔ ہر اپڈیٹ کے ساتھ اوپر تاریخ اور وقت بھی بدل جائے گا، تاکہ پرانا اور نیا ورژن کبھی گڈمڈ نہ ہوں۔</p>
+        <div class="row-actions">
+          <button class="btn" id="btnCheckUpdate" type="button">اپڈیٹ چیک کریں</button>
+          <span class="fine" id="updateCheckedAt"></span>
+        </div>
+        <div class="note-box update-status" id="updateStatus" hidden role="status"></div>
+        <div class="ok-box" id="updateLinkBox" style="margin-top:12px"><b>اپڈیٹ سرور سے خود اترتی ہے:</b> کوئی الگ فائل یا لنک نہیں لگا ہوا، اس لیے اپڈیٹ کا بٹن دبتے ہی ایپ اسی سرور سے نیا ورژن ڈاؤن لوڈ کر کے اسی میں کھل جائے گی۔</div>
+        <div class="update-link-row" style="margin-top:14px">
+          <label class="f"><span>اپڈیٹ فائل کا ڈاؤن لوڈ لنک، جیسے APK (اختیاری)</span>
+            <input type="url" id="updateLinkInput" inputmode="url" autocomplete="off"></label>
+          <button class="btn" id="btnSaveUpdateLink" type="button">سرور پر محفوظ کریں</button>
+          <button class="btn ghost" id="btnOpenUpdateLink" type="button">لنک کھولیں</button>
+        </div>
+        <p class="fine" id="updateLinkMsg"></p>
+      </div>
+
+      <div class="panel">
+        <h3>ورژن 4.1 میں کیا آیا</h3>
+        <p class="hint">رجسٹری دبانے پر بیع، ہبہ، تملیک اور وقف کا فارم اب پوری اسکرین پر کھلتا ہے، کنارے سے کنارے تک، اور اوپر اس کی اپنی پٹی میں بند کرنے کا بٹن ہے۔ بند دبائیں تو فارم بند ہو کر وہی ٹیب واپس آ جاتا ہے جہاں سے آپ آئے تھے، اور فارم میں جو لکھا تھا وہ ویسے کا ویسا رہتا ہے: دوبارہ رجسٹری دبائیں تو وہی فارم اسی حالت میں پوری اسکرین پر کھلتا ہے۔ فارم کے اندر کی ہر چیز اور باقی سافٹ ویئر ویسا ہی ہے۔</p>
+      </div>
+
+      <div class="panel">
+        <h3>ورژن 4.0 میں کیا آیا</h3>
+        <p class="hint">نو نمبر والا ٹیب رجسٹری اب پبلک کو بھی کھلتے ہی نظر آتا ہے۔ موبائل پر بینر، Login والی پٹی اور ٹول بار کے بٹن پوری پہلی اسکرین لے لیتے تھے اور نو ٹیب نیچے چھپے رہتے تھے، اس لیے صفحہ کھولنے والے کو رجسٹری نظر نہیں آتا تھا۔ اب موبائل پر نو کے نو نمبر والے ٹیب ٹول بار سے اوپر، پہلی اسکرین میں آ گئے ہیں، سب ایک ہی معیاری سائز کے، برابر چوڑے اور برابر اونچے، اور رجسٹری سمیت کوئی ٹیب ایڈمن کے لیے مخصوص نہیں، پبلک، گاہک اور ایڈمن سب کو ایک جیسا نظر آتا ہے۔ کمپیوٹر پر ٹیب اپنی پرانی جگہ، ٹول بار کے نیچے ہی ہیں۔ آن لائن وزٹر کی گنتی اب بینر کے بالکل نیچے آتی ہے، صرف ایڈمن کو، اور ایڈمن پینل میں وزٹر کی تفصیل سب سے اوپر ہے: کون اس وقت کتنی دیر سے آن لائن ہے، کل کتنا وقت یہاں گزارا، کتنی بار آیا، کس ٹیب پر ہے، کیسے آیا اور کس ڈیوائس سے، پہلی اور آخری آمد کے وقت سمیت۔ اپڈیٹ ڈاؤن لوڈ ہوتے وقت سلائیڈ پر لکھا آتا ہے کہ کتنا ڈاؤن لوڈ ہوا اور کل کتنا ہے، MB میں بھی اور bytes میں بھی، نیچے بھرتی ہوئی پٹی کے ساتھ۔ رجسٹری کے اندر بیع، ہبہ، تملیک اور وقف کا فارم ویسا ہی ہے، اور باقی سافٹ ویئر بھی ویسا ہی ہے۔</p>
+      </div>
+
+      <div class="panel">
+        <h3>ورژن 2.0 میں کیا آیا</h3>
+        <p class="hint">حاضر وارث اور اس کا شناختی کارڈ نمبر کیس کے شروع سے اٹھ کر گواہان کے بعد سب سے آخر میں اپنے ٹیب میں آ گئے ہیں اور حاضر وارث کے موبائل نمبر کا خانہ بھی ساتھ بن گیا ہے، کیونکہ اس کا نام انہی وارثان میں سے چننا ہوتا ہے جو اوپر درج ہو چکے ہوں، اور ساتھ Save کا بٹن لگ گیا ہے جس سے متوفی، موضع، رقبہ، سارے وارثان، شاخیں، گواہان اور حاضر وارث سمیت کیس کا سارا ڈیٹا ایک ساتھ سرور پر محفوظ ہو جاتا ہے۔ گواہان کا خانہ اب سرور سے خود بھرتا ہے: گواہ، نمبردار، کونسلر یا چیئرمین کا پورا شناختی کارڈ ڈالیں تو نام ولدیت اور حیثیت محفوظ کیسوں سے خود آ جائیں گے، اور نام لکھیں تو ملتے جلتے نام نیچے آ جائیں گے، ایک ہی آدمی ملے تو اس کا سارا ڈیٹا خود بھر جائے گا۔ اپڈیٹ کا نظام بھی چالو ہو گیا ہے، نیا ورژن آتے ہی ایپ خود بتا دے گی کہ اپڈیٹ آ گئی ہے اور ایک کلک پر کھلا کیس Save کر کے سرور سے نیا ورژن ڈاؤن لوڈ کر لے گی۔ وارثان اور رشتے دار شامل کریں کے نیچے نام والی ٹیبیں اور ان کے اندر کی لکھائی کچھ چھوٹی ہو گئی ہیں، درخواست کے اوپر ٹکٹ والی جگہ حذف کر دی گئی ہے اور منجانب والی لائن بخدمت کے نیچے پوری چوڑائی میں آتی ہے۔ شامل کیے گئے وارثان کی پٹیوں میں حصے، فیصد اور سہام کا فونٹ بھی نام اور شناختی کارڈ سے چھوٹا ہو گیا ہے، تاکہ شناختی کارڈ نمبر ڈلنے پر لائن بڑی اور بھاری نہ ہو۔</p>
+      </div>
+
+      <div class="panel">
+        <h3>ورژن 1.0 میں آخری تبدیلی</h3>
+        <p class="hint" style="margin-bottom:2px">سرور اب HTML کے بالکل برابر ہے، راؤ صاحب کے کہنے پر 20 دسمبر 2026 کو HTML کی ساری تبدیلیاں سرور میں بھی لگا دی گئی ہیں: آدھی لمبائی والا بینر، ابھرا ہوا نیا ڈیزائن، ٹیبوں کا کم فاصلہ اور موبائل پر اوپر چپکی ہوئی سات ٹیبوں کی پٹی، تاریخِ وفات کا کیلنڈر، شناختی کارڈ کے ڈیشوں کے نشان، بالکل خالی خانے، حاضر وارث، پرنٹ شیٹ پر تیاری کی تاریخ و وقت اور تصویر کے بغیر نیچے ایک چھوٹی لائن، چھوٹے لیگل و اے فور، عورت کے نام کے ساتھ خاوند و والد دونوں کے آپشن، حیثیت کی تینوں باتیں، والد والدہ شجرے میں اوپر، گواہ کے چار آپشن، اور آخر میں وہی تحریری صفائی جو آپ نے HTML میں کرائی تھی۔ ہلکی فونٹ اور تصویری فائلیں بھی آ گئی ہیں، اس لیے سرور والا صفحہ بھی جلدی کھلتا ہے۔ جو چیزیں HTML میں حفاظت کے لیے نکالی گئی تھیں وہ سرور میں اپنی جگہ رہیں، کیونکہ یہی ان کی اصل جگہ ہے: ایڈمن پینل پاس ورڈ اور دونوں OTP کے پیچھے، گاہک کا اصل اکاؤنٹ، سرور پر گنے جانے والے 3 مفت شجرے جن میں Tutorial اور خالی شیٹ نہیں گنتے، ایک ہی بار چلنے والے Redeem Code، ایک موبائل اور ایک کمپیوٹر والا تالا، اور سارا ڈیٹا صرف ایڈمن کے کلاؤڈ میں۔ سرور پر پہلے سے محفوظ کیس بھی نئے نظام میں پورے کھلتے ہیں، شناختی کارڈ، شاخ کے بچے اور گواہ کی حیثیت سمیت۔ یہ ابھی Muse کے اندر آزمائش کے لیے ہے، عوامی لنک نہیں بنا۔</p>
+      </div>
+    </div>
+  </section>
 
 
   <!-- ============ SUBSCRIPTION: opened only from the top Subscription button ============ -->
   <section data-pane="subscription" hidden>
     <div class="panel admin-only">
       <h2>سبسکرپشن — 3 شجرے مفت، پھر 1000 روپے فی مہینہ</h2>
-      <p class="hint">سبسکرپشن کا سارا کام یہیں، اسی ایک Subscription میں ہے: فیس، شرائط و ضوابط، ای میل، 1000 روپے کی ادائیگی، ثبوت بھیجنا اور Redeem Code درج کر کے ایک مہینے کا پیکیج ایکٹو کرنا۔ نیچے پورا طریقہ قدم بہ قدم چلا کر دیکھ سکتے ہیں، جیسے خریدنے والے کو نظر آئے گا۔ یہ اسٹیٹک ڈیمو ہے: کوڈ یہاں فعال نہیں ہوتا، گنتی اور ڈیوائس بندی صرف اسی ٹیب تک ہیں، اصل نفاذ سرور والے نظام میں ہوگا۔</p>
+      <p class="hint">سبسکرپشن کا سارا کام یہیں، اسی ایک Subscription میں ہے: فیس، شرائط و ضوابط، ای میل، 1000 روپے کی ادائیگی، ثبوت بھیجنا اور Redeem Code درج کر کے ایک مہینے کا پیکیج ایکٹو کرنا۔ نیچے پورا طریقہ قدم بہ قدم چلا کر دیکھ سکتے ہیں، جیسے خریدنے والے کو نظر آئے گا۔ یہ سرور والا آزمائشی ورژن ہے اور Muse کے اندر ہے، عوامی لنک نہیں بنا۔ کوڈ، مفت گنتی اور ڈیوائس والا تالا اصل میں سرور پر چل رہے ہیں، صرف ای میل بھیجنے کی سہولت یہاں نہیں ہے، اس لیے تصدیقی کوڈ ایڈمن پینل سے واٹس ایپ پر جاتا ہے۔</p>
       <div class="ok-box">سبسکرپشن صرف ایک ہے اور وہ اوپر سبز پٹی کا <b>Subscription</b> بٹن ہے۔ 3 مفت شجرے پورے ہونے کے بعد چوتھا شجرہ شروع کرتے ہی یہی صفحہ خود سامنے آ جائے گا، کوڈ ڈالنے کی جگہ بھی اسی Subscription کے اندر ہے، اور اوپر والا <b>Redeem Code</b> بٹن سیدھا اسی جگہ پر لے آتا ہے۔</div>
       <div class="price-grid">
         <div class="price-card">
@@ -765,7 +922,7 @@
       <div id="subStatus" role="status"></div>
       <div class="price-grid">
         <div class="price-card"><div class="pk">شروع میں</div><div class="pv"><span class="en">3</span> شجرے مفت</div>
-          <ul><li>پورا سافٹ ویئر، کوئی کمی نہیں</li><li>پرنٹ شیٹ، اس ٹیب میں محفوظ کیس اور شجرے کی تصویر سمیت</li></ul></div>
+          <ul><li>پورا سافٹ ویئر، کوئی کمی نہیں</li><li>پرنٹ شیٹ، سرور پر محفوظ کیس اور شجرے کی تصویر سمیت</li></ul></div>
         <div class="price-card paid"><div class="pk">اس کے بعد</div><div class="pv"><span class="en">1000</span> روپے فی مہینہ</div>
           <ul><li>مہینے بھر جتنے شجرے چاہیں</li><li>ایک کمپیوٹر اور ایک موبائل، دونوں پر</li><li>اگلے مہینے نیا کوڈ، پرانا دوبارہ نہیں چلے گا</li></ul></div>
       </div>
@@ -864,31 +1021,68 @@
        password here; after that this same screen is the login. ============ -->
   <section data-pane="admin" hidden>
     <div class="panel admin-login" id="adminLoginPanel">
-      <h2>ایڈمن لاگ اِن — ڈیمو</h2>
-      <p class="hint">اس اسٹیٹک ڈیمو میں ایڈمن پینل موجود ہی نہیں ہے۔ اصل سرور والے نظام میں ایڈمن پینل سرور پر رہے گا اور Gmail و واٹس ایپ کے OTP کوڈز کے بعد ہی کھلے گا۔ یہاں صرف وہ قدم دکھایا گیا ہے، کوئی پینل نہیں کھلے گا اور کوئی ڈیٹا اس صفحے میں نہیں ہے۔</p>
+      <div class="admin-login-head">
+        <span class="admin-lock" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/><circle cx="12" cy="15.2" r="1.6" fill="currentColor" stroke="none"/></svg></span>
+        <div>
+          <h2>ایڈمن کا محفوظ لاگ اِن</h2>
+          <p class="admin-login-sub">سرور والا لاگ اِن · صرف راؤ عتیق احمد خان کے لیے</p>
+        </div>
+      </div>
       <div class="admin-setup-note" id="adminSetupNote" role="status"></div>
-      <form id="adminLoginForm"><label class="f"><span>ای میل</span><input type="email" id="adminEmail" autocomplete="username"></label>
-      <label class="f"><span id="adminPassLabel">پاس ورڈ</span><input type="password" id="adminPass" autocomplete="current-password"></label>
-      <label class="f" id="adminPassConfirmField" hidden><span>دوبارہ</span><input type="password" id="adminPassConfirm"></label>
-      <label class="admin-show"><input type="checkbox" id="adminShowPass"> پاس ورڈ دکھائیں</label>
-      <div id="adminLoginMsg" role="status"></div><button class="btn admin-login-btn" id="btnAdminLogin" type="submit">OTP والا قدم دیکھیں</button></form>
-      <form id="adminOtpForm" hidden><div class="ok-box" id="adminOtpSent">ڈیمو میں اصل OTP نہیں بھیجا جاتا اور اس قدم سے ایڈمن پینل نہیں کھلتا۔ اصل سرور پر Gmail اور واٹس ایپ دونوں کے الگ کوڈ لگیں گے۔</div>
-      <label class="f"><span>Gmail کوڈ</span><input type="text" id="adminOtpEmail" maxlength="6" dir="ltr" class="otp-input"></label>
-      <label class="f"><span>واٹس ایپ کوڈ</span><input type="text" id="adminOtpWhatsapp" maxlength="6" dir="ltr" class="otp-input"></label>
-      <div id="adminOtpMsg" role="status"></div><button class="btn admin-login-btn" id="btnAdminOtp" type="submit">جانچیں</button></form>
+      <form id="adminLoginForm" autocomplete="on">
+        <label class="f"><span>ایڈمن ای میل (Gmail)</span>
+          <input type="email" id="adminEmail" name="username" autocomplete="username" value="Talhaattique@gmail.com" required></label>
+        <label class="f"><span id="adminPassLabel">ایڈمن پاس ورڈ</span>
+          <input type="password" id="adminPass" name="password" autocomplete="current-password" required></label>
+        <label class="f" id="adminPassConfirmField" hidden><span>وہی پاس ورڈ دوبارہ لکھیں</span>
+          <input type="password" id="adminPassConfirm" autocomplete="new-password"></label>
+        <label class="admin-show"><input type="checkbox" id="adminShowPass"> پاس ورڈ دکھا کر دیکھ لیں کہ ٹھیک لکھا ہے</label>
+        <div id="adminLoginMsg" role="status"></div>
+        <button class="btn admin-login-btn" id="btnAdminLogin" type="submit">ایڈمن پینل کھولیں</button>
+      </form>
+      <form id="adminOtpForm" hidden>
+        <div class="ok-box" id="adminOtpSent">پاس ورڈ درست ہے۔ اب سرور نے دو الگ کوڈ بھیج دیے ہیں، ایک آپ کی Gmail پر اور دوسرا آپ کے واٹس ایپ پر۔ <b>دونوں درست ڈالنے پر ہی سرور کھلے گا</b>، ایک کوڈ سے پینل نہیں کھلے گا۔ کوڈ 10 منٹ چلیں گے۔</div>
+        <label class="f"><span>1 · Gmail والا کوڈ <span dir="ltr">(Talhaattique@gmail.com)</span></span>
+          <input type="text" id="adminOtpEmail" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" class="otp-input" placeholder="------"></label>
+        <label class="f"><span>2 · واٹس ایپ والا کوڈ <span dir="ltr">(0300 6376316)</span></span>
+          <input type="text" id="adminOtpWhatsapp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" dir="ltr" class="otp-input" placeholder="------"></label>
+        <div id="adminOtpMsg" role="status"></div>
+        <button class="btn admin-login-btn" id="btnAdminOtp" type="submit">دونوں کوڈ لگائیں اور سرور میں داخل ہوں</button>
+        <p class="hint">کوڈ نہ آئے تو ایک منٹ رک کر پاس ورڈ دوبارہ ڈالیں، نیا جوڑا آ جائے گا۔ پانچ بار غلط کوڈ ڈالنے سے یہ دونوں کوڈ ختم ہو جائیں گے۔</p>
+      </form>
       <div id="adminRecovery"></div>
-      <div class="row-actions"><button class="btn ghost" id="btnAdminSkip" type="button">سافٹ ویئر دیکھیں</button></div>
+      <ul class="admin-secure">
+        <li>پاس ورڈ سرور پر اصل صورت میں محفوظ نہیں ہوتا، صرف اس کا ہیش رہتا ہے، اس لیے سرور دیکھنے والا بھی پاس ورڈ نہیں پڑھ سکتا۔</li>
+        <li>پہلی بار پاس ورڈ صرف اس سافٹ ویئر کا مالک مقرر کر سکتا ہے۔ صرف Gmail جان لینا کسی کے لیے کافی نہیں۔</li>
+        <li>پانچ بار غلط پاس ورڈ آئے تو لاگ اِن 15 منٹ کے لیے بند ہو جاتا ہے، اور ایڈمن لاگ اِن 12 گھنٹے بعد خود ختم ہو جاتا ہے، اس لیے کھلا ہوا پینل مہینوں کھلا نہیں رہتا۔ پاس ورڈ چیٹ میں کسی کو نہ بھیجیں، صرف یہیں لکھیں۔</li>
+        <li>ہر ناکام لاگ اِن ایڈمن پینل کی حفاظتی اطلاعات میں وقت کے ساتھ درج ہوتا ہے، اور ای میل سروس جڑتے ہی یہی خبر Gmail پر بھی خود جائے گی۔ پاس ورڈ بدلنے اور تمام سیشن ایک ساتھ ختم کرنے کے بٹن پینل کی ”حفاظت“ میں ہیں۔</li>
+      </ul>
+      <div class="admin-otp">
+        <h3>دو الگ OTP — پاس ورڈ کے بعد، سرور میں داخلے سے پہلے</h3>
+        <div class="admin-otp-row"><span class="admin-otp-n">1</span><span><b>Gmail OTP</b> · <span dir="ltr">Talhaattique@gmail.com</span></span><span class="admin-otp-state" data-otp-state>سروس جڑنی باقی</span></div>
+        <div class="admin-otp-row"><span class="admin-otp-n">2</span><span><b>واٹس ایپ OTP</b> · <span dir="ltr">0300 6376316</span></span><span class="admin-otp-state" data-otp-state>سروس جڑنی باقی</span></div>
+        <p id="adminOtpExplainer">نظام سرور پر بن گیا ہے، راؤ: درست پاس ورڈ پر سرور دو الگ 6 ہندسوں کے کوڈ بنائے گا، ایک Gmail پر اور دوسرا واٹس ایپ پر بھیجے گا، اور <b>دونوں درست ڈالنے پر ہی سرور کے اندر داخلہ ملے گا</b>۔ ایک کوڈ رہ جائے یا غلط ہو تو پینل نہیں کھلے گا۔ کوڈ 10 منٹ چلتے ہیں اور پانچ غلط کوششوں پر ختم ہو جاتے ہیں۔</p>
+        <p>ایک قدم باقی ہے، اور وہ میں آپ کی طرف سے اکیلا نہیں کر سکتا: کوڈ پہنچانے والی دو اصل سروسز کے اکاؤنٹ۔ واٹس ایپ بزنس کا نمبر اور منظور شدہ OTP ٹیمپلیٹ، اور ای میل بھیجنے والی سروس۔ Muse کے پاس واٹس ایپ پیغام بھیجنے کا کوئی راستہ نہیں ہے، اس لیے اگر آج ہی کوڈ لازمی کر دوں تو کوڈ آپ تک پہنچیں گے نہیں اور آپ اپنے ہی سرور سے باہر رہ جائیں گے۔ ایڈمن پینل کے اندر ”دوہرا OTP“ والا خانہ تیار ہے: سروسوں کی ترتیبات وہاں بھریں، ”ٹیسٹ کوڈ بھیجیں“ دبائیں، اور جب دونوں اصل کوڈ آپ کے پاس آ کر درست لگ جائیں تبھی سرور اسے لازمی کرے گا۔ اس کے بعد ہر لاگ اِن بالکل ویسا ہی ہوگا جیسا آپ نے کہا: پاس ورڈ، پھر Gmail کا کوڈ، پھر واٹس ایپ کا کوڈ، تب داخلہ۔</p>
+      </div>
+      <div class="row-actions">
+        <button class="btn ghost" id="btnAdminSkip" type="button">ابھی نہیں، سافٹ ویئر دیکھیں</button>
+      </div>
     </div>
   </section>
+
+  <!-- ============ 9 : REGISTRY — the بیع، ہبہ، تملیک اور وقف form,
+       version 65, opened into this host by registry-form.ts ============ -->
+  <section data-pane="registry" hidden><div id="registryHost"></div></section>
 
   <section data-pane="account" hidden><div id="snAccountBody"></div></section>
 
   <footer class="page-foot no-print">
-    ڈیزائن و ایڈیٹر: <b>راؤ عتیق احمد خان</b>، تلمبہ ·
-    <a href="https://wa.me/923006376316" target="_blank" rel="noopener"><span class="ph">0300 6376316</span></a> ·
-    <a href="https://wa.me/923005557114" target="_blank" rel="noopener"><span class="ph">0300 5557114</span></a><br>
-    ورژن <span class="ph" id="footVersion">1.0</span> · آخری اپڈیٹ <span class="ph" id="footUpdated">20/12/2026، 2:56 PM</span>
-    <div class="admin-foot"><button class="btn ghost small btn-en" id="btnAdminLoginFoot" type="button" lang="en" dir="ltr">Admin Login</button></div>
+    ڈیزائن و ایڈیٹر: <b>راؤ عتیق احمد خان</b>، تلمبہ
+    <span class="foot-phones"><span class="foot-dot" aria-hidden="true">·</span>
+    <a href="https://wa.me/923006376316" target="_blank" rel="noopener"><span class="ph">0300&nbsp;6376316</span></a> <span aria-hidden="true">·</span>
+    <a href="https://wa.me/923005557114" target="_blank" rel="noopener"><span class="ph">0300&nbsp;5557114</span></a></span><br>
+    <div class="foot-bottom"><span class="foot-version">ورژن <span class="ph" id="footVersion">4.1</span> · آخری اپڈیٹ <span class="ph" id="footUpdated">23/12/2026، 12:15 AM</span></span>
+    </div>
   </footer>
 </div>
 
@@ -943,6 +1137,7 @@
   </div>
 </div>
 
+
 <div class="toast" id="toast" role="status"></div>
 <div class="modal-bg" id="modalBg">
   <div class="modal">
@@ -954,8 +1149,5 @@
     </div>
   </div>
 </div>
-
-
-
 </body>
 </html>
